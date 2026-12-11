@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {PixiIsland} from '../rendering/pixi/engine.js';
+import IslandCinema from '../features/cinema/IslandCinema.jsx';
 import {RoomClient} from '../multiplayer/room-client.js';
 import IslandChat from './IslandChat.jsx';
 import IslandPresence from './IslandPresence.jsx';
@@ -195,6 +196,7 @@ export default function PixiPage({signedInEntry = false}) {
   {connecting && !arriving && <IslandConnecting/>}
   <main ref={page} inert={connecting} className={`pixi-page${watchOnly ? ' pixi-page--watch' : ''}`}>
     <div className="pixi-host" ref={host}/>
+    {!error && <IslandCinema island={island} indoors={indoors}/>}
     <div className="pixi-top-left">
       <img className="pixi-ente-logo" src="/ente-wordmark-white.svg" alt="Ente" width="844" height="264"/>
       {!error && <IslandGuide island={island}/>}

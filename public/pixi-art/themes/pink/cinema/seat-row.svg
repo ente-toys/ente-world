@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="234" height="84" viewBox="0 0 234 84" stroke-linecap="round" stroke-linejoin="round">
+<title>Rosyblossom open-air cinema: row of four seats</title>
+<desc>Original Ducky Land vector artwork (pink theme). Cushioned cinema seats seen from behind, facing the screen. Bottom-centre ground anchor (117, 84). Ducky height 130.</desc>
+<defs><g id="seat"><rect x="9" y="52" width="7" height="24" rx="2" fill="#FDF3E3" stroke="#4A3B3B" stroke-width="2.5"/><rect x="40" y="52" width="7" height="24" rx="2" fill="#FDF3E3" stroke="#4A3B3B" stroke-width="2.5"/><rect x="2" y="40" width="52" height="14" rx="6" fill="#E65B8D" stroke="#4A3B3B" stroke-width="2.5"/><rect x="5" y="4" width="46" height="42" rx="12" fill="#F58FB4" stroke="#4A3B3B" stroke-width="2.5"/><path d="M14 14 Q28 9 42 14" fill="none" stroke="#FDD3E1" stroke-width="3"/><circle cx="28" cy="27" r="4" fill="#FDF3E3"/></g></defs>
+<ellipse cx="117" cy="76" rx="113" ry="7" fill="#3B2A2A" fill-opacity=".1"/>
+<use href="#seat" x="2" y="0"/><use href="#seat" x="60" y="0"/><use href="#seat" x="118" y="0"/><use href="#seat" x="176" y="0"/>
+</svg>
