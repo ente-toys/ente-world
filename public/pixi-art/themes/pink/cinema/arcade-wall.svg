@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="330" viewBox="0 0 200 330" stroke-linecap="round" stroke-linejoin="round">
+<title>Rosyblossom open-air cinema: arena arcade wall</title>
+<desc>Original Ducky Land vector artwork (pink theme). One bay of a rosy stone arena wall with two open arches and two windows; bays stand side by side to ring the arena. Bottom-centre ground anchor (100, 330). Ducky height 130.</desc>
+<ellipse cx="100" cy="320" rx="96" ry="8" fill="#3B2A2A" fill-opacity=".1"/>
+<path fill="#F6E3D2" stroke="#4A3B3B" stroke-width="3" fill-rule="evenodd" d="M4 322 V60 l10 -10 h30 v-16 h36 v16 h40 v-16 h36 v16 h30 l10 10 V322 Z M26 276 V170 a30 30 0 0 1 60 0 V276 Z M114 276 V170 a30 30 0 0 1 60 0 V276 Z M42 112 v-20 a14 14 0 0 1 28 0 v20 Z M130 112 v-20 a14 14 0 0 1 28 0 v20 Z"/>
+<path fill="#EBCFBB" d="M6 290 H194 V320 H6 Z"/>
+<path fill="none" stroke="#E3C1AB" stroke-width="3" d="M12 76 h20 M84 70 h30 M166 76 h20 M12 134 h14 M90 128 h20 M176 134 h12 M10 220 h8 M94 214 h12 M182 220 h8"/>
+<path fill="none" stroke="#FCF3EA" stroke-width="3" d="M48 40 h28 M124 40 h28"/>
+<path fill="none" stroke="#4A3B3B" stroke-width="3" d="M4 322 H196"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="190" viewBox="0 0 150 190" stroke-linecap="round" stroke-linejoin="round">
+<title>Rosyblossom open-air cinema: film projector table</title>
+<desc>Original Ducky Land vector artwork (pink theme). A two-reel film projector on a small cream table, pointing up at the screen. Bottom-centre ground anchor (75, 190). Ducky height 130.</desc>
+<ellipse cx="75" cy="180" rx="60" ry="8" fill="#3B2A2A" fill-opacity=".1"/>
+<g stroke="#4A3B3B" stroke-width="3">
+<path fill="#EAD7B8" d="M28 120 L20 180 H32 L40 120 Z M122 120 L130 180 H118 L110 120 Z"/>
+<rect x="14" y="106" width="122" height="18" rx="6" fill="#FDF3E3"/>
+<rect x="38" y="62" width="74" height="46" rx="9" fill="#F58FB4"/>
+<rect x="62" y="38" width="26" height="28" rx="4" fill="#5B4A60"/>
+<circle cx="75" cy="52" r="9" fill="#BFE6F2"/>
+<circle cx="40" cy="44" r="27" fill="#5B4A60"/>
+<circle cx="112" cy="50" r="22" fill="#5B4A60"/>
+<circle cx="40" cy="44" r="7" fill="#FDF3E3"/>
+<circle cx="112" cy="50" r="6" fill="#FDF3E3"/>
+</g>
+<g fill="#8A7786">
+<circle cx="40" cy="27" r="5"/><circle cx="55" cy="52" r="5"/><circle cx="25" cy="52" r="5"/>
+<circle cx="112" cy="36" r="4"/><circle cx="124" cy="57" r="4"/><circle cx="100" cy="57" r="4"/>
+</g>
+<path fill="none" stroke="#FDD3E1" stroke-width="3" d="M48 74 H86"/>
+<circle cx="98" cy="90" r="5" fill="#FFE08A" stroke="#4A3B3B" stroke-width="2"/>
+</svg>

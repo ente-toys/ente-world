@@ -2175,7 +2175,7 @@
     "sources": {
       "version": 1,
       "theme": "pink",
-      "modelSha256": "ac7ea0bb9246381b4e171a122cd0f8f2cb8590aa14a6774d1d733ba9545f711e",
+      "modelSha256": "dbcd608ee3e087bab0e80dba57f5ceef89c426a92e94a71e4ac0fe5e8d6eb24c",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
@@ -2331,7 +2331,35 @@
         },
         {
           "path": "public/pixi-art/themes/pink/art.json",
-          "sha256": "552776df158e1323c4f1e71e97fd65def710360d699ac916a0942aa237a0e660"
+          "sha256": "957ac8a1c2102ebe7400ff551d974bbdb5d369bb2096de5ee8d1de10dd8bd507"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/arcade-wall.svg",
+          "sha256": "29a8817a3a834f8fc0ff90627a2c9469e43634b6979095254338be61f10185a7"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/cinema-sign.svg",
+          "sha256": "a38e38879f6bc2c523ac12f0520bb93b46195bf4bd7de8238fdf988fc3054666"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/plaza.svg",
+          "sha256": "13a7e4dd5adc9b14accb31af761d806bd4fda63aa4da72f7797000152100f384"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/popcorn-cart.svg",
+          "sha256": "0037781f43ef34d9deb0038c1ec97626301a2b311c841fe2442d395a9c4218a1"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/projector-table.svg",
+          "sha256": "b0cab728c0393a1854477ea234314a785a8f5e9e303bb42f303c7b569ff21cf2"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/screen-board.svg",
+          "sha256": "8cfc9186b207fdc664612242cea7ff55aa90b27092923071ea8e4178f84f75d7"
+        },
+        {
+          "path": "public/pixi-art/themes/pink/cinema/seat-row.svg",
+          "sha256": "f3e009e388bd0c6cd0564bd2406c0745b715317ae2279dba7bfd895a34b169bd"
         },
         {
           "path": "public/pixi-art/themes/pink/detail/bow-bench.svg",
@@ -4950,15 +4978,15 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "a5d217b29f79be441fdb91acb1cc9a81d57fc19c741d8d0a39fe25cc3fc666d1"
+      "sha256": "dc7f91f70313b8d74fcaa1b7ae65f1f0319715ef25a33acd070ea35d0b3ba49f"
     },
-    "groundSha256": "4a2bfe012c25cde81a98819c586f7730ce716f938aa26be92c03181cb0b11678",
+    "groundSha256": "0adddb5a2b81422d48410546e33f3baf72d5b2f33257258af1faeb64500c27af",
     "src": "/pixi-art/globe/pink.svg",
-    "sha256": "1669113efef6d0c1cc8208fdf3e30fff7c89fc4022e4a7fc0cdd8dbd7d10b1f8",
+    "sha256": "e7ff995957cfb94d7272c23209734e642e3c96358c7dc8cfe201e7acc8ccc9f9",
     "width": 1024,
     "height": 760,
-    "bytes": 934761,
-    "groundBytes": 378783,
+    "bytes": 945159,
+    "groundBytes": 382539,
     "quality": {
       "tolerance": 0.2,
       "minArea": 0.12,
@@ -4967,7 +4995,7 @@
     },
     "worldPaths": 31,
     "walkways": 5,
-    "flats": 1321,
+    "flats": 1322,
     "decks": 6,
     "bridgeDetails": 0
   },
