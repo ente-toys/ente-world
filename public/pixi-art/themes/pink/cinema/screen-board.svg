@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560" stroke-linecap="round" stroke-linejoin="round">
+<title>Rosyblossom open-air cinema: big screen</title>
+<desc>Original Ducky Land vector artwork (pink theme). A large free-standing film screen on two legs, with no stage. Bottom-centre ground anchor (430, 560). Blank screen surface x 30-830, y 20-470 (16:9).</desc>
+<ellipse cx="430" cy="548" rx="400" ry="11" fill="#3B2A2A" fill-opacity=".1"/>
+<g id="legs" fill="#6B5560" stroke="#4A3B3B" stroke-width="3">
+<path d="M96 470 h26 v76 h-26 Z M738 470 h26 v76 h-26 Z"/>
+<path fill="#F58FB4" d="M74 540 h70 v12 h-70 Z M716 540 h70 v12 h-70 Z"/>
+</g>
+<path id="frame" fill="#4A3B3B" stroke="#4A3B3B" stroke-width="3" d="M26 8 H834 a12 12 0 0 1 12 12 V470 a12 12 0 0 1 -12 12 H26 a12 12 0 0 1 -12 -12 V20 a12 12 0 0 1 12 -12 Z"/>
+<path id="surface" fill="#FFFDF8" d="M30 20 H830 V470 H30 Z"/>
+<path id="trim" fill="#F58FB4" stroke="#4A3B3B" stroke-width="3" d="M14 482 H846 v14 a8 8 0 0 1 -8 8 H22 a8 8 0 0 1 -8 -8 Z"/>
+</svg>

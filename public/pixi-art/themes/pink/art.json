@@ -15594,6 +15594,16 @@
    "layer": "floor",
    "collision": false,
    "topLeft": true
+  },
+  {
+   "id": "rosy-cinema-floor",
+   "name": "Cinema arena floor",
+   "src": "cinema/plaza.svg",
+   "x": 9100,
+   "y": 2290,
+   "width": 1240,
+   "height": 1440,
+   "zone": "cinema"
   }
  ],
  "props": [
@@ -30688,8 +30698,8 @@
    "id": "og-grove-1-0",
    "name": "Cherry tree",
    "src": "detail/tree-cherry.svg",
-   "x": 9170,
-   "y": 2070,
+   "x": 9650,
+   "y": 2410,
    "width": 481,
    "height": 539,
    "anchor": {
@@ -30702,8 +30712,8 @@
    "hamlet": "restored",
    "wind": false,
    "footprint": {
-    "x": 9170,
-    "y": 2061,
+    "x": 9650,
+    "y": 2401,
     "rx": 31,
     "ry": 22
    },
@@ -30721,8 +30731,8 @@
    "id": "og-grove-flowers-1-0",
    "name": "Flower",
    "src": "/pixi-art/plants/flower-3.svg",
-   "x": 9250,
-   "y": 2120,
+   "x": 9430,
+   "y": 2550,
    "width": 44,
    "height": 36,
    "anchor": {
@@ -30739,8 +30749,8 @@
    "id": "og-grove-1-1",
    "name": "Oak tree",
    "src": "/pixi-art/plants/tree-1.svg",
-   "x": 9380,
-   "y": 2030,
+   "x": 9520,
+   "y": 910,
    "width": 260,
    "height": 360,
    "anchor": {
@@ -30753,8 +30763,8 @@
    "hamlet": "restored",
    "wind": false,
    "footprint": {
-    "x": 9380,
-    "y": 2021,
+    "x": 9520,
+    "y": 901,
     "rx": 31,
     "ry": 22
    },
@@ -30772,8 +30782,8 @@
    "id": "og-grove-1-2",
    "name": "Round tree",
    "src": "/pixi-art/plants/tree-3.svg",
-   "x": 9290,
-   "y": 2245,
+   "x": 9540,
+   "y": 2610,
    "width": 300,
    "height": 380,
    "anchor": {
@@ -30786,8 +30796,8 @@
    "hamlet": "restored",
    "wind": false,
    "footprint": {
-    "x": 9290,
-    "y": 2236,
+    "x": 9540,
+    "y": 2601,
     "rx": 31,
     "ry": 22
    },
@@ -30823,8 +30833,8 @@
    "id": "og-grove-1-3",
    "name": "Bushy tree",
    "src": "/pixi-art/plants/tree-4.svg",
-   "x": 9470,
-   "y": 2230,
+   "x": 9490,
+   "y": 810,
    "width": 200,
    "height": 280,
    "anchor": {
@@ -30837,8 +30847,8 @@
    "hamlet": "restored",
    "wind": false,
    "footprint": {
-    "x": 9470,
-    "y": 2221,
+    "x": 9490,
+    "y": 801,
     "rx": 31,
     "ry": 22
    },
@@ -30856,8 +30866,8 @@
    "id": "og-grove-1-4",
    "name": "Rose bush",
    "src": "detail/bush-pink.svg",
-   "x": 9120,
-   "y": 2320,
+   "x": 8500,
+   "y": 2150,
    "width": 580,
    "height": 503,
    "anchor": {
@@ -30870,8 +30880,8 @@
    "hamlet": "restored",
    "wind": false,
    "footprint": {
-    "x": 9120,
-    "y": 2308,
+    "x": 8500,
+    "y": 2138,
     "rx": 52,
     "ry": 24
    },
@@ -32381,8 +32391,8 @@
    "name": "Rosy tree-4",
    "asset": "tree-4",
    "src": "/pixi-art/plants/tree-4.svg",
-   "x": 9300,
-   "y": 1730,
+   "x": 9790,
+   "y": 1990,
    "width": 200,
    "height": 280,
    "scale": 1.06,
@@ -32398,8 +32408,8 @@
     8.64
    ],
    "footprint": {
-    "x": 9300,
-    "y": 1725,
+    "x": 9790,
+    "y": 1985,
     "rx": 27.6,
     "ry": 18
    },
@@ -34823,8 +34833,8 @@
    "name": "Rosy tree-4",
    "asset": "tree-4",
    "src": "/pixi-art/plants/tree-4.svg",
-   "x": 9420,
-   "y": 830,
+   "x": 8560,
+   "y": 1040,
    "width": 200,
    "height": 280,
    "scale": 1.04,
@@ -34840,8 +34850,8 @@
     8.5
    ],
    "footprint": {
-    "x": 9420,
-    "y": 825,
+    "x": 8560,
+    "y": 1035,
     "rx": 27,
     "ry": 17.7
    },
@@ -34856,8 +34866,8 @@
    "name": "Rosy tree-5",
    "asset": "tree-5",
    "src": "/pixi-art/plants/tree-5.svg",
-   "x": 9270,
-   "y": 1010,
+   "x": 9330,
+   "y": 800,
    "width": 150,
    "height": 380,
    "scale": 1,
@@ -34873,8 +34883,8 @@
     8.16
    ],
    "footprint": {
-    "x": 9270,
-    "y": 1005,
+    "x": 9330,
+    "y": 795,
     "rx": 26,
     "ry": 17
    },
@@ -34889,8 +34899,8 @@
    "name": "Rosy tree-2",
    "asset": "tree-2",
    "src": "/pixi-art/plants/tree-2.svg",
-   "x": 9546,
-   "y": 1074,
+   "x": 8750,
+   "y": 860,
    "width": 180,
    "height": 360,
    "scale": 0.98,
@@ -34906,8 +34916,8 @@
     8.02
    ],
    "footprint": {
-    "x": 9530,
-    "y": 1085,
+    "x": 8734,
+    "y": 871,
     "rx": 25.5,
     "ry": 16.7
    },
@@ -34922,8 +34932,8 @@
    "name": "Rosy bush-2",
    "asset": "bush-2",
    "src": "/pixi-art/plants/bush-2.svg",
-   "x": 9420,
-   "y": 1010,
+   "x": 8920,
+   "y": 780,
    "width": 168,
    "height": 110,
    "scale": 0.92,
@@ -34939,8 +34949,8 @@
     8.4
    ],
    "footprint": {
-    "x": 9420,
-    "y": 1005,
+    "x": 8920,
+    "y": 775,
     "rx": 57.2,
     "ry": 17.5
    },
@@ -34955,8 +34965,8 @@
    "name": "Rosy bush-1",
    "asset": "bush-1",
    "src": "/pixi-art/plants/bush-1.svg",
-   "x": 9210,
-   "y": 1086,
+   "x": 8640,
+   "y": 760,
    "width": 130,
    "height": 100,
    "scale": 1,
@@ -34972,8 +34982,8 @@
     9.12
    ],
    "footprint": {
-    "x": 9370,
-    "y": 1145,
+    "x": 8800,
+    "y": 819,
     "rx": 48.1,
     "ry": 19
    },
@@ -34988,8 +34998,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 9600,
-   "y": 1220,
+   "x": 8470,
+   "y": 940,
    "width": 116,
    "height": 104,
    "scale": 0.9,
@@ -35005,8 +35015,8 @@
     8.21
    ],
    "footprint": {
-    "x": 9600,
-    "y": 1215,
+    "x": 8470,
+    "y": 935,
     "rx": 38.6,
     "ry": 17.1
    },
@@ -35021,8 +35031,8 @@
    "name": "Rosy bush-4",
    "asset": "bush-4",
    "src": "/pixi-art/plants/bush-4.svg",
-   "x": 9500,
-   "y": 1330,
+   "x": 8820,
+   "y": 750,
    "width": 140,
    "height": 100,
    "scale": 0.94,
@@ -35038,8 +35048,8 @@
     8.59
    ],
    "footprint": {
-    "x": 9500,
-    "y": 1325,
+    "x": 8820,
+    "y": 745,
     "rx": 48.7,
     "ry": 17.9
    },
@@ -35054,8 +35064,8 @@
    "name": "Rosy bush-1",
    "asset": "bush-1",
    "src": "/pixi-art/plants/bush-1.svg",
-   "x": 9270,
-   "y": 1348,
+   "x": 8580,
+   "y": 820,
    "width": 130,
    "height": 100,
    "scale": 0.95,
@@ -35071,8 +35081,8 @@
     8.69
    ],
    "footprint": {
-    "x": 9270,
-    "y": 1215,
+    "x": 8580,
+    "y": 687,
     "rx": 45.7,
     "ry": 18.1
    },
@@ -35087,8 +35097,8 @@
    "name": "Rosy tree-5",
    "asset": "tree-5",
    "src": "/pixi-art/plants/tree-5.svg",
-   "x": 9590,
-   "y": 1540,
+   "x": 9080,
+   "y": 750,
    "width": 150,
    "height": 380,
    "scale": 1,
@@ -35104,8 +35114,8 @@
     8.16
    ],
    "footprint": {
-    "x": 9590,
-    "y": 1535,
+    "x": 9080,
+    "y": 745,
     "rx": 26,
     "ry": 17
    },
@@ -35153,8 +35163,8 @@
    "name": "Rosy tree-4",
    "asset": "tree-4",
    "src": "/pixi-art/plants/tree-4.svg",
-   "x": 9510,
-   "y": 1830,
+   "x": 9760,
+   "y": 2060,
    "width": 200,
    "height": 280,
    "scale": 1,
@@ -35170,8 +35180,8 @@
     8.16
    ],
    "footprint": {
-    "x": 9510,
-    "y": 1825,
+    "x": 9760,
+    "y": 2055,
     "rx": 26,
     "ry": 17
    },
@@ -35186,8 +35196,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 9480,
-   "y": 1680,
+   "x": 8750,
+   "y": 2480,
    "width": 116,
    "height": 104,
    "scale": 0.94,
@@ -35203,8 +35213,8 @@
     8.59
    ],
    "footprint": {
-    "x": 9480,
-    "y": 1675,
+    "x": 8750,
+    "y": 2475,
     "rx": 40.3,
     "ry": 17.9
    },
@@ -35219,8 +35229,8 @@
    "name": "Rosy bush-1",
    "asset": "bush-1",
    "src": "/pixi-art/plants/bush-1.svg",
-   "x": 9670,
-   "y": 1790,
+   "x": 9390,
+   "y": 660,
    "width": 130,
    "height": 100,
    "scale": 1,
@@ -35236,8 +35246,8 @@
     9.12
    ],
    "footprint": {
-    "x": 9670,
-    "y": 1785,
+    "x": 9390,
+    "y": 655,
     "rx": 48.1,
     "ry": 19
    },
@@ -35285,8 +35295,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 9570,
-   "y": 2110,
+   "x": 8490,
+   "y": 2230,
    "width": 116,
    "height": 104,
    "scale": 0.94,
@@ -35302,8 +35312,8 @@
     8.59
    ],
    "footprint": {
-    "x": 9570,
-    "y": 2105,
+    "x": 8490,
+    "y": 2225,
     "rx": 40.3,
     "ry": 17.9
    },
@@ -39443,8 +39453,8 @@
    "name": "Rosy tree-4",
    "asset": "tree-4",
    "src": "/pixi-art/plants/tree-4.svg",
-   "x": 9112,
-   "y": 1108,
+   "x": 8500,
+   "y": 1140,
    "width": 200,
    "height": 280,
    "scale": 0.93,
@@ -39460,8 +39470,8 @@
     7.58
    ],
    "footprint": {
-    "x": 9400,
-    "y": 1375,
+    "x": 8788,
+    "y": 1407,
     "rx": 24.2,
     "ry": 15.8
    },
@@ -39476,8 +39486,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 8830,
-   "y": 1420,
+   "x": 8680,
+   "y": 670,
    "width": 116,
    "height": 104,
    "scale": 0.88,
@@ -39493,8 +39503,8 @@
     8.02
    ],
    "footprint": {
-    "x": 8830,
-    "y": 1415,
+    "x": 8680,
+    "y": 665,
     "rx": 37.8,
     "ry": 16.7
    },
@@ -39509,8 +39519,8 @@
    "name": "Rosy bush-4",
    "asset": "bush-4",
    "src": "/pixi-art/plants/bush-4.svg",
-   "x": 8980,
-   "y": 1684,
+   "x": 9790,
+   "y": 2160,
    "width": 140,
    "height": 100,
    "scale": 0.9,
@@ -39526,8 +39536,8 @@
     8.21
    ],
    "footprint": {
-    "x": 8980,
-    "y": 1535,
+    "x": 9790,
+    "y": 2011,
     "rx": 46.6,
     "ry": 17.1
    },
@@ -39542,8 +39552,8 @@
    "name": "Rosy bush-1",
    "asset": "bush-1",
    "src": "/pixi-art/plants/bush-1.svg",
-   "x": 9150,
-   "y": 1560,
+   "x": 8780,
+   "y": 2550,
    "width": 130,
    "height": 100,
    "scale": 0.9,
@@ -39559,8 +39569,8 @@
     8.21
    ],
    "footprint": {
-    "x": 9150,
-    "y": 1555,
+    "x": 8780,
+    "y": 2545,
     "rx": 43.3,
     "ry": 17.1
    },
@@ -39575,8 +39585,8 @@
    "name": "Rosy bush-2",
    "asset": "bush-2",
    "src": "/pixi-art/plants/bush-2.svg",
-   "x": 9340,
-   "y": 1510,
+   "x": 8830,
+   "y": 630,
    "width": 168,
    "height": 110,
    "scale": 0.88,
@@ -39592,8 +39602,8 @@
     8.02
    ],
    "footprint": {
-    "x": 9340,
-    "y": 1505,
+    "x": 8830,
+    "y": 625,
     "rx": 54.7,
     "ry": 16.7
    },
@@ -39608,8 +39618,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 9480,
-   "y": 1500,
+   "x": 8900,
+   "y": 2540,
    "width": 116,
    "height": 104,
    "scale": 0.88,
@@ -39625,8 +39635,8 @@
     8.02
    ],
    "footprint": {
-    "x": 9480,
-    "y": 1495,
+    "x": 8900,
+    "y": 2535,
     "rx": 37.8,
     "ry": 16.7
    },
@@ -39641,8 +39651,8 @@
    "name": "Rosy bush-4",
    "asset": "bush-4",
    "src": "/pixi-art/plants/bush-4.svg",
-   "x": 9260,
-   "y": 1620,
+   "x": 8500,
+   "y": 2360,
    "width": 140,
    "height": 100,
    "scale": 0.9,
@@ -39658,8 +39668,8 @@
     8.21
    ],
    "footprint": {
-    "x": 9260,
-    "y": 1615,
+    "x": 8500,
+    "y": 2355,
     "rx": 46.6,
     "ry": 17.1
    },
@@ -39674,8 +39684,8 @@
    "name": "Rosy bush-3",
    "asset": "bush-3",
    "src": "/pixi-art/plants/bush-3.svg",
-   "x": 9050,
-   "y": 1620,
+   "x": 9080,
+   "y": 2650,
    "width": 116,
    "height": 104,
    "scale": 0.86,
@@ -39691,8 +39701,8 @@
     7.82
    ],
    "footprint": {
-    "x": 9050,
-    "y": 1615,
+    "x": 9080,
+    "y": 2645,
     "rx": 36.9,
     "ry": 16.3
    },
@@ -45188,6 +45198,376 @@
    "shadow": false,
    "collision": false,
    "wind": false
+  },
+  {
+   "id": "rosy-cinema-wall-1",
+   "name": "Cinema arena arcade wall",
+   "src": "cinema/arcade-wall.svg",
+   "x": 8915,
+   "y": 880,
+   "width": 200,
+   "height": 330,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-wall-2",
+   "name": "Cinema arena arcade wall",
+   "src": "cinema/arcade-wall.svg",
+   "x": 9100,
+   "y": 850,
+   "width": 200,
+   "height": 330,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-wall-3",
+   "name": "Cinema arena arcade wall",
+   "src": "cinema/arcade-wall.svg",
+   "x": 9285,
+   "y": 880,
+   "width": 200,
+   "height": 330,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-wall-4",
+   "name": "Cinema arena arcade wall",
+   "src": "cinema/arcade-wall.svg",
+   "x": 8555,
+   "y": 1290,
+   "width": 200,
+   "height": 330,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-wall-5",
+   "name": "Cinema arena arcade wall",
+   "src": "cinema/arcade-wall.svg",
+   "x": 9645,
+   "y": 1290,
+   "width": 200,
+   "height": 330,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-screen",
+   "name": "Cinema screen board",
+   "src": "cinema/screen-board.svg",
+   "x": 9100,
+   "y": 1270,
+   "width": 860,
+   "height": 560,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-1-1",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 8800,
+   "y": 1700,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-1-2",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 9100,
+   "y": 1700,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-1-3",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 9400,
+   "y": 1700,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-2-1",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 8800,
+   "y": 1880,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-2-2",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 9100,
+   "y": 1880,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-seats-2-3",
+   "name": "Cinema seat row",
+   "src": "cinema/seat-row.svg",
+   "x": 9400,
+   "y": 1880,
+   "width": 234,
+   "height": 84,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-projector",
+   "name": "Film projector table",
+   "src": "cinema/projector-table.svg",
+   "x": 9100,
+   "y": 2010,
+   "width": 150,
+   "height": 190,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-popcorn-cart",
+   "name": "Popcorn cart",
+   "src": "cinema/popcorn-cart.svg",
+   "x": 9290,
+   "y": 2090,
+   "width": 220,
+   "height": 250,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-sign",
+   "name": "Cinema clapperboard sign",
+   "src": "cinema/cinema-sign.svg",
+   "x": 8680,
+   "y": 2040,
+   "width": 170,
+   "height": 210,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": false,
+   "wind": false
+  },
+  {
+   "id": "rosy-cinema-lamp-1",
+   "name": "Heart lamp",
+   "src": "detail/lamp-heart.svg",
+   "x": 8630,
+   "y": 1390,
+   "width": 250,
+   "height": 696,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.99
+   },
+   "scale": 0.3305,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": true,
+   "shadowSize": [
+    18.18,
+    5
+   ],
+   "shadowOffset": [
+    -0.77,
+    -0.44
+   ]
+  },
+  {
+   "id": "rosy-cinema-lamp-2",
+   "name": "Heart lamp",
+   "src": "detail/lamp-heart.svg",
+   "x": 9570,
+   "y": 1390,
+   "width": 250,
+   "height": 696,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.99
+   },
+   "scale": 0.3305,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": true,
+   "shadowSize": [
+    18.18,
+    5
+   ],
+   "shadowOffset": [
+    -0.77,
+    -0.44
+   ]
+  },
+  {
+   "id": "rosy-cinema-lamp-3",
+   "name": "Heart lamp",
+   "src": "detail/lamp-heart.svg",
+   "x": 8800,
+   "y": 2170,
+   "width": 250,
+   "height": 696,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.99
+   },
+   "scale": 0.3305,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": true,
+   "shadowSize": [
+    18.18,
+    5
+   ],
+   "shadowOffset": [
+    -0.77,
+    -0.44
+   ]
+  },
+  {
+   "id": "rosy-cinema-lamp-4",
+   "name": "Heart lamp",
+   "src": "detail/lamp-heart.svg",
+   "x": 9400,
+   "y": 2170,
+   "width": 250,
+   "height": 696,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.99
+   },
+   "scale": 0.3305,
+   "flip": false,
+   "zone": "cinema",
+   "shadow": true,
+   "shadowSize": [
+    18.18,
+    5
+   ],
+   "shadowOffset": [
+    -0.77,
+    -0.44
+   ]
   }
  ],
  "origin": {

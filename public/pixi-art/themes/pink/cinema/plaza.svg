@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1440" viewBox="40 0 1240 1440" stroke-linecap="round" stroke-linejoin="round">
+<title>Rosyblossom open-air cinema: arena floor</title>
+<desc>Original Ducky Land vector artwork (pink theme). A flat, walkable oval of warm paving with terrace rings, drawn on the ground under the arena. Bottom-centre anchor (660, 1440).</desc>
+<ellipse cx="660" cy="720" rx="616" ry="716" fill="#F7C9D6"/>
+<ellipse cx="660" cy="720" rx="600" ry="700" fill="#FBE6C8"/>
+<g fill="none" stroke="#F3D3AE" stroke-width="6">
+<ellipse cx="660" cy="720" rx="490" ry="570"/>
+<ellipse cx="660" cy="720" rx="370" ry="430"/>
+<ellipse cx="660" cy="720" rx="240" ry="280"/>
+</g>
+<g fill="none" stroke="#F3D3AE" stroke-width="5">
+<path d="M660 1000 V1420 M440 930 L290 1300 M880 930 L1030 1300 M300 800 L90 890 M1020 800 L1230 890 M300 640 L90 550 M1020 640 L1230 550"/>
+</g>
+<g fill="#F1CFA6">
+<ellipse cx="300" cy="420" rx="11" ry="5"/><ellipse cx="1010" cy="380" rx="10" ry="5"/><ellipse cx="1150" cy="760" rx="11" ry="5"/><ellipse cx="170" cy="800" rx="10" ry="5"/>
+<ellipse cx="520" cy="1090" rx="11" ry="5"/><ellipse cx="830" cy="1240" rx="10" ry="5"/><ellipse cx="460" cy="1300" rx="10" ry="5"/><ellipse cx="790" cy="640" rx="9" ry="4"/>
+<ellipse cx="600" cy="560" rx="10" ry="5"/><ellipse cx="930" cy="1010" rx="9" ry="4"/>
+</g>
+</svg>
