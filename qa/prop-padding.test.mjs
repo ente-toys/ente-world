@@ -56,11 +56,18 @@ test('open furniture sides draw local and remote ducks in front, without changin
  assert.equal(usesFurnitureDepth('snow'),false);assert.equal(usesFurnitureDepth('bog-arena'),false);
 });
 
-test('Campfire plaza centre is open ground after the hearth was removed',async()=>{
+test('Campfire pit, log seats and marshmallow stand are solid, with every seat reachable from its front',async()=>{
  await prepareIslandMap('isle-250');const m=mapOf('isle-250'),n=m.nav();
- assert.ok(!m.walk.obstacles.some(o=>['campfire','log-west','log-east','log-south'].includes(o.prop)),'no hearth or log obstacles');
- assert.equal(n.walkable(4000,2600),true,'plaza centre is walkable');
- await assertReachable('isle-250',[['plaza centre',4000,2600]]);
+ assert.ok(!m.walk.obstacles.some(o=>['campfire','log-west','log-east','log-south'].includes(o.prop)),'the old small hearth stays removed');
+ for(const p of [[4000,2700],[3760,2720],[4240,2720],[4000,2500]])assert.equal(n.walkable(...p),false,'fire is solid at '+p);
+ const seats=m.world.props.filter(p=>p.id.startsWith('campfire-log-'));assert.equal(seats.length,5);
+ for(const p of [...seats,m.world.props.find(p=>p.id==='marshmallow-rack')]){
+  assert.ok(m.walk.obstacles.some(o=>o.prop===p.id),p.id+' has an outline');
+  assert.equal(n.walkable(p.x,p.y-20),false,p.id+' is solid');
+  assert.ok(Math.hypot(p.x-4000,p.y-2620)<=480,p.id+' belongs to the fire');
+ }
+ await assertReachable('isle-250',seats.map(p=>[p.id,p.x,p.y+60]));
+ await assertReachable('isle-250',[['notice board',4000,2190],['telescope',4040,3190],['stage steps',4000,1500],['voice circle',4148,4351],['lane above the board',4000,1645],['west lane',3400,2600],['east lane',4600,2600],['between west seat and pit',3685,2740],['between east seat and pit',4315,2740],['front of the fire',4000,2900],['activity lawn lane',5752,2860]]);
 });
 test('home formerly padded 0 approach is reachable',()=>assertReachable('home',[['open approach',2534.78125,2540.40625]]));
 test('isle-251 formerly padded lib-front-01 approach is reachable',()=>assertReachable('isle-251',[['open approach',2825.43515625,2885.1140625]]));
@@ -88,7 +95,7 @@ test('sunset rosy-music-box has a local four-sided walking circuit',async()=>{
 });
 
 test('isle-250 campfire has a local four-sided walking circuit',async()=>{
- await prepareIslandMap('isle-250');const m=mapOf('isle-250'),ring=[[4000,2373.2980212390626],[4246.455859375,2536.8390225671874],[4000,2700.3800238953127],[3753.544140625,2536.8390225671874]];
+ await prepareIslandMap('isle-250');const m=mapOf('isle-250'),ring=[[4000,2200],[4480,2590],[4000,2900],[3520,2590]];
  for(let i=0;i<4;i++){const a=ring[i],b=ring[(i+1)%4],pad=400;
   const nav=createNavigation({...m.walk,origin:{x:Math.min(a[0],b[0])-pad,y:Math.min(a[1],b[1])-pad},width:Math.abs(a[0]-b[0])+2*pad,height:Math.abs(a[1]-b[1])+2*pad},{cellSize:16});
   const path=nav.route(...a,...b);assert.ok(path.length,'circuit quadrant '+i);
@@ -108,6 +115,6 @@ test('isle-250 events-stage has a local four-sided walking circuit',async()=>{
 });
 
 test('Campfire cable and stage roof leave ground open while the light-pole foot stays solid',async()=>{
- await assertReachable('isle-250',[['under suspended cable',4000,2400],['behind stage base',4000,1000]]);
- assert.equal(mapOf('isle-250').nav().walkable(3688,2420),false,'pole foot remains solid');
+ await assertReachable('isle-250',[['under suspended cable',3850,2240],['behind stage base',4000,1000]]);
+ assert.equal(mapOf('isle-250').nav().walkable(3688,2294),false,'pole foot remains solid');
 });

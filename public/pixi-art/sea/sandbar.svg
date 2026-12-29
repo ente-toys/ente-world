@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="170.89" viewBox="3 9 454.25 168.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 105 C14 78 68 77 104 66 C157 54 164 23 216 12 C257 2 280 21 303 39 C336 63 370 58 401 71 C431 81 459 101 457 119 C453 141 413 143 384 148 C334 162 286 150 242 159 C194 174 145 180 103 171 C62 169 10 153 3 130Z" fill="#bfeaf5"/>
+<path d="M15 108 C32 88 71 90 110 77 C159 66 177 36 218 25 C249 16 271 29 295 49 C329 74 363 69 395 82 C421 91 448 105 445 120 C440 134 404 132 379 139 C328 151 288 141 238 152 C193 166 150 169 105 161 C63 159 18 144 15 128Z" fill="#fde48c" stroke="#39472d" stroke-width="2.1"/>
+<path d="M15 128 Q47 150 106 149 Q172 162 237 140 Q302 126 379 127 Q425 124 444 112 L445 120 Q440 134 379 139 Q309 143 238 152 Q173 173 105 161 Q32 158 15 128Z" fill="#e4c567"/>
+<path d="M107 99 Q157 94 194 67 Q209 56 228 53 Q211 71 190 81 Q153 102 107 105Z M284 103 Q322 91 350 104 Q312 99 291 111Z" fill="#fff0c7"/>
+<!-- A scallop with broad ribs and a little rolled hinge. -->
+<g stroke="#39472d" stroke-width="2.1">
+<path d="M127 124 Q116 108 96 98 Q82 87 94 78 Q87 63 104 62 Q107 45 124 53 Q138 37 150 53 Q170 45 175 62 Q194 65 186 80 Q200 89 180 102 Q165 112 156 125Z" fill="#ffb4a8"/>
+<path d="M166 56 Q179 77 164 115 L156 125 L146 125 Q168 100 162 55Z" fill="#e88e86" stroke="none"/>
+<path d="M134 119 Q120 91 104 69 M141 118 Q132 83 132 59 M147 118 Q151 89 162 67 M154 119 Q168 100 180 86" fill="none" stroke="#e4c567" stroke-width="1.1"/>
+<path d="M128 122 Q143 115 158 122 L155 129 Q143 134 130 128Z" fill="#fff0c7"/>
+</g>
+<!-- Rounded starfish lies flat on the visible sand plane. -->
+<path d="M304 73 Q310 68 316 87 Q318 92 337 91 Q345 93 329 105 Q325 108 334 122 Q337 130 317 120 Q311 117 296 130 Q289 135 294 114 Q295 109 279 102 Q271 96 294 94 Q299 93 304 73Z" fill="#f16e4b" stroke="#39472d" stroke-width="2.1"/>
+<path d="M329 105 Q325 108 334 122 Q337 130 317 120 Q311 117 296 130 L299 119 Q312 107 319 113 L326 117Z" fill="#cc5638"/>
+<g fill="#ffb4a8"><circle cx="309" cy="102" r="3"/><circle cx="308" cy="88" r="2"/><circle cx="323" cy="100" r="2"/><circle cx="296" cy="101" r="2"/><circle cx="302" cy="117" r="2"/></g>
+<g fill="#cfa46e"><ellipse cx="213" cy="126" rx="3.5" ry="2"/><ellipse cx="225" cy="130" rx="2" ry="1.4"/><ellipse cx="367" cy="114" rx="3" ry="1.8"/><ellipse cx="249" cy="61" rx="3" ry="1.7"/><ellipse cx="76" cy="130" rx="3" ry="1.5"/></g>
+<path d="M7 127 Q11 150 60 160 M119 173 Q148 180 178 173 M264 158 Q286 152 312 155 M394 147 Q439 141 453 129 M192 25 Q206 13 224 11" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M100 75 Q96 65 106 66 M115 59 Q119 52 124 58" fill="none" stroke="#ffd9cf" stroke-width="2.1"/>
+<path d="M37 120 Q47 110 67 111 M355 131 Q368 126 382 126" fill="none" stroke="#e4c567" stroke-width="1.1"/>
+<path d="M217 30 Q237 23 253 31 Q233 29 223 35Z" fill="#fff0c7"/>
+<path d="M316 88 L312 94 M287 99 L294 101" fill="none" stroke="#ffb4a8" stroke-width="1.1"/>
+</svg>

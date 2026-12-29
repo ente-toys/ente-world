@@ -1,4 +1,4 @@
-import {stepRink} from './rink-slide.js';
+import {sliding, stepRink} from './rink-slide.js';
 export const WALK_SPEED = 245;
 export const RUN_FACTOR = 1.7, RUN_SPEED = WALK_SPEED * RUN_FACTOR;
 // The door is the short walkable strip in front of the museum wall (y 1140-1215). `top` sits inside the building
@@ -10,8 +10,11 @@ export const MUSEUM_DOOR = {x: 2920, x0: 2850, x1: 2990, y: 1215, top: 1000, out
 export const atMuseumDoor = (x, y) => x > MUSEUM_DOOR.x0 && x < MUSEUM_DOOR.x1 && y < MUSEUM_DOOR.y && y > MUSEUM_DOOR.top;
 export const JUMP_SECONDS = .6;
 
-export function startJump(actor) {
-  if (!actor || actor.mode === 'sailing' || actor.jumpLeft > 0) return false;
+// The browser only sends a jump once the last one has landed. The room may still be finishing it, by a tick or two and
+// the unevenness of the connection, and must not drop the new one for that.
+export const JUMP_SLACK = .15;
+export function startJump(actor, slack = 0) {
+  if (!actor || actor.mode === 'sailing' || actor.jumpLeft > slack) return false;
   actor.jumpLeft = JUMP_SECONDS;
   if (actor.action > 1) {actor.action = 0; actor.until = 0;}
   return true;
@@ -85,24 +88,36 @@ export function playEmote(actor, action, now) {
 export function slideStep(nav, x, y, vx, vy) {
   const s = Math.hypot(vx, vy), from = [x, y];
   if (!s || nav.clearLine(from, [x+vx, y+vy])) return [x+vx, y+vy];
-  let ox = 0, oy = 0;
+  let ox = 0, oy = 0, free = 0;
   const r = Math.max(10, s+4);
-  for (let i = 0; i < 16; i++) {const a = i*Math.PI/8, c = Math.cos(a), n = Math.sin(a); if (nav.walkable(x+c*r, y+n*r)) {ox += c; oy += n;}}
-  const open = Math.hypot(ox, oy);
-  if (open > 1.5 && Math.abs(vx*oy-vy*ox) < Math.sin(SIDE)*s*open && vx*ox+vy*oy < 0) return from;
+  for (let i = 0; i < 16; i++) {const a = i*Math.PI/8, c = Math.cos(a), n = Math.sin(a); if (nav.walkable(x+c*r, y+n*r)) {ox += c; oy += n; free++;}}
+  // Head-on into a wall stops. The tip of a corner has open ground on both sides of it, so walk round it instead.
+  const open = Math.hypot(ox, oy), tip = free > 10;
+  if (!tip && open > 1.5 && Math.abs(vx*oy-vy*ox) < Math.sin(SIDE)*s*open && vx*ox+vy*oy < 0) return from;
   for (let k = 1; k <= 7; k++) {
     const len = Math.cos(k*SIDE);
     const options = [1, -1].map(sign => {const c = Math.cos(sign*k*SIDE), n = Math.sin(sign*k*SIDE), dx = (vx*c-vy*n)*len, dy = (vx*n+vy*c)*len;
       return {dx, dy, open:nav.clearLine(from, [x+dx, y+dy]), lean:dx*ox+dy*oy};}).filter(o => o.open);
     if (!options.length) continue;
-    if (options.length === 2 && Math.abs(options[0].lean-options[1].lean) < 1e-6*s) return from;
+    if (options.length === 2 && !tip && Math.abs(options[0].lean-options[1].lean) < 1e-6*s) return from;
     const best = options.length === 1 || options[0].lean > options[1].lean ? options[0] : options[1];
     return [x+best.dx, y+best.dy];
   }
   return from;
 }
 
-export function walkStep(actor, nav, dt, now, input, {speedMultiplier=1}={}) {
+// A browser frame is 1/60 s and a server tick is three of them. Both walk in the same small steps: one long step meets
+// a corner at another spot than three short ones, so the server stopped dead where the browser had gone round.
+const WALK_TICK = 1/60;
+export function walkStep(actor, nav, dt, now, input, options) {
+  const ticks = Math.max(1, Math.round(dt/WALK_TICK)), {x, y} = actor;
+  for (let i = 0; i < ticks; i++) walkTick(actor, nav, dt/ticks, now, input, options);
+  if (ticks === 1) return;
+  actor.travel = Math.hypot(actor.x-x, actor.y-y) / dt;
+  if (actor.travel > .001) actor.action = 1;
+}
+
+function walkTick(actor, nav, dt, now, input, {speedMultiplier=1}={}) {
   actor.jumpLeft = Math.max(0, (actor.jumpLeft ?? 0) - dt);
   actor.previousX = actor.x;
   actor.previousY = actor.y;
@@ -176,8 +191,9 @@ export function separateActors(actors, nav, dt) {
     if (d >= space) return;
     if (d < 1e-6) { dx = 1; dy = 0; d = 1; }
     const nx = dx/d, ny = dy/d, push = Math.min(space-Math.hypot(b.x-a.x, b.y-a.y), most);
+    // Someone stands where you are going: stop beside them. Not in a slide, which only passes them by.
     for (const [me, other] of [[a, b], [b, a]]) {
-      if (me.path?.length === 1 && Math.hypot(me.path[0][0]-other.x, me.path[0][1]-other.y) < space) me.path = [];
+      if (me.path?.length === 1 && !sliding(me) && Math.hypot(me.path[0][0]-other.x, me.path[0][1]-other.y) < space) me.path = [];
     }
     const closing = ((b.x-b.previousX)-(a.x-a.previousX))*nx + ((b.y-b.previousY)-(a.y-a.previousY))*ny < 0;
     const side = closing ? push*.6 : 0, wa = a.sleeping ? 0 : b.sleeping ? 1 : .5, wb = 1-wa;

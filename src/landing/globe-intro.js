@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {GROUND_LQ, CLOUDS_LQ} from './intro-placeholders.js';
+import {DEEP_SEA, arrivedAt, seaAt} from './end-view.js';
 
 // A light globe for the landing, separate from the game: an ocean ball with the game's own island art laid
 // on it (Home on the front, its neighbours around it). It is on screen from the first frame, far away under
@@ -77,8 +78,10 @@ export async function createGlobeIntro(canvas, {home, ext = 'webp', neighbours =
 
   const globe = new THREE.Group();
   scene.add(globe);
-  // the sea is the live globe's: one flat colour, (.2, .52, .86) as the world view's planet shader paints it
-  const world = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshBasicMaterial({color:new THREE.Color().setRGB(.2, .52, .86, THREE.SRGBColorSpace)}));
+  // the sea is the live globe's: one flat colour, (.2, .52, .86) as the world view's planet shader paints it. As the
+  // camera comes down over Home it eases to the island's own light water (draw() below), as the game's does, and
+  // Home's rivers and lakes are holes in its picture, so they turn with it
+  const world = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshBasicMaterial({color:new THREE.Color().setRGB(...DEEP_SEA, THREE.SRGBColorSpace)}));
   globe.add(world);
   // an island laid on the ball as a patch of sphere: lon to the right, lat up, from the front of the ball
   const decal = (tex, lon, lat, w, h, r) => new THREE.Mesh(
@@ -417,8 +420,9 @@ export async function createGlobeIntro(canvas, {home, ext = 'webp', neighbours =
     // the globe's clouds: none behind the title on phones,
     // and none of the near clouds that came in during the dive
     sky.forEach(sp => {sp.visible = !isPhone; const {x, y, z, drift} = sp.userData; sp.position.set(x - drift * t / 1000, y, z);});   // group 4: one slow, steady drift (no bob: it read as back and forth)
-    const fadeOut = 1 - smooth01((z - .25) / .65);   // the planet's cloud layer and rim thin out over most of the dive, never in one gulp
+    const arrived = arrivedAt(z), fadeOut = 1 - arrived;   // the planet's cloud layer and rim thin out over most of the dive, never in one gulp
     halo.material.uniforms.k.value = rim.material.uniforms.k.value = clouds.material.uniforms.k.value = fadeOut;
+    world.material.color.setRGB(...seaAt(arrived), THREE.SRGBColorSpace);   // with them, so the colour never changes on a bare ball
     clouds.material.uniforms.phase.value = t / 1000 * .06;   // the cloud layer drifts over the sea
     halo.material.uniforms.c.value.set(0, 0, 0).applyMatrix4(camera.matrixWorldInverse);
     halo.material.uniforms.w.value = 7 * 2 * camera.position.length() * tanH / height;   // 7 px at the ball's distance
@@ -442,11 +446,20 @@ export async function createGlobeIntro(canvas, {home, ext = 'webp', neighbours =
   }
   const tmp = new THREE.Vector3();
   const homeOnScreen = t => {camAt(t); [globe.rotation.x, globe.rotation.y] = rotAt(t); globe.updateMatrixWorld(); const p = homeAt(t).project(camera); return [(p.x + 1) / 2 * width, (1 - p.y) / 2 * height];};
+  // where a place on Home's picture (u, v from its top left) sits on the end screen, and how many px wide the picture is there
+  const spotOnScreen = (u, v) => {
+    camAt(total);
+    const at = u => {const lon = (u - .5) * ISLAND.width, lat = (.5 - v) * ISLAND.height, r = 1.0015;
+      const p = new THREE.Vector3(Math.sin(lon) * Math.cos(lat) * r, Math.sin(lat) * r, Math.cos(lon) * Math.cos(lat) * r).project(camera);
+      return [(p.x + 1) / 2 * width, (1 - p.y) / 2 * height];};
+    const [x, y] = at(u);
+    return [x, y, (at(u + .01)[0] - x) * 100];
+  };
   renderer.compile(scene, camera);   // build every shader now, not on the first frame of the intro
   let lastT = 0;
   // the end screen is always the last frame of the intro, so it never depends on which frame a hidden tab last drew
   const still = () => {if (disposed) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); resize(); draw(Math.max(lastT, total));};
-  return {total, draw, resize, still, progress, timing:T, land:F.land, homeOnScreen, homeReady, destroy() {
+  return {total, draw, resize, still, progress, timing:T, land:F.land, homeOnScreen, spotOnScreen, homeReady, destroy() {
     if (disposed) return;
     disposed = true; opened?.(); opened = null;
     // free everything once the canvas has left the page (the game took over). If it is still on the page, a

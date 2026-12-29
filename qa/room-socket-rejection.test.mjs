@@ -59,7 +59,7 @@ test('room keeps a throttled socket open, coalesces movement, and acknowledges d
 
   info.tokens = 0;
   send({type: 'input', seq: 5, x: -1, y: 0});
-  t.mock.timers.tick(350);
+  t.mock.timers.tick(800);
   room.step();
   assert.deepEqual(info.input, {x: 0, y: 0});
   assert.equal(info.ack, 5);

@@ -242,7 +242,7 @@ test('your name and confirmed friends stay visible below the 30% threshold for o
   {id:'friend',accountId:2,login:'friend'},
   {id:'pending',accountId:'3',login:'pending'},
   {id:'other',accountId:'4',login:'other'},
- ].map(pose=>({x:0,y:0,mode:'walking',emoteVersion:0,...pose}));
+ ].map((pose,i)=>({x:i*800-1200,y:0,mode:'walking',emoteVersion:0,...pose}));   // apart, so no tag covers another
  const bubble={style:{},hidden:true};
  for(const pose of poses) game.liveRigs.set(pose.id,{isPlayer:Boolean(pose.player),emoteVersion:0});
  game.chatBubbles=new Map([['other',{bubble}]]);

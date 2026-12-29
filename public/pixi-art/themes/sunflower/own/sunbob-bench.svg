@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="243" viewBox="0 0 300 243">
+<g stroke="#39472d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="flower">
+<g fill="#f4bf3e">
+<path d="M-12-17C-25-39-18-48-8-45Q2-48 9-31L10-17Z"/>
+<path d="M8-20C11-44 23-48 29-38Q39-33 29-13L19-5Z"/>
+<path d="M20-10C42-25 49-15 44-6Q49 6 25 12L15 9Z"/>
+<path d="M21 7C45 15 43 28 32 28Q26 40 9 23L7 13Z"/>
+<path d="M9 19C20 40 10 46 2 40Q-10 44-14 22L-8 13Z"/>
+<path d="M-9 19C-25 37-36 32-33 21Q-42 13-21 2L-12 3Z"/>
+<path d="M-20 7C-43 8-49-4-39-10Q-38-23-17-17L-11-7Z"/>
+<path d="M-20-12C-35-30-30-40-19-35Q-8-42 0-19L-6-10Z"/>
+</g>
+<path d="M-11-27Q-20-42-10-40L-3-27M17-26Q22-39 26-34L23-24M-30-9Q-39-9-35-13L-26-13" fill="none" stroke="#ffe794" stroke-width="5"/>
+<ellipse rx="23" ry="22" fill="#b47b37"/>
+<path d="M-20 5Q-4 21 21 2C18 27-15 32-20 5Z" fill="#8e5e30" stroke="none"/>
+<path d="M-14-9Q-9-17 3-15" fill="none" stroke="#e0ae61" stroke-width="5"/>
+<g fill="#39472d" stroke="none"><ellipse cx="-8" cy="1" rx="2" ry="2.6"/><ellipse cx="2" cy="5" rx="2" ry="2.6"/><ellipse cx="10" cy="-3" rx="2" ry="2.6"/><ellipse cx="-2" cy="-6" rx="2" ry="2.6"/></g>
+</g></defs>
+<!-- Rear feet, wooden back supports -->
+<path d="M60 120L79 124L75 197Q67 202 57 195Z" fill="#bc883b"/>
+<path d="M251 139L269 142L267 207Q257 213 248 205Z" fill="#bc883b"/>
+<path d="M60 60L78 62L78 151L59 148Z" fill="#e3b14c"/>
+<path d="M232 65L249 68L251 161L232 158Z" fill="#e3b14c"/>
+<path d="M55 100L252 110L251 129L53 119Z" fill="#bc883b"/>
+<use href="#flower" transform="translate(65 53) scale(.94)"/>
+<use href="#flower" transform="translate(150 49) scale(1.03)"/>
+<use href="#flower" transform="translate(236 61) scale(.94)"/>
+<path d="M83 117Q94 96 115 105Q109 123 83 117ZM195 121Q181 98 166 104Q167 124 195 121Z" fill="#86a34d" stroke-width="3"/>
+<!-- Chunky seat, a shallow top plane and deep front edge -->
+<path d="M37 126L274 139L297 172L263 199L3 173Z" fill="#e3b14c"/>
+<path d="M4 173L263 191L297 166L297 183L265 211L4 191Z" fill="#bc883b"/>
+<path d="M18 155L282 173M28 141L274 156" fill="none" stroke-width="3"/>
+<path d="M29 195L49 197L48 234Q38 240 26 234Z" fill="#e3b14c"/>
+<path d="M48 198L54 195L54 230L48 234Z" fill="#bc883b"/>
+<path d="M239 210L260 212L259 239Q248 243 237 237Z" fill="#e3b14c"/>
+<path d="M259 212L266 207L266 234L259 239Z" fill="#bc883b"/>
+<path d="M59 128L270 140" fill="none" stroke="#ffe29a" stroke-width="3"/>
+<path d="M12 176L253 193" stroke="#ffe29a" stroke-width="5"/>
+<path d="M59 77Q65 81 73 78M145 70Q153 74 163 69M231 81Q238 85 246 81" fill="none" stroke="#e0ae61" stroke-width="3"/>
+<path d="M53 149Q66 146 80 150M174 167Q186 164 199 167M98 182Q111 180 123 183" fill="none" stroke="#bc883b" stroke-width="2.5"/>
+<path d="M17 160L13 164M270 158L277 163" stroke="#ffe29a" stroke-width="5"/>
+
+<g fill="#bc883b" stroke-width="2"><ellipse cx="71" cy="143" rx="3" ry="2"/><ellipse cx="259" cy="155" rx="3" ry="2"/><ellipse cx="26" cy="173" rx="3" ry="2"/><ellipse cx="254" cy="189" rx="3" ry="2"/></g>
+<path d="M147 159C137 153 125 156 126 160C129 164 142 164 147 159Z" fill="none" stroke="#bc883b" stroke-width="2"/>
+</g>
+</svg>

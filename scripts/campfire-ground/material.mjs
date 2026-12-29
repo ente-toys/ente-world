@@ -7,10 +7,12 @@ const els=n=>Array.from(n.childNodes??[]).filter(n=>n.nodeType===1);
 const ellipse=(x,y,rx,ry)=>{const p=new Path2D();p.ellipse(x,y,rx,ry,0,0,Math.PI*2);return p;};
 const op=(a,b,kind)=>a.op(b.asWinding(),kind).asWinding();
 const union=ps=>ps.reduce((a,b)=>op(a,b,PathOp.Union),new Path2D());
+// The fire's clearing and the lanes that carry every centre path end into it.
+export const centrePlan=read(new URL('./centre-plan.json',import.meta.url));
 export function routeWidths(world,placement){
- const n=world.paths.length-placement.links.length;
+ const links=world.paths.length-centrePlan.links.length,n=links-placement.links.length;
  const original=read('scripts/bigger-community/baseline/world.json');
- return world.paths.map((_,i)=>i<n?(original.pathWidths[i]>=180?128:104):placement.links[i-n].kind==='main'?128:104);
+ return world.paths.map((_,i)=>i>=links?centrePlan.links[i-links].width:i<n?(original.pathWidths[i]>=180?128:104):placement.links[i-n].kind==='main'?128:104);
 }
 function closedCurve(points){
  const q=points.slice(0,-1);let d=`M${q[0].join(' ')}`;
@@ -25,11 +27,12 @@ export async function composeGround(source){
  const groups=els(root),outer=groups[6],centre=groups.at(-1);
  const oldPaths=els(centre).filter(n=>n.getAttribute('data-name')==='Footpaths');
  const lines=els(oldPaths[0]).map(n=>n.getAttribute('d'));
- const routes=[...lines.map((d,i)=>stroke(d,widths[i])),...placement.links.map((l,i)=>stroke(l.kind==='main'?closedCurve(l.points):curve(l.points),widths[lines.length+i]))];
+ const routes=[...lines.map((d,i)=>stroke(d,widths[i])),...placement.links.map((l,i)=>stroke(l.kind==='main'?closedCurve(l.points):curve(l.points),widths[lines.length+i])),
+  ...centrePlan.links.map(l=>stroke(curve(l.points),l.width))];
  const wet=union(world.water.map(w=>w.poly?new Path2D(ring(w.poly)):ellipse(w.x,w.y,w.rx,w.ry)));
  const coast=new Path2D(ring(world.coast)),dry=op(new Path2D(coast),wet,PathOp.Difference);
  const contacts=union(placement.shapes.filter(s=>s.solid).map(s=>{const p=new Path2D(ring(s.poly));return op(new Path2D(p),stroke(p,40),PathOp.Union);}));
- let floor=union([...routes,...placement.courts.map(c=>new Path2D(c.d))]);
+ let floor=union([...routes,...placement.courts.map(c=>new Path2D(c.d)),new Path2D(closedCurve([...centrePlan.clearing,centrePlan.clearing[0]]))]);
  const expanded=op(new Path2D(floor),stroke(floor,44),PathOp.Union);
  floor=op(new Path2D(expanded),stroke(expanded,44),PathOp.Difference);
  floor=op(op(floor,contacts,PathOp.Difference),dry,PathOp.Intersect).simplify().asWinding();

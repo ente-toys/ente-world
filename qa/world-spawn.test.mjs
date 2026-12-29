@@ -17,7 +17,7 @@ test('every playable main island has safe, varied arrival points', () => {
   const random = seeded();
   for (const island of WORLD_ISLANDS) {
     const options = {karma:5, hasRoom:id => id === island.id, random};
-    const first = pickWorldSpawn(options), second = pickWorldSpawn(options);
+    const first = pickWorldSpawn(options), second = pickWorldSpawn({...options, occupied:[first]});
     assert.equal(first?.islandId,island.id);
     assert.equal(second?.islandId,island.id);
     const nav = mapOf(island.id).nav();

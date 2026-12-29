@@ -30,23 +30,35 @@ export function rinkTilt(ice, speed, time, reduced=false) {
 }
 
 export const ICE_SPEED = 300, ICE_SPIN = 7, ICE_CRASH = .7;
+// While this is true the ice has the Ducky and nothing steers it. In phase 'done' it is on its own feet: walking to where
+// you tapped, or standing. An older browser or room walks in that phase too. With `tap`, a key starts a new slide.
+export const sliding = actor => !!actor.ice && actor.ice.phase!=='done';
+// A tap or the Board button says so when it was pressed in a slide. The room can be this many steps short of the ice then.
+export const BEHIND_STEPS = 4;
 export function stepRink(actor, nav, dt, input, move) {
   const rink=nav.rink;
   if (!rink || actor.mode==='sailing') {actor.ice=null;return false;}
   if (typeof input.reducedMotion==='boolean') actor.reducedMotion=input.reducedMotion;
-  const reduced=actor.reducedMotion===true;
+  const reduced=actor.reducedMotion===true, manual=!!(input.x||input.y);
   let ice=actor.ice;
   if (ice?.phase==='crash') {
     ice.elapsed+=dt;
     if (ice.elapsed<ICE_CRASH) {actor.travel=0;actor.pace=0;actor.action=0;actor.until=0;return true;}
     ice.phase='done';
+    // Tapped meanwhile: the way there starts here, not where the slide was then.
+    if (actor.path.length && !manual) actor.path=nav.route(actor.x,actor.y,...actor.path.at(-1));
   }
   if (!onIce(nav,actor.x,actor.y)) {actor.ice=null;return false;}
-  if (ice?.phase==='done') return false;
+  // Only a key starts a slide, or the last steps after letting go of one.
+  const coast=!manual && !actor.path.length && actor.heading && actor.pace>0;
+  if (!ice && !manual && !coast) ice=actor.ice={phase:'done',elapsed:0,tap:true};
+  if (ice?.phase==='done') {
+    if (actor.path.length && !manual) ice.tap=true;
+    if (!manual || !ice.tap) return false;
+    ice=null;
+  }
   if (!ice) {
-    const manual=input.x||input.y, len=manual?Math.hypot(input.x,input.y):0;
-    const next=actor.path?.[0], nd=next?Math.hypot(next[0]-actor.x,next[1]-actor.y):0;
-    const dir=manual?[input.x/len,input.y/len]:actor.heading??(nd>1?[(next[0]-actor.x)/nd,(next[1]-actor.y)/nd]:[Math.sin(actor.turn),Math.cos(actor.turn)]);
+    const len=Math.hypot(input.x,input.y), dir=manual?[input.x/len,input.y/len]:actor.heading;
     ice=actor.ice={phase:'glide',elapsed:0,vx:dir[0]*ICE_SPEED,vy:dir[1]*ICE_SPEED};
     actor.path=[];actor.until=0;
   }

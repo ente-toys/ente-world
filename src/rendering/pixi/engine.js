@@ -42,6 +42,7 @@ import {createRowboat} from './rowboat.js';
 import {loadBoatViews,prepareBoatViews} from './boat-views.js';
 import {createMooredBoats} from './sailboats.js';
 import {createTravelView} from './travel-view.js';
+import {pirateHulls} from './sea-life.js';
 import {createArchipelago} from './archipelago.js';
 import {copyHolding} from '../../world/sphere-shores.js';
 import {createWorldView} from './world-view.js';
@@ -55,6 +56,8 @@ import {reframeIslet} from '../../world/islet-placement.js';
 import {ambientOf, artOf, mapFor, mapOf, prepareIslandMap, islandMapReady} from '../../world/island-maps.js';
 import {recoverArt, finalTextureSource, isArtPlaceholder, artPlaceholder, settleArtStep} from './art/art-recovery.js';
 import {loadThemeArt} from './art/theme-art.js';
+import {createPropFade} from './prop-fade.js';
+import {pickNameTags,tagBox,bubbleBox,tagLimit,TAG_PICK_MS,TAG_FADE_MS} from './name-tags.js';
 import {telescopeNear,telescopePeerAt, telescopeArrived} from './telescope.js';
 import {setSailingHarbor} from './sailing-fx.js';
 import {createButterfly,butterflyPose} from './environment/butterflies.js';
@@ -64,8 +67,10 @@ import {Application, Assets, Container, Graphics, Sprite, TilingSprite, Texture,
 import rawWorld from '../../../assets/world/world.json';
 import art from '../../world/home/art-manifest.json';
 import {pickWorldSpawn} from '../../gameplay/world-spawn.js';
+import {globeLift} from '../../gameplay/arrival-spots.js';
 import {createSimulation} from '../../gameplay/simulation.js';
 import {startJump,jumpHeight,jumpPose,JUMP_SECONDS,MUSEUM_DOOR,atMuseumDoor} from '../../gameplay/player-motion.js';
+import {sliding} from '../../gameplay/rink-slide.js';
 import {createDust} from './environment/dust.js';
 import {createPlantReactions, LEAF_TEXTURE} from './environment/plant-reactions.js';
 import {createRinkTrails} from './environment/rink-trails.js';
@@ -108,6 +113,7 @@ function contactShadow(prop) {
   return new Graphics().ellipse(sx, sy, rx, ry).fill({color, alpha});
 }
 const acquireGround = (src, resolution) => acquire(src, resolution, {mipmaps: false});
+const inScroller = node => node ? node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY) || inScroller(node.parentElement) : false;
 
 export class PixiIsland {
   constructor({onError = () => {}, onInteriorChange = () => {}, room = null, chatLayer = null, chatEditor = null, nameLayer = null, transparent = false, renderResolution, randomArrival = false, onArrival = () => {}, onGlobeChange = () => {}, onPhotoReady, onTeleport} = {}) {
@@ -375,7 +381,7 @@ export class PixiIsland {
       // Globe and open-sea scenery are prepared on demand, outside walking.
       globalThis.__duckyPin=()=>this.worldView?.pinPoint();globalThis.__duckyRigid=()=>this.rigidReadback();
       if (this.room) {
-        this.travelView=await createTravelView(this.objects,this.water,this.decks);
+        this.travelView=await createTravelView(this.objects,this.water,this.decks,{load:src=>acquire(src,2),unload:release});
         if (this.disposed) {this.travelView.dispose(); return;}
         this.travelView.fx.waterSplash=(x,y)=>{if (this.artShown === 'home') this.waterFX?.splash(x,y,.85,30);};
         this.switchIsland(this.room.islandId);
@@ -543,6 +549,7 @@ export class PixiIsland {
 
   switchIsland(id) {
     const previousIsland=this.islandId;
+    this.propFade?.reset();
     const landed=this.player?.mode==='walking'?isletWalks(id).find(w=>near(this.player,w.land,100))?.islet:null;
     const reference={...this.camera};
     const reframe=p=>landed?reframeIslet(previousIsland,id,landed,p):unplaceRigid(previousIsland,id,p,reference);
@@ -698,8 +705,8 @@ export class PixiIsland {
         this.gust = clamp(movement.dx * .005, -.5, .5);
       } else return;
       // A finger drag or pinch frees the camera only for a while: phones have no F, so it comes back on its own.
-      if (event.pointerType === 'touch' && this.follow && this.player) this.refollow = true;
-      this.follow = false;
+      if (event.pointerType === 'touch' && (this.followOnReturn || this.follow && this.player)) this.refollow = true;
+      this.follow = this.followOnReturn = false;
       this.fitMode=false;
       if (this.birdEye || movement.after.length > 1) this.constrain(this.target);
       else {this.constrain(this.camera); Object.assign(this.target, this.camera);}
@@ -737,16 +744,26 @@ export class PixiIsland {
       else zoomAt(this.target, next, p.x, this.height / 2 + (p.y - this.height / 2) / TILT, this.width, this.height);
       this.follow = false;this.fitMode=false;this.constrain(this.target);
     }, {passive: false});
+    // Did a click or the Tab key put the focus where it is? Only a button reached with Tab is waiting for keys.
+    this.listen(window, 'pointerdown', () => {this.clicking = true;}, true);
+    this.listen(window, 'keydown', event => {if (event.key === 'Tab') this.clicking = false;}, true);
     this.listen(window, 'keydown', event => {
       markArtActivity();
-      if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT|BUTTON|^A$/.test(event.target?.tagName) || event.target?.isContentEditable) return;
+      if (event.defaultPrevented || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target?.tagName) || event.target?.isContentEditable) return;
       const key = event.key.toLowerCase();
+      // A button you clicked keeps the focus, but the keys are for the Ducky again. One you reached with Tab keeps Space and
+      // Enter, and the arrows when it sits in a panel that scrolls.
+      const button = /^(BUTTON|A|SUMMARY)$/.test(event.target?.tagName) && event.target;
+      if (button && (button.closest('dialog,[role=dialog],[role=tablist]') ||
+          !this.clicking && ([' ','enter'].includes(key) || /^(arrow|home)/.test(key) && inScroller(button)))) return;
       if (this.globeOpen && ['escape','home','0','f'].includes(key)) {event.preventDefault(); this.closeGlobe(); return;}
       if (this.globeOpen && ['+','='].includes(key)) {event.preventDefault(); this.closeGlobe(); return;}
       if (this.globeBusy()) return;   // no walking, emotes or travel keys while the globe is up
       if (!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','q','e','1','2','3','4','5','6','7','m','f','home','0','+','=','-',' ','enter','shift'].includes(key)) return;
       event.preventDefault();
+      if (button && this.clicking) this.canvas.focus({preventScroll:true});   // or the button still answers when the key comes up
       this.keys.add(key);
+      if (event.shiftKey) this.keys.add('shift');   // Shift does not repeat, so after Cmd or a visit to another window only this tells
       if (event.repeat) return;
       if (!['f','home','0','+','=','-'].includes(key)) this.audio.unlock();
       if (key === ' ') this.jump();
@@ -764,7 +781,8 @@ export class PixiIsland {
         this.fly=null; {const prev=this.target.zoom,next=clamp(prev * (key === '-' ? .8 : 1.25), this.zoomFloor(), this.zoomCeiling()); if(this.follow&&this.player)this.target.zoom=next; else {if(next>prev)this.zoomTowardPlayer(prev,next); else this.target.zoom=next; this.follow=false;}}this.fitMode=false;this.constrain(this.target);
       }
     });
-    this.listen(window, 'keyup', event => this.keys.delete(event.key.toLowerCase()));
+    // macOS never reports a key let go while Cmd is down, so forget them all when Cmd comes up; a key still held repeats.
+    this.listen(window, 'keyup', event => {if (event.key === 'Meta') this.keys.clear(); else this.keys.delete(event.key.toLowerCase());});
     this.listen(window, 'blur', () => this.stopInput());
     this.listen(document, 'visibilitychange', () => {
       this.stopInput();
@@ -781,6 +799,14 @@ export class PixiIsland {
     this.touchInput={x,y,run};
     if ((x || y) && this.player && !this.globeOpen) {this.follow=true; this.fitMode=false;}
   }
+  // A dropped connection takes your Ducky away for a moment. Keys still held and the camera carry on when it is back.
+  playerCameOrWent(player) {
+    this.hadPlayer = Boolean(player);
+    this.updateControlLabel();
+    if (!player) {this.followOnReturn = this.follow; this.follow = false; this.markerUntil = 0;}
+    else if (this.followOnReturn) {this.followOnReturn = false; if (!this.fitMode && !this.birdEye) this.follow = true;}
+  }
+
   stopInput() {
     this.keys.clear();
     this.touchInput={x:0,y:0};
@@ -920,7 +946,7 @@ export class PixiIsland {
         else if ((near(p,harbor.water,140) || near(p,harbor.land,120)) && canDock(this.player)) this.dock();
         return;
       }
-      const boat=this.room.boatPoses().find(boat => near(p,{x:boat.x,y:boat.y-45},100));
+      const boats=this.room.boatPoses().filter(boat => near(p,{x:boat.x,y:boat.y-45},100)), boat=boats.find(boat => !boat.occupant) ?? boats[0];
       if (boat) {this.room.board(boat.id); this.follow=true; this.fitMode=false; return;}
     }
     if (this.artShown === 'home') this.waterFX?.splash(p.x, p.y, .65, 24);
@@ -931,12 +957,15 @@ export class PixiIsland {
     if (!this.player) return;
     const here = this.artShown === 'home' ? this.localDucks : this.localDucks.filter(duck => duck.player);
     const candidates = this.room ? [this.player, ...this.room.poses().filter(duck => !duck.player), ...here] : here;
-    const hit = candidates.find(duck => {
-      if (duck.action !== 7) return Math.hypot(p.x - duck.x, p.y - (duck.y - 50)) < hitRadius;
+    const away = duck => Math.hypot(p.x - duck.x, p.y - (duck.y - 50));
+    const touched = candidates.filter(duck => {
+      if (duck.action !== 7) return away(duck) < hitRadius;
       const width = Math.max(62, 20 / this.camera.zoom);
       const height = Math.max(31, 12 / this.camera.zoom);
       return Math.hypot((p.x - duck.x) / width, (p.y - (duck.y - 27)) / height) < 1;
     });
+    // In a crowd the tap means the Ducky nearest the finger; your own always wins.
+    const hit = touched.includes(this.player) ? this.player : touched.sort((a,b) => away(a) - away(b))[0];
     const now = performance.now();
     if (hit === this.player) {
       this.triggerEmote(now - this.lastTap < 450 ? 3 : 2);
@@ -947,6 +976,7 @@ export class PixiIsland {
         hit.turn = Math.atan2(this.sim.player.x-hit.x, this.sim.player.y-hit.y);
       }
       this.triggerEmote(6);
+      if (hit.accountId) this.room?.onTapPlayer?.(hit);
     } else {
       this.lastTap = -Infinity;
       this.setDestination(p);
@@ -1470,7 +1500,7 @@ export class PixiIsland {
   renderLiveCopies(target, copies, visitors=[]) {
     if (!copies.length) return;
     const transient=this.transientForCopies();
-    const hide=[this.archipelago.root, this.ocean, ...(this.isletView?.transient()??[]), ...transient].filter(o => o?.visible);
+    const hide=[this.archipelago.root, this.ocean, this.travelView?.sea.layer, ...(this.isletView?.transient()??[]), ...transient].filter(o => o?.visible);
     hide.forEach(o => {o.visible=false;});
     const sets=[...new Set([this.artShown, ...copies.map(i => i.map)])];
     const props=sets.flatMap(id => this.artProps(id)).map(p => [p, p.sprite.visible, p.shadow?.visible]);
@@ -1786,11 +1816,7 @@ export class PixiIsland {
     this.room?.setAlpha(this.accumulator * 60);
     const player = this.player;
     this.updateTeleporter();
-    if (Boolean(player) !== this.hadPlayer) {
-      this.hadPlayer = Boolean(player);
-      this.updateControlLabel();
-      if (!player) { this.keys.clear(); this.follow = false; this.markerUntil = 0; }
-    }
+    if (Boolean(player) !== this.hadPlayer) this.playerCameOrWent(player);
     if(this.pirateFleet){
       const occupied=(this.room?.boats??[]).filter(b=>b.occupant).map(b=>pirateBoatPoint(b,this.islandId));
       if(player?.mode==='sailing')occupied.push(pirateBoatPoint({...player,islandId:this.islandId},this.islandId));
@@ -1802,7 +1828,7 @@ export class PixiIsland {
     if (player && player.mode !== 'sailing') {
       const atDoor = this.artShown === 'home' && mapOf(this.islandId).home && atMuseumDoor(player.x, player.y);
       if (!indoors && atDoor && this.doorArmed && !this.interior && !this.interiorFailed) this.stopInput();
-      if (this.interior && !indoors && atDoor && this.doorArmed && this.playerRig()) {this.doorArmed = false; this.sim.stopInput(); this.interior.enter(this.playerRig(), this.width, this.height); this.onInteriorChange(true); this.scene.visible = false; if (this.nameLayer) this.nameLayer.style.visibility = 'hidden';}
+      if (this.interior && !indoors && atDoor && this.doorArmed && this.playerRig()) {this.doorArmed = false; this.propFade?.reset(); this.sim.stopInput(); this.interior.enter(this.playerRig(), this.width, this.height); this.onInteriorChange(true); this.scene.visible = false; if (this.nameLayer) this.nameLayer.style.visibility = 'hidden';}
       if (!atDoor && player.y > MUSEUM_DOOR.y + 60) this.doorArmed = true;
       if (this.interior?.active && this.interior.update(dt, input, this.width, this.height, t, reduced)) {
         this.interior.leave(this.objects, .88 * .24 * 3); this.onInteriorChange(false); this.scene.visible = true;
@@ -1823,7 +1849,8 @@ export class PixiIsland {
     if (this.follow) this.refollow = false;
     if (this.follow && player) {
       const shown=this.playerView();
-      Object.assign(this.target, {x:shown.x, y:shown.y-90});
+      const lift=this.islandId==='isle-251'?globeLift(shown.x,shown.y,this.camera.zoom,this.height):0;
+      Object.assign(this.target, {x:shown.x, y:shown.y-90-lift});
     }
     if (this.birdEye && this.spin && !this.gestures.pointers.size && !reduced) {
       const coast=coastGlobeSpin(this.spin,dt);
@@ -1908,7 +1935,8 @@ export class PixiIsland {
     const boatPoses=boatsForView(this.room,now/1000,()=>
       this.room && import.meta.env.DEV && this.archipelago && this.globeT<.97
         ? previewMoorings(this.archipelago.islands,this.camera,this.width,this.height,TILT) : []);
-    this.travelView?.update(boatPoses,t,reduced,visible,player,this.camera);
+    this.travelView?.update(boatPoses,t,reduced,visible,player,this.camera,
+      {islandId:this.islandId,sailing,globe:this.globeOpen||this.globeT>.001,halfWidth,halfHeight,obstacles:sailing?pirateHulls(this.pirateView):[]});
     if(this.pirateFleet){
       this.pirateView?.update(this.islandId,this.camera,t,dt,reduced,visible);
       this.canvas.dataset.pirateCpuMs=this.pirateFleet.stats.cpuMs.toFixed(3);
@@ -1988,6 +2016,7 @@ export class PixiIsland {
     this.arts?.get(this.artShown)?.icelandLife?.current?.update(t, reduced, visible, flatVisible && this.scene.visible, player, live);
     if (homeShown && flatVisible) this.waterFX?.edge([...this.localDucks, ...live]);
     if (this.room) this.renderLiveDucks(live, dt, t, reduced, visible, now);
+    this.fadeCovering(player, now, dt, reduced);
     this.karmaView?.update(dt,t,reduced,visible);
     this.plantReactions?.update(t);
     this.ripples.forEach(({sprite, phase,x,y}) => {sprite.position.set(x+(reduced?0:Math.sin(t*.18+phase)*6),y+(reduced?0:Math.sin(t*.24+phase)*2));sprite.scale.set(reduced ? 1 : 1 + Math.sin(t*.8+phase)*.22); sprite.alpha = reduced ? .35 : .35 + Math.sin(t+phase)*.2;});
@@ -2175,6 +2204,40 @@ export class PixiIsland {
     return i >= 0 ? this.rigs[i] : null;
   }
 
+  // Trees and buildings in front of your own Ducky go see-through while it is behind them.
+  fadeCovering(player, now, dt, reduced) {
+    if (this.globeT > 0) {this.propFade?.reset(); return;}
+    const root = player && player.mode !== 'sailing' && !this.globeOpen && !this.arrival ? this.playerRig()?.root : null;
+    (this.propFade ??= createPropFade()).update(this.artProps(this.artShown),
+      root?.visible ? {x:root.x, y:player.y, z:root.zIndex} : null, this.objects, now, dt, reduced);
+  }
+
+  isFriend(pose) {return pose.accountId != null && Boolean(this.room?.confirmedFriendIds?.has(String(pose.accountId)));}
+
+  // The ids of the Duckies whose tags fit on screen. Chosen a few times a second, or at once when the crowd changes.
+  pickTags(poses, now) {
+    const state = this.nameTags ??= {shown:new Set(), at:-Infinity};
+    const friends = this.room?.confirmedFriendIds, bubbles = this.chatBubbles.size;
+    if (state.on && now >= state.at && now - state.at < TAG_PICK_MS && state.count === poses.length &&
+        state.friends === friends && state.bubbles === bubbles) return state.shown;
+    const me = this.player ?? poses.find(pose => pose.player);
+    const centre = me ? this.duckLabelPosition(me) : {x:this.width / 2, y:this.height / 2};
+    const tags = [], taken = [];
+    for (const pose of poses) {
+      const at = this.duckLabelPosition(pose);
+      if (at.x < 0 || at.x > this.width || at.y < 0 || at.y > this.height) continue;
+      const chat = this.chatBubbles.get(pose.id);
+      if (chat) taken.push(bubbleBox(chat.bubble.textContent ?? '', at.x, at.y + CHAT_LABEL_GAP, this.width));
+      if (!pose.login) continue;
+      const self = Boolean(pose.player);
+      tags.push({id:pose.id, box:tagBox(pose.login, at.x, at.y, self), pinned:self || this.isFriend(pose),
+        distance:Math.hypot(at.x - centre.x, at.y - centre.y)});
+    }
+    Object.assign(state, {on:true, at:now, count:poses.length, friends, bubbles,
+      shown:pickNameTags(tags, {shown:state.shown, taken, limit:tagLimit(this.width)})});
+    return state.shown;
+  }
+
   async setPlayerOutfit(outfit) {
     const player = this.player;
     if (!player) throw new Error('Your duck is still arriving. Please try again.');
@@ -2192,7 +2255,8 @@ export class PixiIsland {
     const scopeProps = this.artShown === 'home' ? this.props : this.arts?.get(this.artShown)?.props;
     const showNameplates = this.nameLayer && !this.globeOpen;
     const showAllNames = this.camera.zoom >= DUCK_NAME_MIN_ZOOM;
-    const confirmedFriendIds = this.room?.confirmedFriendIds;
+    const pickedTags = showNameplates && showAllNames ? this.pickTags(poses, now) : null;
+    if (!pickedTags && this.nameTags) this.nameTags.on = false;
     for (const [id, entry] of this.liveRigs) {
       if (ids.has(id)) continue;
       entry.rig?.dispose();
@@ -2233,8 +2297,7 @@ export class PixiIsland {
         entry.login = pose.login;
         entry.nameplate = null;
       }
-      const showName = showNameplates && (showAllNames || isPlayer ||
-        (pose.accountId != null && confirmedFriendIds?.has(String(pose.accountId))));
+      const showName = showNameplates && (isPlayer || pickedTags?.has(id) || this.isFriend(pose));
       if (showName && pose.login && !entry.nameplate) {
         entry.nameplate = document.createElement('div');
         entry.nameplate.className = isPlayer ? 'pixi-duck-name pixi-duck-name--self' : 'pixi-duck-name';
@@ -2242,7 +2305,16 @@ export class PixiIsland {
         this.nameLayer.appendChild(entry.nameplate);
       }
       const nameplate = showName ? entry.nameplate : null;
-      if (!showName && entry.nameplate && !entry.nameplate.hidden) entry.nameplate.hidden = true;
+      if (showName) {
+        if (entry.tagOut != null && nameplate) nameplate.style.opacity = '';
+        entry.tagOut = null;
+      } else if (entry.nameplate && !entry.nameplate.hidden) {
+        // Crowded out: fade where it stands, then hide. The globe and the zoom limit hide at once, and so does
+        // a photo, which draws every tag that is not hidden at full strength.
+        if (entry.tagOut == null) {entry.tagOut = now; entry.nameplate.style.opacity = '0';}
+        if (!pickedTags || reducedMotion || this.pendingPhoto || now - entry.tagOut >= TAG_FADE_MS) entry.nameplate.hidden = true;
+        else {const at = this.duckLabelPosition(pose); this.placeLabel(entry.nameplate, at.x, at.y);}
+      }
       const chat = this.chatBubbles.get(id);
       if (nameplate || chat) {
         const anchor = this.duckLabelPosition(pose);
@@ -2292,7 +2364,7 @@ export class PixiIsland {
       entry.snowX = x; entry.snowY = y;
       if (rig.root.visible) {
         const simpleTurns = Boolean(detailed && !isPlayer && pose.mode==='walking' && action<=1 &&
-          !pose.jumpLeft && !pose.ice && !detailed.has(id));
+          !pose.jumpLeft && !sliding(pose) && !detailed.has(id));
         entry.animationDt = (entry.animationDt ?? 0) + dt;
         // Stagger the expensive joint updates. World positions still render every frame.
         entry.animationOffset ??= (parseInt(id.slice(0,8),16) || 0) % CROWD_ANIMATION_INTERVAL_MS;
@@ -2321,6 +2393,7 @@ export class PixiIsland {
     this.releasePreparedSheets();
     if (this.disposed) return;
     this.disposed = true;
+    this.propFade?.reset();
     this.islandPrefetch?.destroy();
     if (this.pendingPhoto) this.finishPhoto(this.pendingPhoto, new Error('The game view was closed.'));
     cancelAnimationFrame(this.raf);

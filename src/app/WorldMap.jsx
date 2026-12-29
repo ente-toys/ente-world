@@ -12,7 +12,7 @@ const height = NEARBY_MAP_HEIGHT * scale;
 // A minimal map: each island is its exact coastline in its real ground colour (sampled from its ground art), with a
 // sand rim, its rivers and ponds cut out in sea blue, and a dock dot. No island pictures are loaded for it.
 const GROUND = {home:'#93b72f', sunflower:'#98b933', pink:'#8fc63c', library:'#93b730', community:'#93b72f',
-  bog:'#815984', snow:'#f7f5fe'};
+  bog:'#815984', snow:'#cfdfea'};
 const SEA = '#6ec9de', SAND = '#f1e08f', BOAT = '/pixi-art/boat/spin/boat-00.svg', FRIEND = '#ff8fa6';
 const shapes = new Map();
 function islandShape(id) {
@@ -46,7 +46,7 @@ export default function WorldMap({island, globeOpen = false, indoors = false}) {
   const [iconSize, setIconSize] = useState(125);
   const [frame, setFrame] = useState({islands: [], playing: false, heading: 0, bogX: 0, bogY: 0, bogVisible: false, here: '', boats: '', friends: []});
   const mapUnitsPerPixel = iconSize / BOG_RADAR_SIZE_PX;
-  const outlineRadius = width / 2 + 2 * mapUnitsPerPixel; // centre of the 4px border
+  const outlineRadius = width / 2 + 1.5 * mapUnitsPerPixel; // centre of the 3px border
   useEffect(() => {
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(([entry]) => {
@@ -102,8 +102,8 @@ export default function WorldMap({island, globeOpen = false, indoors = false}) {
     return () => window.removeEventListener('keydown', key);
   }, [globeOpen, island]);
   return <>
-  {globeOpen && <button type="button" className="pixi-world-back" onClick={() => island.current?.closeGlobe()}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#564537" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  {globeOpen && <button type="button" className="pixi-world-back ui-btn" onClick={() => island.current?.closeGlobe()}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
     Back to island</button>}
   <button type="button" className={`pixi-world-map${globeOpen ? ' pixi-world-map--hidden' : ''}`} disabled={indoors || globeOpen}
     aria-label="Open the world view" title="Open the world view" onClick={() => island.current?.openGlobe()}>

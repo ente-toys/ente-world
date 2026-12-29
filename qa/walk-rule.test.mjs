@@ -43,12 +43,13 @@ test('anonymous legacy bases retain buildings and furniture while plants open',(
 // Read the live data independently of the regex fixtures above. Curved benches
 // have opaque filenames, while plant drawings still retain their visual masks.
 import {mapFor} from '../src/world/island-maps.js';
-test('live curved benches block and plant contours add no movement obstacle',()=>{
+test('live benches block and plant contours add no movement obstacle',()=>{
  let benches=0,plants=0;
  for(const theme of ['pink','library','community','snow']){
   const m=mapFor(theme),owners=new Set(m.walk.obstacles.map(o=>o.prop??o.name??o.id));
   for(const p of m.world.props){
-   if(/^Curved .*bench/i.test(p.name??'')){
+   // Campfire sits on its own benches and log seats, so those are read by drawing.
+   if(/^(?:Curved .*|Bow |Reading )bench/i.test(p.name??'')||/\/(?:bench-lavender|log-seat-front)\.svg$/.test(p.src)){
     assert.ok(owners.has(p.id),`${theme}: ${p.id} retains its bench blocker`);benches++;
    }
    if(/^(?:tree|bush|pine|shrub|hedge)[-.]/.test(p.src.split('/').at(-1))){
@@ -61,6 +62,6 @@ test('live curved benches block and plant contours add no movement obstacle',()=
   const m=mapFor(theme);assert.ok(m.walk.obstacles.some(o=>(o.prop??o.name??o.id)===id),id+' work prop/sculpture retains its full contour');
  }
  const n=mapFor('sunflower').nav();
- for(const point of [[4870,1232.8],[5820,1326.4],[2010,2165.6],[5898.7,4786.33]])
+ for(const point of [[4870,1232.8],[5820,1326.4],[2185,2210],[5898.7,4786.33]])
   assert.equal(n.walkable(...point),false,`anonymous original building/furniture ${point}`);
 });

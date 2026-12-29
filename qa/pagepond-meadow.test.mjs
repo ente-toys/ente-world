@@ -5,7 +5,9 @@ import {geometry, inPoly} from '../assets/world/island-geometry.mjs';
 import {mapOf} from '../src/world/island-maps.js';
 import {homePropY, homePropRotation} from '../src/rendering/pixi/environment/home-motion.js';
 
+import {layoutBeforeOwnLook} from './lib/own-look.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
+const before = layoutBeforeOwnLook('library'), ownBenches = ['meadow-bench-sw','meadow-bench-se'];
 const placement = read('scripts/pagepond-meadow/placements.json');
 const art = read('public/pixi-art/themes/library/art.json');
 const world = read('assets/world/themes/library/world.json');
@@ -21,10 +23,10 @@ test('Pagepond meadow installs the chosen SVG floors and upright anchors in auth
     assert.deepEqual([f.x,f.y,f.width,f.height], [source.x,source.y,source.width,source.height]);
   }
   for (const p of placement.props.filter(p => !['meadow-bench-nw','meadow-bench-ne','meadow-quill-1','meadow-quill-2'].includes(p.id))) {
-    const actual = art.props.find(a => a.id === p.id);
+    const actual = (ownBenches.includes(p.id) ? before : art).props.find(a => a.id === p.id);
     assert(actual, p.id);
     for (const key of ['x','y','width','height','anchor','scale','sortY','shadow','wind']) assert.deepEqual(actual[key],p[key],p.id+' '+key);
-    assert.deepEqual(world.props.find(a => a.id === p.id), actual);
+    if (!ownBenches.includes(p.id)) assert.deepEqual(world.props.find(a => a.id === p.id), actual);
   }
   assert.equal(art.props.filter(p => p.id === 'meadow-book-lighthouse').length, 1);
   assert(placement.poolBounds.y > world.zones.plaza.y + world.zones.plaza.ry);
@@ -71,7 +73,7 @@ test('Pagepond pool blocks walking in client, authority and runtime while its st
     for (const p of [[1900,4100],[2100,4116],[2240,4104],[2060,4180]]) assert(walkable(...p),'island loop '+p);
   }
   for (const water of placement.waterRegions) assert.deepEqual(world.water.find(w => w.id===water.id),water);
-  for (const solid of placement.solidFootprints) assert.deepEqual(world.obstacles.find(w => w.id===solid.id),solid);
+  for (const solid of placement.solidFootprints) assert.deepEqual((ownBenches.includes(solid.id)?before.world:world.obstacles).find(w => w.id===solid.id),solid);
   for (const boat of placement.props.filter(p => p.waterOnly)) assert(!world.obstacles.some(o => o.id===boat.id));
   assert(!world.boatWater.some(poly => inPoly(1800,3990,poly)),'closed decorative water stays out of sailing');
 });
@@ -120,5 +122,7 @@ test('All five paper boats reuse Home bob with independent gentle phases and fix
   }
   const benches = art.props.filter(p => /^meadow-bench-/.test(p.id));
   assert.deepEqual(benches.map(p=>p.id).sort(),['meadow-bench-se','meadow-bench-sw']);
-  assert(benches.every(p => p.facing==='pool'));
+  // Drawn from the front, so they stand on the north bank and look down over the pool, either side of the lighthouse.
+  const lighthouse = art.props.find(p => p.id==='meadow-book-lighthouse');
+  for (const p of benches) assert(p.src==='book-bench.svg' && p.y<placement.poolBounds.y && p.y>placement.poolBounds.y-60 && p.flip===(p.x<lighthouse.x),p.id+' faces the pool');
 });

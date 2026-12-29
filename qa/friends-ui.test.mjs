@@ -9,7 +9,7 @@ import {RoomClient} from '../src/multiplayer/room-client.js';
 
 const {outputFiles:[bundle]} = await build({
   entryPoints:[fileURLToPath(new URL('../src/app/IslandFriends.jsx',import.meta.url))],
-  bundle:true,packages:'external',jsx:'automatic',format:'esm',write:false,
+  bundle:true,packages:'external',jsx:'automatic',format:'esm',write:false,loader:{'.css':'empty'},
 });
 const code = ['react','react/jsx-runtime','react-dom'].reduce((text,name) =>
   text.replaceAll(JSON.stringify(name),JSON.stringify(import.meta.resolve(name))),bundle.text);
@@ -43,6 +43,8 @@ async function setup(api) {
   }};
 }
 
+const stand=(ms=900)=>act(()=>new Promise(resolve=>setTimeout(resolve,ms)));
+
 test('friend UI sends requests, shows pending state and requires acceptance before listing a friend', async()=>{
   let friends=[],incoming=[],outgoing=[],failSave=true,releaseSave;
   const state=()=>({friends,incoming,outgoing});
@@ -66,15 +68,17 @@ test('friend UI sends requests, shows pending state and requires acceptance befo
   };
   const ui=await setup(api);
   try {
-    assert.match(document.querySelector('.pixi-friend-prompt').textContent,/Send @prag-design a friend request/);
-    await ui.click('Send request');
+    assert.equal(document.querySelector('.pixi-friend-chip'),null,'nothing pops up just for walking past');
+    await stand();
+    assert.equal(document.querySelector('.pixi-friend-prompt'),null);
+    await ui.click('Add @prag-design');
     assert.match(document.querySelector('[role="alert"]').textContent,/moved away/);
-    failSave=false; await ui.click('Send request');
+    failSave=false; await ui.click('Add @prag-design');
     assert.equal([...document.querySelectorAll('button')].find(button=>button.textContent==='Sending…').disabled,true);
     assert.deepEqual(friends,[]);
     await act(async()=>releaseSave());
     assert.match(document.body.textContent,/Friend request sent/);
-    assert.equal(document.body.textContent.includes('a friend request?'),false);
+    assert.equal(document.querySelector('.pixi-friend-add'),null);
     await ui.open();
     assert.ok(document.querySelector('.pixi-friends-inline'));
     assert.match(document.querySelector('[aria-label="Sent requests"]').textContent,/@prag-design/);
@@ -122,4 +126,34 @@ test('friend loading failures have a retry and responses from an unmounted sessi
   release();
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(ui.room.friends,null);
+});
+
+test('the Add chip waits until you stand still, stays away once dismissed, and a tap on the Ducky brings it back', async()=>{
+  const ui=await setup(async()=>Response.json({friends:[],incoming:[],outgoing:[]}));
+  const chip=()=>document.querySelector('.pixi-friend-chip');
+  const skip=()=>act(async()=>document.querySelector('[aria-label="Not now"]').click());
+  try {
+    ui.room.player={travel:200};
+    await stand();
+    assert.equal(chip(),null,'still walking');
+    ui.room.player={travel:0};
+    await stand(400);
+    assert.match(chip().textContent,/^Add @prag-design$/);
+    await skip();
+    assert.equal(chip(),null);
+    await act(async()=>ui.room.updateNearby());await stand();
+    assert.equal(chip(),null,'not asked twice about the same person');
+    await act(async()=>ui.room.onTapPlayer({id:'peer'}));
+    assert.match(chip().textContent,/^Add @prag-design$/);
+    ui.room.friendPlayers[1].x=900;
+    await stand(500);
+    assert.equal(chip(),null,'gone once they walk off');
+    await act(async()=>ui.room.onTapPlayer({id:'peer'}));
+    assert.equal(chip(),null,'too far away to add');
+    ui.room.friendPlayers[1].x=100;
+    ui.room.friends=new Set(['2']);
+    await act(async()=>ui.room.onTapPlayer({id:'peer'}));
+    assert.equal(chip(),null,'already a friend');
+  } finally {await ui.close();}
+  assert.equal(ui.room.onTapPlayer,undefined);
 });

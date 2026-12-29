@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650">
+<g stroke="#39472d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<!-- Back split logs leaning inward -->
+<path d="M256 392 L336 57 Q345 28 374 37 L399 48 Q418 58 411 81 L330 412Z" fill="#c88941"/>
+<path d="M375 44 L399 48 Q418 58 411 81 L330 412 L299 402Z" fill="#885931" stroke="none"/>
+<path d="M281 350 L346 91" fill="none" stroke="#edbc78" stroke-width="11"/>
+<ellipse cx="293" cy="401" rx="40" ry="24" transform="rotate(13 293 401)" fill="#edbc78"/>
+<path d="M276 399 Q292 383 310 404 Q294 417 282 406" fill="none" stroke="#885931" stroke-width="4"/>
+<path d="M423 405 L365 75 Q361 50 384 42 L405 36 Q434 31 440 59 L499 391Z" fill="#c88941"/>
+<path d="M416 39 Q436 36 440 59 L499 391 L469 407 L408 66Z" fill="#885931" stroke="none"/>
+<path d="M397 93 L431 291" fill="none" stroke="#edbc78" stroke-width="10"/>
+<ellipse cx="460" cy="400" rx="40" ry="24" transform="rotate(-12 460 400)" fill="#edbc78"/>
+<path d="M443 401 Q455 382 476 398 Q463 417 450 406" fill="none" stroke="#885931" stroke-width="4"/>
+<!-- Low cross-stacked fuel behind the teepee -->
+<path d="M230 404 L490 373 Q514 373 518 395 Q521 417 499 423 L238 454Z" fill="#885931"/>
+<path d="M234 412 L490 382" fill="none" stroke="#c88941" stroke-width="11"/>
+<ellipse cx="235" cy="430" rx="29" ry="25" fill="#edbc78"/>
+<ellipse cx="235" cy="430" rx="14" ry="12" fill="none" stroke="#885931" stroke-width="4"/>
+<!-- Big front teepee spars -->
+<path d="M201 382 L371 19 Q382 0 408 12 L433 25 Q450 35 438 58 L283 422Z" fill="#c88941"/>
+<path d="M421 20 L433 25 Q450 35 438 58 L283 422 L249 411Z" fill="#885931" stroke="none"/>
+<path d="M238 350 L385 45" fill="none" stroke="#edbc78" stroke-width="13"/>
+<path d="M274 306 L296 259 M320 211 L346 154" fill="none" stroke="#885931" stroke-width="5"/>
+<ellipse cx="241" cy="403" rx="47" ry="29" transform="rotate(24 241 403)" fill="#edbc78"/>
+<ellipse cx="241" cy="403" rx="26" ry="15" transform="rotate(24 241 403)" fill="none" stroke="#885931" stroke-width="4"/>
+<path d="M236 399 L248 406 M213 389 L225 396" fill="none" stroke="#885931" stroke-width="4"/>
+<path d="M462 419 L325 64 Q315 37 338 25 L361 15 Q385 6 397 33 L544 379Z" fill="#c88941"/>
+<path d="M375 16 Q390 18 397 33 L544 379 L513 407 L359 38Z" fill="#885931" stroke="none"/>
+<path d="M350 60 L470 360" fill="none" stroke="#edbc78" stroke-width="13"/>
+<path d="M400 155 L419 206 M442 263 L460 310" fill="none" stroke="#885931" stroke-width="5"/>
+<ellipse cx="504" cy="402" rx="47" ry="29" transform="rotate(-24 504 402)" fill="#edbc78"/>
+<ellipse cx="504" cy="402" rx="26" ry="15" transform="rotate(-24 504 402)" fill="none" stroke="#885931" stroke-width="4"/>
+<path d="M496 406 L508 399 M528 389 L518 395" fill="none" stroke="#885931" stroke-width="4"/>
+<!-- Third front spar completes the teepee rather than a simple A frame -->
+<path d="M325 434 L356 105 Q360 80 385 82 L406 85 Q428 89 424 114 L395 443Z" fill="#c88941"/>
+<path d="M401 84 L406 85 Q428 89 424 114 L395 443 L373 447Z" fill="#885931" stroke="none"/>
+<path d="M350 397 L376 121" fill="none" stroke="#edbc78" stroke-width="11"/>
+<path d="M373 224 L367 290 M357 341 L354 367" fill="none" stroke="#885931" stroke-width="5"/>
+<ellipse cx="360" cy="439" rx="36" ry="23" fill="#edbc78"/>
+<ellipse cx="360" cy="439" rx="19" ry="11" fill="none" stroke="#885931" stroke-width="4"/>
+<g fill="none" stroke-width="4">
+<path d="M321 195 Q314 183 322 176 M438 283 Q430 273 433 260" stroke="#edbc78"/>
+</g>
+</g></svg>

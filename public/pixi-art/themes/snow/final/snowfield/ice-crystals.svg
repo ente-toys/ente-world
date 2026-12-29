@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="224" viewBox="0 0 240 224">
+<g stroke="#39472d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#b4d5e6" d="M44 191L22 74L42 44L70 65L88 188Z"/>
+<path fill="#dcebf5" stroke="none" d="M22 74L42 44L48 85L63 189L44 191Z"/>
+<path fill="none" stroke="#8fc6dc" stroke-width="3" d="M48 85L70 65M42 44L48 85"/>
+<path fill="#b4d5e6" d="M131 188L149 47L178 23L197 60L176 198Z"/>
+<path fill="#dcebf5" stroke="none" d="M149 47L178 23L170 71L151 193L131 188Z"/>
+<path fill="#8fc6dc" stroke="none" d="M170 71L197 60L176 198L151 193Z"/>
+<path fill="#b4d5e6" d="M75 196L69 37L99 3L129 35L135 198Z"/>
+<path fill="#dcebf5" stroke="none" d="M69 37L99 3L101 48L104 196H75Z"/>
+<path fill="#8fc6dc" stroke="none" d="M101 48L129 35L135 198L104 196Z"/>
+<path fill="none" stroke="#8fc6dc" stroke-width="3" d="M69 37L101 48L129 35M101 48L99 3"/>
+<path fill="#b4d5e6" d="M161 204L182 109L212 92L227 122L208 204Z"/>
+<path fill="#dcebf5" stroke="none" d="M182 109L212 92L201 130L181 204H161Z"/>
+<path fill="#8fc6dc" stroke="none" d="M201 130L227 122L208 204H181Z"/>
+<path fill="none" stroke="#8fc6dc" stroke-width="3" d="M182 109L201 130L227 122M201 130L212 92"/>
+<path fill="#b4d5e6" d="M54 206L34 132L51 109L79 122L99 207Z"/>
+<path fill="#dcebf5" stroke="none" d="M34 132L51 109L58 144L75 207H54Z"/>
+<path fill="#8fc6dc" stroke="none" d="M58 144L79 122L99 207H75Z"/>
+<path fill="none" stroke="#8fc6dc" stroke-width="3" d="M34 132L58 144L79 122M58 144L51 109"/>
+<g fill="#ffffff" stroke="none"><path d="M78 40L91 25L93 59L83 65ZM46 73L53 84L59 115L51 111ZM158 53L168 44L162 78L153 85ZM189 119L201 110L191 139L182 147Z"/></g>
+<path fill="#dcebf5" d="M4 210Q9 188 36 190Q49 178 67 189Q84 180 99 194Q124 181 141 193Q159 180 177 192Q205 178 226 200L237 215L229 221H13Z"/>
+<path fill="#ffffff" stroke="none" d="M7 206Q15 188 36 190Q49 178 67 189Q84 180 99 194Q124 181 141 193Q159 180 177 192Q205 178 223 198Q208 210 190 204Q169 213 152 204Q130 214 110 206Q90 213 74 203Q49 210 36 202Q20 211 7 206Z"/>
+<path fill="#dcebf5" stroke="none" d="M112 107L122 102L123 129L113 136ZM178 91L185 85L181 108L173 115ZM68 165L76 160L81 180L74 184Z"/>
+</g>
+</svg>

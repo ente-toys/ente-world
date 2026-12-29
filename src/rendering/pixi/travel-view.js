@@ -2,6 +2,7 @@ import {Container, Graphics, Sprite, Text} from 'pixi.js';
 import {boatSpots} from '../../gameplay/islands.js';
 import {islandMapReady} from '../../world/island-maps.js';
 import {createHarbor} from './harbor.js';
+import {createSeaLife} from './sea-life.js';
 import {createSailingFX} from './sailing-fx.js';
 import {sailingUpright} from './sailing-upright.js';
 import {TILT} from '../shared/camera.js';
@@ -28,22 +29,23 @@ function uprightVessel(entry,camera,fx){
   fx.front(entry);
 }
 
-export async function createTravelView(objects,water,decks) {
+export async function createTravelView(objects,water,decks,seaArt) {
   const harbor=createHarbor(decks,objects);
   const vessels=new Map(), leaving=[], fx=await createSailingFX({water,objects});
+  const sea=createSeaLife(water,{...seaArt,air:objects});
   const destroyVessel=entry => {entry.front?.destroy({children:true}); entry.root.destroy({children:true});};
   let disposed=false;
   let settled=false;
   return {
-    fx,
+    fx, sea,
     dispose() {
       if (disposed) return;
       disposed=true;
-      harbor.dispose(); fx.dispose();
+      harbor.dispose(); fx.dispose(); sea.dispose();
       for (const entry of [...vessels.values(), ...leaving]) destroyVessel(entry);
       vessels.clear(); leaving.length=0;
     },
-    transient: () => [...[...vessels.values(), ...leaving].flatMap(entry => [entry.root, entry.front]), ...harbor.transient()],
+    transient: () => [...[...vessels.values(), ...leaving].flatMap(entry => [entry.root, entry.front]), ...harbor.transient(), ...sea.transient()],
     showJetty: mapId => harbor.show(mapId),
     switchIsland(id,shift) {
       harbor.switchIsland(id);
@@ -61,7 +63,7 @@ export async function createTravelView(objects,water,decks) {
         for (const entry of leaving.splice(0)) destroyVessel(entry);
       }
     },
-    update(boats,t,reduced,visible,player,camera) {
+    update(boats,t,reduced,visible,player,camera,seaView=null) {
       harbor.update(boats,t,reduced);
       const now=performance.now(), ids=new Set(boats.map(boat => boat.id));
       for (const boat of boats) {
@@ -114,6 +116,7 @@ export async function createTravelView(objects,water,decks) {
       for(const entry of vessels.values())uprightVessel(entry,camera,fx);
       for(const entry of leaving)uprightVessel(entry,camera,fx);
       fx.draw(reduced);
+      sea.update({...seaView,boats,t,reduced,player,camera});
     },
   };
 }

@@ -1,3 +1,4 @@
+/* The music pill in the top row, and the card it opens. Shared values and the song row come from ui.css. */
 .pixi-music {
   box-sizing: border-box;
   position: fixed;
@@ -7,89 +8,104 @@
   right: max(16px, env(safe-area-inset-right));
   display: flex;
   align-items: center;
-  gap: 2px;
-  height: 40px;
-  padding: 0 4px;
-  color: #332b23;
-  background: #fff9df;
-  border: 1px solid #564537;
-  border-radius: 12px;
-  box-shadow: 0 3px 0 #56453755;
-  font: 500 13px/1.35 system-ui, sans-serif;
+  height: 44px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: var(--round-16);
+  box-shadow: var(--drop-small);
+  font: 500 var(--text-14)/1.35 var(--font-body);
 }
-.pixi-music svg { width: 18px; height: 18px; fill: currentColor; }
-.pixi-music :is(button,summary) { box-sizing: border-box; display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; color: inherit; border: 0; border-radius: 8px; background: transparent; font: inherit; cursor: pointer; transition: background-color 160ms ease, scale 120ms ease; }
-.pixi-music :is(button,summary):active { scale: .94; }
-@media (hover: hover) and (pointer: fine) { .pixi-music :is(button,summary):hover { background: #ffda6955; } }
-.pixi-music-play svg { width: 16px; height: 16px; }
+.pixi-music svg { width: 20px; height: 20px; fill: currentColor; }
+/* 44px targets: they reach over the pill's own 2px outline */
+.pixi-music-play, .pixi-music-options > summary, .pixi-music-skip { box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; margin: -2px 0; padding: 0; color: inherit; border: 0; border-radius: var(--round-16); background: transparent; cursor: pointer; transition: background-color 300ms ease, scale 120ms ease; }
+.pixi-music-play { margin-left: -2px; }
+.pixi-music-options > summary { margin-right: -2px; list-style: none; }
+.pixi-music-options > summary::-webkit-details-marker { display: none; }
+:is(.pixi-music-play, .pixi-music-options > summary, .pixi-music-skip, .pixi-music-big):active { scale: .94; }
+.pixi-music-options[open] > summary { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--line); }
 .pixi-music-spectrum { display: flex; align-items: center; gap: 2px; width: 40px; height: 16px; margin: 0 4px; }
-.pixi-music-spectrum span { flex: 1; height: 100%; border-radius: 2px; background: #9b7430; transform: scaleY(.04); }
-.pixi-music:has(.pixi-music-options[open]) { z-index: 5; }   /* the open panel sits over the mini-map (z 4) */
-.pixi-music-options summary { list-style: none; }
-.pixi-music-options summary::-webkit-details-marker { display: none; }
-.pixi-music-options summary svg { width: 16px; height: 16px; }
-.pixi-music-options[open] summary { background: #ffda6955; }
+.pixi-music-spectrum span { flex: 1; height: 100%; border-radius: var(--round-full); background: var(--muted); transform: scaleY(.04); }
+.pixi-music:has(.pixi-music-options[open]) { z-index: 7; }   /* the open card sits over the mini-map, the thumb stick and Jump */
 .pixi-music-options:not([open]) .pixi-music-menu { display: none; }
 
 .pixi-music-menu {
   box-sizing: border-box; position: absolute; top: calc(100% + 12px); right: 0;
-  display: grid; gap: 16px; width: min(280px, calc(100vw - 32px)); max-height: calc(100svh - 96px); overflow-y: auto;
-  padding: 16px; border: 2px solid #564537; border-radius: 24px; background: #fff9df;
-  box-shadow: 0 4px 0 #56453755, 0 16px 40px #332b2333;
-  transform-origin: top right; animation: pixi-music-in 200ms cubic-bezier(.23, 1, .32, 1);
+  display: grid; gap: 16px; width: min(320px, calc(100vw - 32px)); max-height: calc(100svh - 104px); overflow-y: auto;
+  padding: 16px; border: 3px solid var(--ink); border-radius: var(--round-24); background: var(--cream); box-shadow: var(--drop-card);
+  transform-origin: top right; animation: pixi-music-in 200ms var(--ease-out);
 }
 @keyframes pixi-music-in { from { opacity: 0; scale: .96; translate: 0 -4px; } }
 
 .pixi-music-now { display: flex; align-items: center; gap: 12px; }
-.pixi-music-cover { flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 48px; height: 48px; padding: 12px; box-sizing: border-box; border: 2px solid #564537; border-radius: 12px; background: #ffd75e; }
-.pixi-music-cover i { width: 4px; height: 40%; border-radius: 2px; background: #332b23; }
+.pixi-music-cover { flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 48px; height: 48px; padding: 12px; box-sizing: border-box; border: 2px solid var(--line); border-radius: var(--round-16); background: var(--yellow); }
+.pixi-music-cover i { width: 4px; height: 40%; border-radius: var(--round-full); background: var(--ink); transform-origin: bottom; }
 .pixi-music-cover i:nth-child(2) { height: 80%; }
 .pixi-music-cover i:nth-child(3) { height: 60%; }
 .pixi-music-cover[data-on] i { animation: pixi-music-eq 900ms ease-in-out infinite alternate; }
 .pixi-music-cover[data-on] i:nth-child(2) { animation-delay: -300ms; }
 .pixi-music-cover[data-on] i:nth-child(3) { animation-delay: -600ms; }
 @keyframes pixi-music-eq { from { scale: 1 .35; } to { scale: 1 1; } }
-.pixi-music-cover i { transform-origin: bottom; }
 .pixi-music-title { display: grid; min-width: 0; }
-.pixi-music-title strong { overflow: hidden; font: 700 20px/1.2 'Fredoka', system-ui, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-.pixi-music-title span { color: #735c37; font-size: 13px; }
-.pixi-music-title span[data-tone="error"] { color: #b4432b; }
+.pixi-music-title strong { overflow: hidden; font: 700 var(--text-20)/1.2 var(--font-head); text-overflow: ellipsis; white-space: nowrap; }
+.pixi-music-title span { color: var(--muted); }
+.pixi-music-title span[data-tone="error"], .pixi-music-status[data-tone="error"] { color: var(--error); }
 
 .pixi-music-controls { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.pixi-music .pixi-music-skip { width: 40px; height: 40px; border-radius: 50%; }
-.pixi-music .pixi-music-big { width: 48px; height: 48px; border-radius: 50%; color: #fff9df; background: #332b23; box-shadow: 0 3px 0 #56453755; }
-.pixi-music .pixi-music-big svg { width: 20px; height: 20px; }
-@media (hover: hover) and (pointer: fine) { .pixi-music .pixi-music-big:hover { background: #4a3e33; } }
+.pixi-music-skip { margin: 0; border-radius: 50%; }
+.pixi-music-big { display: grid; place-items: center; box-sizing: border-box; width: 56px; height: 56px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; color: var(--ink); background: var(--yellow); box-shadow: var(--drop-button); cursor: pointer; transition: background-color 300ms ease, scale 120ms ease; }
+.pixi-music-big svg { width: 24px; height: 24px; }
 
-.pixi-music-volume { display: flex; align-items: center; gap: 12px; color: #564537; }
+.pixi-music-volume { display: flex; align-items: center; gap: 12px; color: var(--line); }
 .pixi-music-volume svg { flex: none; }
 .pixi-music-volume .pixi-music-wave { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.pixi-music-volume input { flex: 1; min-width: 0; height: 24px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.pixi-music-volume input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #9b7430 var(--v), #ece2c4 var(--v)); }
-.pixi-music-volume input::-moz-range-track { height: 8px; border-radius: 4px; background: #ece2c4; }
-.pixi-music-volume input::-moz-range-progress { height: 8px; border-radius: 4px; background: #9b7430; }
-.pixi-music-volume input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border: 2px solid #564537; border-radius: 50%; background: #ffd75e; }
-.pixi-music-volume input::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border: 2px solid #564537; border-radius: 50%; background: #ffd75e; }
+.pixi-music-volume input { flex: 1; min-width: 0; height: 44px; margin: -12px 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.pixi-music-volume input::-webkit-slider-runnable-track { height: 8px; border-radius: var(--round-full); background: linear-gradient(90deg, var(--muted) var(--v), var(--rule) var(--v)); }
+.pixi-music-volume input::-moz-range-track { height: 8px; border-radius: var(--round-full); background: var(--rule); }
+.pixi-music-volume input::-moz-range-progress { height: 8px; border-radius: var(--round-full); background: var(--muted); }
+.pixi-music-volume input::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -8px; border: 2px solid var(--line); border-radius: 50%; background: var(--yellow); }
+.pixi-music-volume input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 50%; background: var(--yellow); }
 
-.pixi-music-list { display: grid; gap: 2px; margin: 0; padding: 12px 0 0; list-style: none; border-top: 1px solid #56453726; }
-.pixi-music .pixi-music-list button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; text-align: left; }
-.pixi-music-row-title { font-weight: 600; }
-.pixi-music-row-artist { color: #735c37; font-size: 12px; white-space: nowrap; }
-.pixi-music .pixi-music-list button[aria-current] { background: #ffda69; }
-.pixi-music .pixi-music-list button[aria-current] .pixi-music-row-artist { color: #564537; }
+.pixi-music-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 2px solid var(--rule); }
+.pixi-music-list button { justify-content: space-between; width: 100%; min-height: 44px; text-align: left; cursor: pointer; }
+.pixi-music-row-artist { color: var(--muted); font-size: var(--text-12); font-weight: 500; white-space: nowrap; }
+.pixi-music-list button[aria-current] .pixi-music-row-artist { color: var(--line); }
 
-.pixi-music-menu a { justify-self: start; color: #735c37; font-size: 13px; text-decoration: none; }
-.pixi-music-menu a:hover { color: #332b23; text-decoration: underline; text-underline-offset: 3px; }
+.pixi-music-menu a { justify-self: center; display: flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0; color: var(--muted); font: 700 var(--text-14)/1.2 var(--font-head); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .pixi-music-status:empty { display: none; }
-.pixi-music-status { margin: 0 2px; color: #735c37; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap; pointer-events: none; }
-.pixi-music-status[data-tone="error"] { color: #a2431f; }
+.pixi-music-status { margin: 0 4px; color: var(--muted); font: 600 var(--text-12)/1 var(--font-body); white-space: nowrap; pointer-events: none; }
 .pixi-music:has(.pixi-music-status:not(:empty)) .pixi-music-spectrum { display: none; }
-.pixi-music :is(button,summary,input,a):focus-visible { outline: 2px solid #564537; outline-offset: 3px; }
-@media (pointer: coarse) {
-  .pixi-music :is(button,summary) { min-width: 40px; min-height: 40px; }
-  .pixi-music .pixi-music-list button { min-height: 44px; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.pixi-music-play, .pixi-music-options > summary, .pixi-music-skip):hover { background: var(--yellow); }
+  .pixi-music-big:hover { background: var(--yellow-deep); }
+  .pixi-music-menu a:hover { color: var(--ink); }
+}
+/* phones: the open card ends above whatever the thumbs are on (the small map, the stick or the boat's wheel) and
+   scrolls. --music-top is the card's own top, --thumbs the height of what sits under it */
+@media (max-width: 600px) {
+  .pixi-page { --music-top: 60px; --thumbs: 156px; }
+  .pixi-page:has(.pixi-stick) { --thumbs: 128px; }
+  .pixi-page:has(.pixi-steering) { --thumbs: 250px; }
+  .pixi-music-menu { max-height: max(240px, calc(100svh - max(16px, env(safe-area-inset-top)) - var(--music-top) - var(--thumbs) - var(--pixi-hud-bottom) - 16px)); }
+}
+@media (max-width: 389px) { .pixi-page { --music-top: 116px; } }   /* the pill sits one row lower here */
+@media (max-height: 520px) and (min-width: 601px) {
+  /* a phone held sideways: the player on the left, the songs scrolling on the right */
+  .pixi-music-menu { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 16px; width: min(600px, calc(100vw - 32px)); height: calc(100svh - 96px); overflow: hidden; }
+  .pixi-music-list { grid-area: 1 / 2 / -1 / 3; align-content: start; overflow-y: auto; padding: 0 0 0 16px; border-top: 0; border-left: 2px solid var(--rule); }
+  .pixi-music-menu a { align-self: end; }
+  /* it opens between the thumbs, not over them: Camera and Chat on its left (or the boat's wheel), Jump on its right.
+     The page sets right itself when the pill moves, so this has to insist */
+  .pixi-page:has(.pixi-stick, .pixi-steering) .pixi-music-menu { right: 66px !important; width: calc(100vw - 384px); }
+  .pixi-page:has(.pixi-steering) .pixi-music-menu { width: max(264px, calc(100vw - 428px)); }
+}
+@media (max-height: 520px) and (min-width: 601px) and (max-width: 799px) {
+  /* too narrow there for two columns: one that scrolls, as on an upright phone */
+  .pixi-page:has(.pixi-stick, .pixi-steering) .pixi-music-menu { display: grid; grid-template: none / 1fr; align-content: start; overflow-y: auto; }
+  .pixi-page:has(.pixi-stick, .pixi-steering) .pixi-music-list { grid-area: auto; overflow: visible; padding: 16px 0 0; border-top: 2px solid var(--rule); border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pixi-music-menu, .pixi-music-cover[data-on] i { animation: none; }
+  .pixi-music-play, .pixi-music-options > summary, .pixi-music-skip, .pixi-music-big { transition: none; }
 }

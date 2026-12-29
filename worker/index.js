@@ -8,12 +8,13 @@ import {mapOf} from '../src/world/island-maps.js';
 import {BOG_ISLAND,bogLandingNotice} from '../src/features/bog-combat/entry.js';
 import {getPlayerKarma} from '../src/features/bog-combat/karma.js';
 import {LiveBogRoom} from './bog-room.js';
-import {DURATIONS, playEmote, playSailEmote, SAIL_EMOTES, startJump, separateActors, setWalkDestination, walkStep, atMuseumDoor} from '../src/gameplay/player-motion.js';
+import {DURATIONS, playEmote, playSailEmote, SAIL_EMOTES, startJump, JUMP_SLACK, separateActors, setWalkDestination, walkStep, atMuseumDoor} from '../src/gameplay/player-motion.js';
 import {chatText} from '../src/multiplayer/chat.js';
 import {FRIEND_RADIUS} from '../src/multiplayer/friends.js';
 import {migrateSeaPosition, islandFor, harborOf, boatSpots, boatRoom, freeBoatPosition, refusedLandingPosition, createBoats, near, canSail, setSailDestination, sailStep, crossIsland, boardingPoint, dockingSpot, HARBOR_ONLY, landingApproach, parkedBoatPosition, parkFleetBoat, placeFleetBoatHome, navOf, canWalkTo} from '../src/gameplay/islands.js';
 import {randomOutfit, validOutfit} from '../src/gameplay/outfits.js';
 import {pickSpawnIsland,pickWorldSpawn} from '../src/gameplay/world-spawn.js';
+import {BEHIND_STEPS, sliding} from '../src/gameplay/rink-slide.js';
 import {RoomKarma} from './karma.js';
 import {atTeleporter, TELEPORTERS, teleportPrice} from '../src/gameplay/teleport.js';
 
@@ -28,7 +29,12 @@ const GLOBE_UPDATE_MS = 500;
 const FAR_POSITION_INTERVAL_MS = 1000;
 const SOCKET_COMMAND_BURST = 300;
 const SOCKET_COMMANDS_PER_SECOND = 240;
-const INPUT_TIMEOUT_MS = 350;
+// A held key is sent again every 100 ms. One lost packet can hold the line up for half a second; that is not a key let go.
+const INPUT_TIMEOUT_MS = 800;
+const DESTINATION_MS = 400;
+const TICK_MS = 50, TICK_STEPS = 3;   // walking steps of 1/60 s in one tick
+// After a short hold-up the room runs the ticks it missed, this close together. A longer one is not made up for.
+const CATCH_UP_GAP_MS = 10, CATCH_UP_MS = 150;
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 const FLOW_MS = 10 * 60 * 1000;
 const ZERO = {x:0,y:0};
@@ -214,7 +220,7 @@ export class IslandRoom {
       if(info.bog)continue;
       const actor = recoverIsland(info.actor && this.session(info.digest)?.canPlay ? {islandId:'home',mode:'walking',boatId:null,...info.actor, action:0, travel:0, path:[], until:0,jumpLeft:0} : null);
       const login = info.login ?? (actor ? this.session(info.digest)?.login : null);
-      const restored = {...info, actor, islandId:actor?.islandId ?? (islandFor(info.islandId) ? info.islandId : 'home'), login, input:ZERO, inputExpires:0, tokens:SOCKET_COMMAND_BURST, tokenTime:Date.now()};
+      const restored = {...info, actor, islandId:actor?.islandId ?? (islandFor(info.islandId) ? info.islandId : 'home'), login, input:ZERO, inputExpires:0, ackSteps:0, tokens:SOCKET_COMMAND_BURST, tokenTime:Date.now()};
       this.connections.set(socket, restored);
       if (restored.globeFeed && restored.globeSubscriptionId !== undefined) this.globeSubscribers.add(socket);
       this.recoverSailingPosition(actor);
@@ -628,10 +634,10 @@ export class IslandRoom {
     return Number.isFinite(x) && Number.isFinite(y) && canWalkTo(islandId, x, y) && this.navFor(islandId).walkable(x, y);
   }
 
-  pickSpawn(_account, occupied, onlinePlayers = 0, allowIslandSpawn = false) {
+  pickSpawn(_account, occupied, onlinePlayers = 0, allowIslandSpawn = false, present = occupied) {
     const islandId = this.simulation?.owner ?? pickSpawnIsland(onlinePlayers);
     if (this.simulation && islandId !== 'home' && !allowIslandSpawn) return null;
-    return pickWorldSpawn({occupied, hasRoom:id => id === islandId}) ??
+    return pickWorldSpawn({occupied, present, hasRoom:id => id === islandId}) ??
       {islandId, ...mapOf(islandId).spawn, name:islandFor(islandId).name};
   }
 
@@ -659,12 +665,12 @@ export class IslandRoom {
       const held = this.sql.exec('SELECT pose FROM resumes WHERE expires>?', now).toArray().map(row => JSON.parse(row.pose));
       const allowIslandSpawn = request.headers.get('X-Initial-Spawn') === '1' ||
         (unwalkable && Boolean(islandFor(this.simulation?.owner)));
-      spawn = this.pickSpawn(user.account, [...actors, ...held], actors.length, allowIslandSpawn);
+      spawn = this.pickSpawn(user.account, [...actors, ...held], actors.length, allowIslandSpawn, actors);
     }
     const playing = Boolean(canPlay && (from || spawn));
     const [client, socket] = Object.values(new WebSocketPair());
     const info = {actor:null, ...(this.simulation && {generation:Number(request.headers.get('X-Owner-Generation')),islandId:this.simulation.owner}), digest:user ? digest : null, account:user?.account, expires:user?.expires, login:user?.login, globeFeed,
-      nearby:params.get('nearby') === '1', input:ZERO, inputExpires:0, tokens:SOCKET_COMMAND_BURST, tokenTime:now, ack:0, lastDestination:-Infinity, lastEmote:-Infinity};
+      nearby:params.get('nearby') === '1', input:ZERO, inputExpires:0, tokens:SOCKET_COMMAND_BURST, tokenTime:now, ack:0, ackSteps:0, lastDestination:-Infinity, lastEmote:-Infinity};
     if (playing) {
       const [x,y] = mapOf('home').world.zones.plaza.spawn;
       const savedOutfit = this.sql.exec('SELECT outfit FROM outfits WHERE account=?',user.account).toArray()[0];
@@ -887,7 +893,7 @@ export class IslandRoom {
       }
       const actor = info.actor;
       const islandId = actor?.islandId ?? info.islandId ?? 'home';
-      const self = actor ? {ack:info.ack, path:actor.path, sailTarget:actor.sailTarget ?? null, docking:!!actor.docking, emoteLeft:Math.max(0,actor.until-now/1000),ice:actor.ice??null,reducedMotion:actor.reducedMotion===true,
+      const self = actor ? {ack:info.ack, steps:Math.max(0,info.ackSteps), path:actor.path, sailTarget:actor.sailTarget ?? null, docking:!!actor.docking, emoteLeft:Math.max(0,actor.until-now/1000),ice:actor.ice??null,reducedMotion:actor.reducedMotion===true,
         ownBoats:owned.get(info.account) ?? []} : null;
       const named = !!(info.digest && info.expires > now);
       let globeField = '';
@@ -1039,7 +1045,7 @@ export class IslandRoom {
         movement = {command, islandId: actor.islandId, mode: actor.mode, receivedAt: now};
       }
       info.throttled = {seq: command.seq, movement};
-      if (!this.timer) this.timer = setInterval(() => this.step(),50);
+      this.startTicking(now);
       return;
     }
     if (command?.type === 'room-timing') {
@@ -1114,7 +1120,8 @@ export class IslandRoom {
     if (!command || !Number.isSafeInteger(command.seq) || command.seq <= Math.max(info.ack, info.throttled?.seq ?? 0)) return;
     const actor = info.actor;
     if (command.type === 'teleport') {
-      info.ack = command.seq;
+      info.earlier = info.nextDestination = null;
+      this.acknowledge(info, command.seq);
       const notice = this.teleport(socket,info,command);
       this.attach(socket,info);
       if (notice) this.send(socket,{type:'travel-notice',text:notice});
@@ -1122,11 +1129,13 @@ export class IslandRoom {
       return;
     }
     if (command.islandId && command.islandId !== actor.islandId) {
-      info.ack=command.seq; this.attach(socket,info); this.broadcast(); return;
+      this.acknowledge(info,command.seq); this.attach(socket,info); this.broadcast(); return;
     }
+    if (command.type === 'board') this.finishKeys(info, command, now);
+    if (!['input','jump','destination'].includes(command.type)) info.earlier = info.nextDestination = null;
     switch (command.type) {
       case 'jump':
-        startJump(actor);
+        startJump(actor, JUMP_SLACK);
         break;
       case 'input':
         if (!validMovementInput(command)) return;
@@ -1135,13 +1144,10 @@ export class IslandRoom {
       case 'destination':
         if (!Number.isFinite(command.x) || !Number.isFinite(command.y)) return;
         if (actor.mode === 'sailing' || !canWalkTo(actor.islandId,command.x,command.y)) return;
-        if (now-info.lastDestination >= 400) {
-          info.lastDestination = now;
-          info.input = ZERO;
-          info.boarding = null;
-          info.landing = null;
-          setWalkDestination(actor, this.navFor(actor.islandId), command.x, command.y);
-        }
+        // Finding a way costs work, so taps are paced. The newest one waits its turn, unacknowledged, instead of being lost.
+        info.nextDestination = this.walkTo(info, command, now, true) ? null : {...command, at:now};
+        info.earlier = null;
+        if (info.nextDestination) {this.startTicking(now); return;}
         break;
       case 'board': {
         if (actor.mode !== 'walking' || typeof command.boatId !== 'string') break;
@@ -1189,18 +1195,105 @@ export class IslandRoom {
       default:
         return;
     }
-    info.ack = command.seq;
+    // A walk to a tapped spot starts with all that is left of the coming tick; anything else, also a tap that waits for a
+    // slide to end, counts from the moment it arrived.
+    const begun = info.begun ?? 0;
+    this.acknowledge(info, command.seq, command.type === 'destination' && !sliding(actor) ? begun : Math.max(begun, this.stepsInto(now)));
     if (command.type !== 'input' || now - (info.lastAttachmentAt ?? 0) >= CHECKPOINT_MS) this.attach(socket, info);
-    if (!this.timer) this.timer = setInterval(() => this.step(),50);
+    this.startTicking(now);
+  }
+
+  // Three quick taps are fine, then one every 400 ms.
+  walkTo(info, command, now, fresh = false) {
+    const due = Math.max(now, info.lastDestination+DESTINATION_MS);
+    if (due-now > DESTINATION_MS*2) return false;
+    info.lastDestination = due;
+    if (fresh) this.finishKeys(info, command, now);
+    info.earlier = null;   // a key let go before a tap that had to wait its turn would call this walk off
+    info.input = ZERO;
+    info.boarding = null;
+    info.landing = null;
+    setWalkDestination(info.actor, this.navFor(info.actor.islandId), command.x, command.y);
+    return true;
+  }
+
+  // Keys held until a tap or the Board button count up to that moment. Beside ice those steps decide between a walk and a slide.
+  // When it `slides` in the browser already, the room takes the few steps it is behind now, and sits them out later.
+  finishKeys(info, {slides}, now) {
+    const into = this.stepsInto(now), {actor} = info, nav = this.navFor(actor.islandId);
+    slides = slides === true && !!nav.rink;
+    if (actor.mode !== 'walking' || !(slides || into && (info.earlier || info.input.x || info.input.y))) return;
+    const walk = (dt, input) => walkStep(actor, nav, dt, now/1000, input);
+    this.moveFor(info, walk, into);
+    info.begun = Math.max(info.begun ?? 0, into);
+    info.earlier = null;
+    while (slides && !sliding(actor) && info.begun < into+BEHIND_STEPS) {walk(1/60, info.input); info.begun++;}
+  }
+
+  // setInterval counts from the end of the last tick, a few ms late every time: the room walked 5% slower than the
+  // browsers and a long walk ended in a pull back. Each tick is aimed at its own place on a 50 ms grid instead.
+  startTicking(now) {
+    if (this.timer) return;
+    this.steppedAt = now;
+    let due = now+TICK_MS;
+    const tick = () => {
+      const at = Date.now();
+      due = Math.min(Math.max(due, at-CATCH_UP_MS), at)+TICK_MS;
+      this.timer = setTimeout(tick, Math.max(CATCH_UP_GAP_MS, due-at));
+      this.step();
+    };
+    this.timer = setTimeout(tick, TICK_MS);
+  }
+
+  // How many of the coming tick's walking steps were already over when a command arrived.
+  stepsInto(at) {
+    return this.timer ? Math.max(0, Math.min(TICK_STEPS, Math.round((at-this.steppedAt)/TICK_MS*TICK_STEPS))) : 0;
+  }
+
+  // `ackSteps` counts the walking steps run since the last command took effect. The browser drops that much of its own
+  // walk after the same command and replays the rest, so it stays in step with the room whatever the connection's delay.
+  // A tap still waiting its turn is not confirmed, nor is anything sent after it, or the browser would forget the tap.
+  acknowledge(info, seq, into = 0) {
+    if (info.nextDestination && seq > info.nextDestination.seq) {info.ackAfter = {seq, at:Date.now()}; return;}
+    info.ack = seq;
+    info.ackSteps = -into;
+  }
+
+  // Keys change in the middle of a tick. The old keys count up to that moment and the new ones for the rest, so a
+  // quick tap still moves the Ducky and letting go stops it, or its boat, where the browser did.
+  // `begun` is how much of this tick finishKeys has already walked.
+  moveFor(info, move, steps = TICK_STEPS) {
+    const actor = info.actor, {x, y} = actor, begun = info.begun ?? 0;
+    let done = begun;
+    for (const {until, input} of info.earlier ?? []) {
+      const end = Math.min(until, steps);
+      if (end > done) move((end-done)/60, input);
+      done = Math.max(done, end);
+    }
+    if (done < steps) move((steps-done)/60, info.input);
+    if (done > begun) actor.travel = Math.hypot(actor.x-x, actor.y-y)*60/(steps-begun);
   }
 
   applyMovementInput(info, command, receivedAt) {
-    const actor = info.actor;
-    if (command.x || command.y || (command.stop === true && !info.landing)) this.sailRoutes?.cancel(actor);
-    if (command.x || command.y) {info.boarding = null; info.landing = null;}
+    const actor = info.actor, steers = (command.x || command.y) && !sliding(actor);   // on the ice a key steers nothing, so it calls nothing off
+    if (steers || (command.stop === true && !info.landing)) this.sailRoutes?.cancel(actor);
+    if (steers) {info.boarding = null; info.landing = null;}
     else if (command.stop === true) info.boarding = null;
+    if (steers || command.stop === true) info.nextDestination = null;
     if (command.stop === true && !info.landing) {actor.path=[];actor.sailTarget=null;actor.docking=false;actor.pace=0;actor.heading=null;}
-    info.input = {x:command.x,y:command.y,run:command.run === true};
+    const input = {x:command.x,y:command.y,run:command.run === true}, held = info.input;
+    if (held.x !== input.x || held.y !== input.y || Boolean(held.run) !== input.run) {
+      const pressed = info.earlier?.at(-1);
+      let until = this.stepsInto(receivedAt);
+      // A key counts for one step at least, also when the line hands over its press and its release together.
+      if ((held.x || held.y) && until <= info.changedAt) {
+        if (info.changedAt < TICK_STEPS) until = info.changedAt+1;
+        else if (pressed) pressed.until--;
+      }
+      (info.earlier ??= []).push({until, input:held});
+      info.changedAt = until;
+    }
+    info.input = input;
     if (typeof command.reducedMotion==='boolean') actor.reducedMotion=command.reducedMotion;
     info.inputExpires = receivedAt + INPUT_TIMEOUT_MS;
   }
@@ -1212,7 +1305,7 @@ export class IslandRoom {
       if (!takeCommandToken(info, now)) return;
       this.applyMovementInput(info, movement.command, movement.receivedAt);
     }
-    info.ack = Math.max(info.ack, seq);
+    this.acknowledge(info, Math.max(info.ack, seq));
     info.throttled = null;
   }
 
@@ -1244,18 +1337,27 @@ export class IslandRoom {
         active ||= Boolean(info.throttled);
       }
       if (now >= info.inputExpires) info.input = ZERO;
+      const next = info.nextDestination;
+      const lost = next && (actor.mode === 'sailing' || (next.islandId ?? actor.islandId) !== actor.islandId);
+      if (next && (lost || this.walkTo(info, next, now))) {
+        info.nextDestination = null;
+        // The browser has walked there all the while. The steps it is ahead by count as run, or it stays ahead to the end.
+        const last = info.ackAfter?.seq > next.seq ? info.ackAfter : next;
+        this.acknowledge(info, last.seq, Math.min(0, TICK_STEPS-Math.round((now-last.at)/TICK_MS*TICK_STEPS)));
+      }
+      info.ackSteps += TICK_STEPS;
       const previousBoat = actor.boatId;
       const crossing = this.simulation && (info.boarding || info.landing || actor.docking);
       const before = crossing && {actor:structuredClone(actor),
         boat:structuredClone(this.boats.find(b=>b.id === (previousBoat ?? info.boarding)) ?? null)};
       if (actor.mode === 'sailing') {
         this.recoverSailingPosition(actor,obstacles);
-        sailStep(actor,.05,info.input,now/1000,obstacles,this.sailRoutes && ((actor,x,y) => {
+        this.moveFor(info, (dt,input) => sailStep(actor,dt,input,now/1000,obstacles,this.sailRoutes && ((actor,x,y) => {
           if (!this.queueSailRoute(socket,info,x,y,'reroute',now)) return false;
           actor.sailTarget=null;
           actor.sailRoute=null;
           return true;
-        }));
+        })));
         const boat=this.boats.find(boat => boat.id === actor.boatId && boat.occupant === actor.id);
         if (!boat) info.landing=null;
         if (boat) {
@@ -1305,7 +1407,8 @@ export class IslandRoom {
       } else {
         info.landing=null;
         const nav=this.navFor(actor.islandId);
-        walkStep(actor, nav, .05, now/1000, info.input);
+        this.moveFor(info, (dt, input) => walkStep(actor, nav, dt, now/1000, input));
+        if ((info.input.x || info.input.y) && !sliding(actor)) info.boarding=null;   // a key held since the slide
         const boat=info.boarding && this.boats.find(boat => boat.id === info.boarding && boat.islandId === actor.islandId);
         const aboard=boat && near(actor,boardingPoint(boat,nav),45);
         if (info.boarding && (aboard || !actor.path.length)) {
@@ -1320,18 +1423,22 @@ export class IslandRoom {
             delete boat.unattendedAt;
             delete boat.returnRetryAt;
             if (boat.landing) boat.landing=null;
-            Object.assign(actor,{x:boat.x,y:boat.y,turn:boat.turn,mode:'sailing',boatId:boat.id,action:0,until:0,travel:0,pace:0,heading:null,sailTarget:null,exitLocked:false,jumpLeft:0});
+            Object.assign(actor,{x:boat.x,y:boat.y,turn:boat.turn,mode:'sailing',boatId:boat.id,action:0,until:0,travel:0,pace:0,heading:null,ice:null,sailTarget:null,exitLocked:false,jumpLeft:0});
             changedTravel = true;
             info.input=ZERO;
           }
         }
       }
       if (this.simulation && this.transferIfNeeded(socket, info, previousBoat, before)) continue;
-      active ||= !!(info.input.x || info.input.y || actor.travel || actor.path.length || actor.sailTarget || info.boarding || info.landing || actor.jumpLeft > 0 || actor.until > now/1000 || (actor.ice && actor.ice.phase!=='drift'));
+      active ||= !!(info.nextDestination || info.input.x || info.input.y || actor.travel || actor.path.length || actor.sailTarget || info.boarding || info.landing || actor.jumpLeft > 0 || actor.until > now/1000 || sliding(actor));
     }
+    this.steppedAt = now;
     const walking = new Map();
     for (const info of this.connections.values()) {
       const actor = info.actor;
+      info.earlier = null;
+      info.begun = Math.max(0, (info.begun ?? 0)-TICK_STEPS);
+      info.changedAt -= TICK_STEPS;
       if (actor?.mode !== 'walking') continue;
       if (!walking.has(actor.islandId)) walking.set(actor.islandId, []);
       walking.get(actor.islandId).push(actor);
@@ -1358,7 +1465,7 @@ export class IslandRoom {
     this.stepCount = (this.stepCount ?? 0)+1;
     if (!active || this.stepCount % 2 === 0) this.broadcast();
     if (!active) {
-      clearInterval(this.timer);
+      clearTimeout(this.timer);
       this.timer = null;
     }
   }

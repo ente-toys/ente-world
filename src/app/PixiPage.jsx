@@ -13,6 +13,7 @@ import IslandStargaze from './IslandStargaze.jsx';
 import IslandProfile from './IslandProfile.jsx';
 import IslandCamera from './IslandCamera.jsx';
 import IslandStick from './IslandStick.jsx';
+import IslandActions from './IslandActions.jsx';
 import IslandGuide from './IslandGuide.jsx';
 import IslandMusic from './IslandMusic.jsx';
 import WorldMap from './WorldMap.jsx';
@@ -174,7 +175,7 @@ export default function PixiPage({signedInEntry = false}) {
       setSession(previous => ({...previous,user:null}));
       room.current?.connect(false);
     } catch {
-      setNotice('Could not sign out. Try again.');
+      return 'Could not sign out. Try again.';   // shown in the profile panel: up here it would sit behind it
     } finally {
       setSigningOut(false);
     }
@@ -190,6 +191,8 @@ export default function PixiPage({signedInEntry = false}) {
   // cover); passing information (watching, landed, star) stays small at the top right
   const waiting = status === 'connecting' || status === 'reconnecting';
   const connecting = signedInEntry && !error && !worldDrawn && (waiting || !CENTRE.has(status));
+  // the phone's thumb stick and its Jump and Emotes buttons come and go together
+  const onFoot = (status === 'playing' || offline) && travel.mode !== 'sailing' && !globeOpen;
   const centre = !connecting && !error && !offline && arrived && CENTRE.has(status);
   return <>
   {connecting && !arriving && <IslandConnecting/>}
@@ -210,19 +213,19 @@ export default function PixiPage({signedInEntry = false}) {
       const message = notice || arrival || (offline ? 'Playing without sign-in' : centre ? '' : notices[status])
         || (guest ? '' : starRequired ? notices['star-required'] : status === 'playing' ? '' : 'Watching live');
       const actions = offline || starRequired || (!centre && (retryLive || retryPlay));
-      return (message || actions) && <aside className="pixi-live" aria-label="Live island">
+      return (message || actions) && <aside className="pixi-live ui-toast" aria-label="Live island">
         {message && <div role="status">{message}</div>}
-        {offline && <a href={location.pathname}>Back to live</a>}
-        {starRequired && <button onClick={() => setStarDialogOpen(true)}>Unlock play</button>}
-        {retryLive && !centre && <button onClick={() => room.current?.connect(room.current.wantsPlay)}>Retry live view</button>}
-        {retryPlay && !centre && <button onClick={() => room.current?.connect()}>
+        {offline && <a className="ui-btn ui-btn--main ui-btn--small" href={location.pathname}>Back to live</a>}
+        {starRequired && <button className="ui-btn ui-btn--main ui-btn--small" onClick={() => setStarDialogOpen(true)}>Unlock play</button>}
+        {retryLive && !centre && <button className="ui-btn ui-btn--main ui-btn--small" onClick={() => room.current?.connect(room.current.wantsPlay)}>Retry live view</button>}
+        {retryPlay && !centre && <button className="ui-btn ui-btn--main ui-btn--small" onClick={() => room.current?.connect()}>
           {status === 'taken-over' ? 'Take control' : 'Join island'}
         </button>}
       </aside>;
     })()}
     {!error && guest && (session.signInAvailable
-      ? <a className="pixi-guest-signin" href="/auth/github/start" onClick={() => {try {sessionStorage.setItem('ew-arrive', '1');} catch {/* ignore */}}}><img src="/github-mark.svg" width="24" height="24" alt=""/>Sign in</a>
-      : <button type="button" className="pixi-guest-signin" disabled>Sign-in unavailable</button>)}
+      ? <a className="pixi-guest-signin ui-btn ui-btn--main ui-btn--big" href="/auth/github/start" onClick={() => {try {sessionStorage.setItem('ew-arrive', '1');} catch {/* ignore */}}}><img src="/github-mark.svg" width="24" height="24" alt=""/>Sign in</a>
+      : <button type="button" className="pixi-guest-signin ui-btn ui-btn--big" disabled>Sign-in unavailable</button>)}
     {!error && !watchOnly && (session?.user || status === 'playing' || offline) && <IslandProfile session={session} room={room} island={island}
       status={status} indoors={indoors} notificationHost={notificationHost} offline={offline} onSignOut={logout} signingOut={signingOut}/>}
     {!error && status === 'playing' && <div className="pixi-chat-dock">
@@ -235,7 +238,7 @@ export default function PixiPage({signedInEntry = false}) {
       <div className="pixi-notifications" ref={setNotificationHost}>
         <IslandPresence online={online} latestJoin={latestJoin}>
           {session?.user && room.current?.splitWorld && ['watching','star-required','taken-over'].includes(status) &&
-            <select className="pixi-watch-island" aria-label="Watch an island" value={travel.islandId}
+            <select className="pixi-watch-island ui-chip" aria-label="Watch an island" value={travel.islandId}
               onChange={event => room.current?.watch(event.target.value)}>
               {ISLANDS.map(({id,name}) => <option key={id} value={id}>{name}</option>)}
             </select>}
@@ -243,7 +246,8 @@ export default function PixiPage({signedInEntry = false}) {
         </IslandPresence>
       </div>
     </div>}
-    {!error && <IslandStick island={island} show={(status === 'playing' || offline) && travel.mode !== 'sailing' && !globeOpen}/>}
+    {!error && <IslandActions island={island} show={onFoot}/>}
+    {!error && <IslandStick island={island} show={onFoot}/>}
     {!error && <WorldMap island={island} globeOpen={globeOpen} indoors={indoors}/>}
     {!error && <BogEntry engine={island} travel={travel} status={status} {...BOG_COMBAT}
       accountId={session?.user?.accountId}
@@ -254,9 +258,9 @@ export default function PixiPage({signedInEntry = false}) {
         {/* waiting: the feather with the words under it (their dots hop); a problem: the feather, then the message and its button */}
         <div className="arrival-loader" aria-hidden="true" dangerouslySetInnerHTML={{__html:window.EWArrival?.loader?.(waiting ? notices[status].replace(/…$/, '') : '') || ''}}/>
         {!waiting && <p>{notices[status]}</p>}
-        {status === 'taken-over' && <button onClick={() => room.current?.connect()}>Take control</button>}
-        {status === 'spectators-full' && <button onClick={() => room.current?.connect(room.current.wantsPlay)}>Try again</button>}
-        {status === 'expired' && <a href="/auth/github/start" onClick={() => {try {sessionStorage.setItem('ew-arrive', '1');} catch {/* ignore */}}}>Sign in again</a>}
+        {status === 'taken-over' && <button className="ui-btn ui-btn--main" onClick={() => room.current?.connect()}>Take control</button>}
+        {status === 'spectators-full' && <button className="ui-btn ui-btn--main" onClick={() => room.current?.connect(room.current.wantsPlay)}>Try again</button>}
+        {status === 'expired' && <a className="ui-btn ui-btn--main" href="/auth/github/start" onClick={() => {try {sessionStorage.setItem('ew-arrive', '1');} catch {/* ignore */}}}>Sign in again</a>}
       </div>
     </div>}
     {arriving && <ArrivalClouds drawn={worldDrawn || error} login={fromGitHub ? session?.user?.login : null} message={!fromGitHub && !window.EWArrival?.guest ? 'Connecting to your island' : undefined} onDone={() => setArrived(true)}/>}
@@ -267,7 +271,7 @@ export default function PixiPage({signedInEntry = false}) {
     }}/>}
     {error && <div className="pixi-error" role="alert">
       <p>The island could not be displayed.</p>
-      <button onClick={() => location.reload()}>Try again</button>
+      <button className="ui-btn ui-btn--main" onClick={() => location.reload()}>Try again</button>
     </div>}
   </main>
   </>;

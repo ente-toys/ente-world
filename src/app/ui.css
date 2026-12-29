@@ -1,0 +1,221 @@
+/* The one look every panel shares: values first, then the parts (button, close, chip, row, toast, tabs, key).
+   Loaded before every other stylesheet, so a panel's own file only says where things sit.
+   Sizes: text 12 14 16 20 28; corners 8 16 24 or fully round; outlines 2px (small, brown) or 3px (big, ink);
+   space 4 8 12 16 24. Shadows are flat and solid, never blurred. */
+@font-face { font-family: 'Fredoka'; font-weight: 700; font-display: swap; src: url('/guest/fredoka-700.woff2') format('woff2'); }
+:root {
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-28: 28px;
+  /* showpieces only: the ticket's title and your feather total (48), the team pick (64, 40 on phones) */
+  --show-40: 40px;
+  --show-48: 48px;
+  --show-64: 64px;
+
+  --round-8: 8px;
+  --round-16: 16px;
+  --round-24: 24px;
+  --round-full: 999px;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+
+  --ink: #332b23;          /* words, and the 3px outline of cards and buttons */
+  --line: #564537;         /* the 2px outline of small things */
+  --muted: #735c37;        /* quiet words: 5.4 or more on cream, paper and sand */
+  --rust: #9a5b32;         /* a small accent word */
+  --error: #9c3424;
+  --cream: #fff9df;        /* cards */
+  --paper: #fffdf3;        /* rows and keys on a card */
+  --sand: #f6eed2;         /* quiet blocks on a card */
+  --rule: #e2d6ad;         /* dividers and the outline of a quiet row */
+  --yellow: #ffda69;       /* the main action, and whatever is picked */
+  --yellow-deep: #ffd24a;
+  --green: #58cc02;        /* going in to play */
+  --green-deep: #46a302;
+  --mint: #e6edce;
+  --teal: #2b5b58;         /* the focus ring, and the boat's controls */
+  --teal-deep: #203e3c;
+  --water: #6ec9de;
+  --karma: #388002;        /* the two paint teams' words, on cream */
+  --evil: #c4306c;
+  --dim: rgb(10 22 40 / .6);    /* behind every card that takes over the screen */
+  --glass: rgb(51 43 35 / .8);  /* behind a few cream words that sit straight on a picture */
+  --focus: var(--teal);
+
+  --font-head: 'Fredoka', system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --drop-small: 0 3px 0 var(--line);
+  --drop-button: 0 4px 0 var(--ink);
+  --drop-card: 0 6px 0 var(--ink);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* one keyboard ring everywhere; :where keeps it easy to override */
+:where(.pixi-page, dialog, .bog-entry, .bog-pick, .bog-hud, .bog-connection, .guest-panel) :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:where(.pixi-polaroid, .pixi-stargaze, .pixi-centre, .bog-connection) { --focus: var(--cream); }
+/* things that float straight on the island can have a tree, water or snow behind them, so their ring is two-tone: one
+   of the two always shows. The feather counter's own shadow insists (pixi.css), so this has to as well */
+.pixi-page > :not(dialog, .pixi-profile, .pixi-bottom-hud) :is(.ui-chip, .pixi-music-play, .pixi-music-options > summary, .pixi-karma-counter, .pixi-action-jump, .pixi-action-emotes):focus-visible,
+.pixi-page > :is(.pixi-world-map, .pixi-world-back, .pixi-guest-signin):focus-visible,
+:is(.pixi-presence-dock .ui-chip, .pixi-profile-button, .pixi-travel-action, .bog-hud-leave, .bog-pick > .bog-entry-status .ui-btn):focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--cream) !important; }
+
+/* a card: anything that opens */
+.ui-card {
+  box-sizing: border-box;
+  padding: var(--space-24);
+  border: 3px solid var(--ink);
+  border-radius: var(--round-24);
+  background: var(--cream);
+  box-shadow: var(--drop-card);
+  color: var(--ink);
+  font: 500 var(--text-14)/1.45 var(--font-body);
+}
+dialog.ui-card::backdrop { background: var(--dim); }
+.ui-title { margin: 0; font: 700 var(--text-28)/1.15 var(--font-head); text-wrap: balance; }
+.ui-heading { margin: 0; font: 700 var(--text-20)/1.2 var(--font-head); }
+.ui-label { margin: 0; color: var(--muted); font: 600 var(--text-14)/1.3 var(--font-body); }
+
+/* the button. Plain is the second choice; --main is the one thing to do; --go is the way in to play */
+.ui-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  margin: 0;
+  padding: var(--space-8) var(--space-24);
+  border: 3px solid var(--ink);
+  border-radius: var(--round-16);
+  background: var(--cream);
+  box-shadow: var(--drop-button);
+  color: var(--ink);
+  font: 700 var(--text-16)/1.2 var(--font-head);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 300ms ease, background-color 300ms ease, translate 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.ui-btn--main { background: var(--yellow); }
+.ui-btn--go { background: var(--green); }
+.ui-btn--big { min-height: 56px; font-size: var(--text-20); }
+.ui-btn--wide { width: 100%; }
+.ui-btn--small { flex-shrink: 0; min-height: 44px; padding: var(--space-8) var(--space-12); border-width: 2px; box-shadow: 0 2px 0 var(--ink); font-size: var(--text-14); }
+.ui-btn--quiet { min-height: 44px; padding: var(--space-8) var(--space-16); border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); font-size: var(--text-14); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ui-btn:active:not(:disabled) { translate: 0 3px; box-shadow: 0 1px 0 var(--ink); }
+.ui-btn--small:active:not(:disabled) { translate: 0 1px; }
+.ui-btn--quiet:active:not(:disabled) { translate: none; box-shadow: none; color: var(--ink); text-decoration-color: transparent; }
+.ui-btn:disabled { opacity: .6; cursor: default; }
+
+/* the close button: always the same cross in the same ring */
+.ui-close {
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 300ms ease, translate 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.ui-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.ui-close:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
+.ui-close:disabled { opacity: .6; cursor: default; }
+
+/* a chip: the small things that always float over the island */
+.ui-chip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 44px;
+  margin: 0;
+  padding: 0 var(--space-12);
+  border: 2px solid var(--line);
+  border-radius: var(--round-16);
+  background: var(--cream);
+  box-shadow: var(--drop-small);
+  color: var(--ink);
+  font: 600 var(--text-14)/1.2 var(--font-body);
+}
+:is(button, select).ui-chip { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 300ms ease, translate 120ms var(--ease-out), box-shadow 120ms var(--ease-out); }
+button.ui-chip:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--line); }
+button.ui-chip:is(:disabled, [aria-busy="true"]) { color: var(--muted); cursor: default; }
+
+/* a row in a list: a song, an island, a friend */
+.ui-row, .pixi-music-list button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 48px;
+  padding: var(--space-4) var(--space-12);
+  border: 2px solid var(--rule);
+  border-radius: var(--round-16);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 var(--text-14)/1.3 var(--font-body);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+:is(.ui-row:has(:checked), .pixi-music-list button[aria-current]) { border-color: var(--line); background: var(--yellow); }
+/* pressed: the row darkens at once and fades back */
+:is(label.ui-row, .pixi-music-list button):active { background: var(--rule); transition-duration: 0s; }
+:is(label.ui-row:has(:checked), .pixi-music-list button[aria-current]):active { background: var(--yellow-deep); }
+
+/* a toast: anything that speaks up for a moment */
+.ui-toast {
+  box-sizing: border-box;
+  padding: var(--space-12) var(--space-16);
+  border: 3px solid var(--ink);
+  border-radius: var(--round-16);
+  background: var(--cream);
+  box-shadow: var(--drop-button);
+  color: var(--ink);
+  font: 700 var(--text-14)/1.35 var(--font-head);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ui-toast .ui-close { border-color: transparent; background: transparent; box-shadow: none; }
+
+/* tabs */
+.ui-tabs { display: flex; gap: var(--space-8); }
+.ui-tabs > button { flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: var(--space-8); border: 2px solid transparent; border-radius: var(--round-16); background: transparent; color: var(--muted); font: 700 var(--text-14)/1.2 var(--font-head); cursor: pointer; transition: background-color 300ms ease; }
+.ui-tabs > button[aria-selected="true"] { border-color: var(--line); background: var(--yellow); color: var(--ink); }
+.ui-tabs > button:active { background: var(--rule); transition-duration: 0s; }
+.ui-tabs > button[aria-selected="true"]:active { background: var(--yellow-deep); }
+
+/* a keyboard key */
+.ui-key { box-sizing: border-box; display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; padding: 0 var(--space-8); border: 2px solid var(--rule); border-radius: var(--round-8); background: var(--paper); color: var(--ink); font: 600 var(--text-12)/1.2 var(--font-body); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-btn:hover:not(:disabled) { scale: 1.02; }
+  .ui-btn--main:hover:not(:disabled) { background: var(--yellow-deep); }
+  .ui-btn--go:hover:not(:disabled) { background: #61d606; }
+  .ui-btn--quiet:hover:not(:disabled) { scale: 1; color: var(--ink); }
+  :is(.ui-close, button.ui-chip):hover:not(:disabled) { background: var(--yellow); }
+  .ui-tabs > button:hover:not([aria-selected="true"], :active) { background: var(--sand); }
+  :is(label.ui-row:hover:not(:has(:checked)), .pixi-music-list button:hover:not([aria-current])) { border-color: var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn, .ui-close, :is(button, select).ui-chip, .ui-row, .ui-tabs > button, .pixi-music-list button { transition: none; }
+  .ui-btn:hover:not(:disabled) { scale: 1; }
+}
+
+/* words for screen readers only */
+.pixi-sr, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="232.71" viewBox="3 10.5 413.75 229.25" stroke-linecap="round" stroke-linejoin="round">
+<!-- Foam follows the low elliptical shoreline. -->
+<path d="M3 178 C8 153 52 138 91 135 C133 117 194 123 231 125 C284 117 328 133 354 144 C392 147 421 171 416 189 C412 210 376 217 351 220 C304 240 251 230 216 236 C172 239 137 229 103 228 C56 228 12 213 3 193 Z" fill="#bfeaf5"/>
+<path d="M16 180 C26 158 66 152 101 148 C142 131 188 138 227 137 C276 130 317 143 347 156 C376 156 406 175 400 190 C393 206 365 207 343 211 C299 228 253 220 217 226 C178 229 141 218 107 219 C65 220 23 207 16 190 Z" fill="#fde48c" stroke="#39472d" stroke-width="2.1"/>
+<path d="M16 190 Q41 212 107 208 Q161 209 216 216 Q280 208 340 201 Q383 197 400 181 L400 190 Q393 206 343 211 Q280 232 217 226 Q164 227 107 219 Q32 219 16 190Z" fill="#e4c567"/>
+<!-- Three broad rock faces, no ground shadow. -->
+<path d="M67 147 L89 84 Q106 57 143 54 L204 31 Q232 25 259 44 L299 54 Q332 67 343 95 L364 155 Q355 184 310 191 L245 206 L166 201 L99 187 Q73 177 67 147Z" fill="#c9cfc6" stroke="#39472d" stroke-width="2.1"/>
+<path d="M259 44 L299 54 Q332 67 343 95 L364 155 Q355 184 310 191 L245 206 L250 151 L279 111Z" fill="#a3aca2"/>
+<path d="M89 84 L143 54 L204 31 Q216 28 228 31 L198 87 L127 119 L81 136Z" fill="#e3e8de"/>
+<path d="M127 119 L166 155 L166 201 M250 151 L279 111 M317 160 L329 141 M100 151 L110 160" fill="none" stroke="#39472d" stroke-width="1.1"/>
+<!-- Thick turf with a scalloped front lip. -->
+<path d="M87 81 Q91 56 124 51 Q144 24 179 24 Q209 3 243 18 Q276 14 296 39 Q331 42 334 69 Q354 86 333 103 Q316 119 292 115 Q278 134 251 125 Q227 142 200 130 Q170 143 149 128 Q115 135 103 114 Q77 106 87 81Z" fill="#4aa539" stroke="#39472d" stroke-width="2.1"/>
+<path d="M334 69 Q354 86 333 103 Q316 119 292 115 Q278 134 251 125 Q227 142 200 130 Q170 143 149 128 Q115 135 103 114 Q80 108 85 89 Q107 111 132 106 Q152 124 175 114 Q196 127 217 114 Q240 123 259 109 Q281 120 298 101 Q328 104 334 69Z" fill="#2b7a37"/>
+<path d="M112 66 Q120 49 145 47 Q167 27 191 36 Q204 23 222 29 Q200 35 198 47 Q169 41 154 56 Q128 55 112 66Z" fill="#89c332"/>
+<path d="M169 84 Q176 78 182 85 Q190 78 196 84 M273 66 L275 57 M273 66 L266 61 M273 66 L282 61" fill="none" stroke="#2b7a37" stroke-width="1.1"/>
+<path d="M51 190 Q65 198 79 196 M291 216 L308 212" fill="none" stroke="#fff0c7" stroke-width="2.1"/>
+<g fill="#cfa46e"><ellipse cx="121" cy="208" rx="3" ry="1.7"/><ellipse cx="132" cy="211" rx="2" ry="1.3"/><ellipse cx="373" cy="185" rx="3" ry="1.7"/></g>
+<path d="M5 190 Q12 219 59 224 M151 235 Q178 241 205 237 M355 226 Q399 218 413 202" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M219 78 Q209 69 208 61 Q218 62 223 71 Q219 53 227 48 Q232 59 230 72 Q240 60 247 62 Q245 74 235 79Z" fill="#2b7a37"/>
+<path d="M225 72 L227 59 M234 73 L240 68" fill="none" stroke="#89c332" stroke-width="1.1"/>
+<path d="M306 194 Q312 184 324 187 Q336 193 327 200 Q313 205 306 194Z" fill="#c9cfc6" stroke="#39472d" stroke-width="2.1"/>
+<path d="M324 187 Q336 193 327 200 Q320 203 313 200 Q328 199 324 187Z" fill="#a3aca2"/>
+<path d="M98 172 Q108 180 123 181 M284 160 L279 176 L289 178" fill="none" stroke="#a3aca2" stroke-width="1.1"/>
+<path d="M135 65 Q143 61 152 62" fill="none" stroke="#89c332" stroke-width="2.1"/>
+</svg>

@@ -103,13 +103,13 @@ export default function IslandStargaze({island, playing, offline = false}) {
   }
 
   return <>
-    {near && !open && <button className="pixi-travel-action" onClick={look} disabled={walking}>
-      Look through the telescope <kbd>Enter</kbd>
+    {near && !open && <button className="pixi-travel-action ui-btn ui-btn--main" onClick={look} disabled={walking}>
+      Look through the telescope <kbd className="ui-key">Enter</kbd>
     </button>}
     {open && <dialog ref={dialog} className="pixi-stargaze" aria-labelledby="stargaze-title"
       onClose={event => {if (event.target === event.currentTarget) setOpen(false);}}>
-      <button className="pixi-stargaze-close" aria-label="Back to the island" onClick={() => setOpen(false)} autoFocus>
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      <button className="pixi-stargaze-close ui-close" aria-label="Back to the island" onClick={() => setOpen(false)} autoFocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
       </button>
       <div className="pixi-stargaze-stage" ref={stage}>
         <div className="pixi-stargaze-lens" ref={lens}>
@@ -124,7 +124,7 @@ export default function IslandStargaze({island, playing, offline = false}) {
         </div>
       </div>
       <IslandCamera island={island} ready={Boolean(sky)} capture={captureSkyPhoto}/>
-      {error && <p className="pixi-stargaze-news" role="alert">{sky ? 'The sky could not refresh. Trying again…' : error}</p>}
+      {error && <p className="pixi-stargaze-news ui-toast" role="alert">{sky ? 'The sky could not refresh. Trying again…' : error}</p>}
     </dialog>}
   </>;
 }

@@ -31,7 +31,7 @@ export default function IslandChat({room, island, editor}) {
     island.current?.canvas?.focus({preventScroll:true});
   }
 
-  if (!open) return <button type="button" aria-label="Chat" aria-keyshortcuts="C" onClick={() => {
+  if (!open) return <button type="button" className="ui-chip" aria-label="Chat" aria-keyshortcuts="C" onClick={() => {
     island.current?.stopInput();
     setOpen(true);
   }}>
@@ -41,7 +41,7 @@ export default function IslandChat({room, island, editor}) {
       <path d="M8.5 11.5h7"/>
     </svg>
     <span>Chat</span>{' '}
-    <kbd aria-hidden="true">C</kbd>
+    <kbd className="ui-key" aria-hidden="true">C</kbd>
   </button>;
 
   return <form className="pixi-chat" aria-label="Island chat" onSubmit={event => {
@@ -61,6 +61,6 @@ export default function IslandChat({room, island, editor}) {
         setDraft(value);
         room.current?.chat(value);
       }}/>
-    <button type="submit" aria-label="Done">✓</button>
+    <button type="submit" aria-label="Done"><span aria-hidden="true">✓</span></button>
   </form>;
 }

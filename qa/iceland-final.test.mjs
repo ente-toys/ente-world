@@ -5,11 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {ROOT,ART,WORLD,WORKERS,loadCatalog,integrate,validate,bounds,overlaps,pathClearance,propPathClearance,landViews,viewCoverage,area,homeDensity} from '../scripts/iceland-final/place.mjs';
 import sharp from 'sharp';
-import {maxSleepersInView,quality3Problems} from '../scripts/iceland-final/quality3.mjs';
+import {maxSleepersInView,quality3Problems,standsInSnow} from '../scripts/iceland-final/quality3.mjs';
+import {LIP} from '../scripts/iceland-final/snowfield.mjs';
 import {geometry,inShape} from '../assets/world/island-geometry.mjs';
 import {onRink} from '../src/gameplay/rink-slide.js';
 import {makeMap} from '../src/world/island-maps.js';
 import {resolveSleepSpots,sleepHalfWidths,sleepShapeProblems} from '../src/world/home/sleep-spots.js';
+import {SNOW} from '../scripts/iceland-final/snowfield.mjs';
 
 const read = file=>JSON.parse(readFileSync(path.join(ROOT,file)));
 const originalArt=read(ART+'/art.json'),originalWorld=read(WORLD+'/world.json');
@@ -148,7 +150,7 @@ test('ground motifs use crisp shared SVG crops at their actual placed size, with
   for(const tile of flat.tiles){assert.equal(tile.resolution,4);assert.ok(tile.width<=128&&tile.height<=128);assert.ok(result.files.has(path.join(ART,tile.src)));}
   const svg=result.files.get(path.join(ART,c.src))??readFileSync(path.join(ROOT,ART,c.src),'utf8');
   assert.ok(!/gradient|filter|<image/.test(svg),c.id+' non-vector or filtered detail');
-  if(c.role!=='shade-cluster')assert.ok(!art.props.filter(p=>!['tree','shrub','smoke'].includes(p.finalKind)).some(p=>overlaps(bounds(c),bounds(p),5)),c.id+' under furniture');
+  if(c.role!=='shade-cluster')assert.ok(!art.props.filter(p=>!standsInSnow(p)).some(p=>overlaps(bounds(c),bounds(p),5)),c.id+' under furniture');
  }
  const terrain=result.files.get(path.join(ART,art.ground.vector));assert.ok(!terrain.includes('data-ground-cluster='),'detail must not be downsampled into terrain');
 });
@@ -161,7 +163,9 @@ test('sixty residents share furnished camps and the snowman yard and never excee
   for(const id of [camp.focal,camp.lamp,camp.patch])assert.ok(all.some(p=>p.id===id),id);
   for(const b of camp.residents)assert.ok(Math.hypot(b.x-camp.x,b.y-camp.y)<=(camp.id==='snowman-scene'?500:400));
   const patch=all.find(p=>p.id===camp.patch),svg=result.files.get(path.join(ART,patch.src))??readFileSync(path.join(ROOT,ART,patch.src),'utf8');
-  assert.ok(svg.includes('#eef3f9')&&!svg.includes('stroke='));
+  // Prints and wind marks in the ground's own tones. A see-through wash over the clearing bleached the ice wherever a path crossed it.
+  const tones=[...svg.matchAll(/fill="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(tones.length&&tones.every(c=>Object.values(SNOW).includes(c)),tones.join());assert.ok(!/stroke=|opacity/.test(svg));
  }
  assert.deepEqual(quality3Problems(art,world,report),[]);
 });
@@ -210,14 +214,15 @@ test('one continuous soft snow lip follows the original Bezier on both sides of 
  assert.equal((terrain.match(/id="snow-lip"/g)??[]).length,1);
  const lip=terrain.match(/<g id="snow-lip"[^>]*>([\s\S]*?)<\/g>/)[1];
  assert.ok(!/#39472d|#232323|stroke-dasharray/.test(lip));
- assert.equal((lip.match(/stroke="#eef3f9"/g)??[]).length,world.iceland2.routes.length+1);
- assert.equal((lip.match(/stroke="#d4dfec"/g)??[]).length,world.iceland2.routes.length+1);
+ // Every route and the lake carry the same three layers, in order: the bank's shaded outer edge, the white lip, the shade on the ice.
+ const layers=LIP.map(([color,out])=>({color,out,at:[...lip.matchAll(new RegExp(`stroke="${color}"`,'g'))].map(m=>m.index)}));
+ assert.deepEqual(layers.map(l=>l.out),[...layers.map(l=>l.out)].sort((a,b)=>b-a));
+ for(const l of layers)assert.equal(l.at.length,world.iceland2.routes.length+1,l.color);
+ for(let i=1;i<layers.length;i++)assert.ok(layers[i-1].at.at(-1)<layers[i].at[0],layers[i].color+' must lie over '+layers[i-1].color);
  for(const r of world.iceland2.routes){
   const band=report.pathEdges.find(e=>e.route===r.id);assert.deepEqual(band.sides,[-1,1]);
-  assert.ok(lip.includes(`d="${band.d}" fill="none" stroke="#eef3f9" stroke-width="${r.width+24}"`),r.id+' continuous raised band');
-  assert.ok(lip.includes(`d="${band.d}" fill="none" stroke="#d4dfec" stroke-width="${r.width+4}"`),r.id+' thin path-side shadow');
+  for(const {color,out} of layers)assert.ok(lip.includes(`d="${band.d}" fill="none" stroke="${color}" stroke-width="${r.width+out*2}"`),r.id+' continuous '+color);
  }
- assert.ok(lip.lastIndexOf('#eef3f9')<lip.indexOf('#d4dfec'));
  assert.ok(terrain.indexOf(lip)<terrain.indexOf('stroke="#a6deec"'));
 });
 

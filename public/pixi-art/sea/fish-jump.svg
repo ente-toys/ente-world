@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="110.36" viewBox="1.5 16.75 125.75 106.75" stroke-linecap="round" stroke-linejoin="round">
+<!-- A curled, broad fish, climbing to the right. -->
+<g stroke="#39472d" stroke-width="2.1">
+<path d="M48 49 Q36 37 43 23 Q54 24 65 35Z" fill="#f16e4b"/>
+<path d="M31 85 Q15 81 7 91 Q5 96 13 103 Q1 109 3 115 Q16 126 35 105Z" fill="#f16e4b"/>
+<path d="M30 90 C28 65 43 34 70 23 C91 13 112 18 121 35 Q133 54 116 75 C96 98 63 109 36 101Z" fill="#f89942"/>
+<path d="M121 35 Q133 54 116 75 C96 98 63 109 36 101 L32 94 Q78 99 103 65 Q120 46 114 27Z" fill="#de7534" stroke="none"/>
+<path d="M47 60 Q53 40 74 32 Q88 27 98 31 Q75 32 62 53 Q53 66 47 60Z" fill="#ffce79" stroke="none"/>
+<path d="M64 88 Q67 109 83 106 Q86 92 82 83Z" fill="#f16e4b"/>
+<path d="M70 94 L77 100 M15 96 L27 99 M12 114 L28 104" fill="none" stroke="#cc5638" stroke-width="1.1"/>
+<ellipse cx="101" cy="41" rx="8" ry="10" fill="#fff0c7"/>
+<ellipse cx="104" cy="41" rx="3.5" ry="5.5" fill="#39472d" stroke="none"/>
+<path d="M112 60 Q108 69 100 66 M87 56 Q80 65 81 73" fill="none"/>
+</g>
+<path d="M15 65 Q7 60 10 54 Q16 55 18 62 Q19 66 15 65Z M34 119 Q29 125 25 123 Q22 117 30 115 Q35 113 34 119Z" fill="#bfeaf5"/>
+<path d="M56 73 Q60 69 62 65 M65 68 Q69 64 70 60" fill="none" stroke="#de7534" stroke-width="1.1"/>
+<path d="M85 48 Q89 45 91 47 Q94 52 90 55 Q86 57 85 53Z" fill="#ffb4a8"/>
+</svg>

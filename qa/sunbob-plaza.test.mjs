@@ -27,8 +27,10 @@ test('SUNBOB petals and seed disc are walkable in the client and room authority'
     assert.deepEqual(report.failed,[],'each approach crosses a petal and disc to the statue edge');
   }
   for(const b of bloomBlockers){
-    assert.ok(b.rx<=102&&b.ry<=78,'only tight prop bases, never a plaza footprint');
-    assert.equal(authority.walkable(b.x,b.y),b.name.includes('planter'),b.name+' follows the walking rule');
+    // The benches are outlined by their feet and seat; everything else is a small ellipse.
+    const xs=b.poly?.map(q=>q[0])??[b.x-b.rx,b.x+b.rx],ys=b.poly?.map(q=>q[1])??[b.y-b.ry,b.y+b.ry],middle=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+    assert.ok(Math.max(...xs)-Math.min(...xs)<=204&&Math.max(...ys)-Math.min(...ys)<=156,b.name+': only tight prop bases, never a plaza footprint');
+    assert.equal(authority.walkable(...middle),b.name.includes('planter'),b.name+' follows the walking rule');
   }
 });
 

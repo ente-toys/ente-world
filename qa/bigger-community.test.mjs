@@ -11,7 +11,7 @@ test('community expansion preserves the centre records and the safe lawn relocat
  for(const [pose,spots]of Object.entries(old.sleepSpots))assert.deepEqual(world.sleepSpots[pose].slice(0,spots.length),spots.map(p=>pose==='wing'&&p[0]===5800&&p[1]===3676?[6190,3700,p[2]]:p));assert.deepEqual(world.sleepAvoid,old.sleepAvoid);
  assert.deepEqual(outsideStageObstacles(world.obstacles).slice(0,outsideStageObstacles(old.obstacles).length),outsideStageObstacles(old.obstacles));
  for(const [key,z]of Object.entries(old.zones))assert.deepEqual({...world.zones[key],spawn:z.spawn},z,'zone geometry retained');
- assert.equal(mapFor('community').sleepers.length,100);assert.deepEqual(mapFor('community').spawn,{x:4000,y:2970});
+ assert.equal(mapFor('community').sleepers.length,100);assert.deepEqual(mapFor('community').spawn,{x:3975,y:3195});
 });
 test('community new places and main road circuit connect to the unchanged campfire',()=>{
  const m=mapFor('community'),n=m.nav();

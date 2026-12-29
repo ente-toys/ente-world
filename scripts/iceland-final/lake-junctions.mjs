@@ -58,7 +58,7 @@ export function prepareLakeJunctions(terrain,world){
    route.samples[route.ends[0]===landing.id?0:route.samples.length-1]=[...landing.center];
    world.paths[i]=structuredClone(route.samples);
   }
-  return `<path d="${d}" fill="none" stroke="#a6deec" stroke-width="${route.width}" stroke-linecap="round" stroke-linejoin="round"${d!==source?` data-source-d="${source}"`:''}/>`;
+  return `<path d="${d}" fill="none" stroke="#a6deec" stroke-width="${route.width}" stroke-linecap="${/^door-/.test(route.id)?'butt':'round'}" stroke-linejoin="round"${d!==source?` data-source-d="${source}"`:''}/>`;
  });
  terrain=terrain.replace(/<rect\b[^>]*x="6399\.252236043941"[^>]*\/>/g,'');
  for(let i=0;i<originals.length;i++)terrain=terrain.replace(originals[i],paths[i]??'');
@@ -81,6 +81,7 @@ export function prepareLakeJunctions(terrain,world){
   const d=paths[i].match(/\bd="([^"]+)"/)[1];
   union=union.op(new Path2D(d).stroke({width:routes[i].width,cap:StrokeCap.Round,join:StrokeJoin.Round}),PathOp.Union);
  }
- const unionD=close(union).toSVGString();
+ // One decimal is finer than a pixel at full zoom, and this outline is stored in every ground tile.
+ const unionD=close(union).toSVGString().replace(/-?\d+\.\d+/g,n=>String(Math.round(+n*10)/10));
  return {terrain,paths,landings,unionD,lakeD};
 }

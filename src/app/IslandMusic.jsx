@@ -159,7 +159,8 @@ export default function IslandMusic({island}) {
 
   return <section ref={host} className="pixi-music" aria-label="Ente music player"
     onPointerDown={() => island.current?.stopInput()} onKeyDown={event => {
-      event.stopPropagation();
+      // the walking keys go on to the game: a clicked music button must not hold the Ducky still
+      if ([' ','Enter','Escape'].includes(event.key) || event.target.tagName === 'INPUT') event.stopPropagation();
       if (event.key === 'Escape') host.current.querySelector('details').open = false;
     }}>
     <button className="pixi-music-play" onClick={togglePlay} aria-label={active ? 'Pause music' : 'Play music'}>{playIcon}</button>

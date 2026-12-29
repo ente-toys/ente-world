@@ -148,12 +148,12 @@ export function OutfitEditor({initial, island, offline, onClose, initialTab = 'c
 
   // layout after the boss's reference: the duck large on a stand on the left, a card on the right with a tab
   // per slot, a grid of round tiles, and Randomize / Done at the bottom
-  return <dialog ref={dialog} className="pixi-outfit-dialog" aria-labelledby="outfit-title"
+  return <dialog ref={dialog} className="pixi-outfit-dialog ui-card" aria-labelledby="outfit-title"
     onClose={event => {if (!event.currentTarget.open) onClose();}}
     onCancel={event => {if (saving) event.preventDefault(); else onClose();}}
     onKeyDown={event => event.stopPropagation()}>
-    <h2 id="outfit-title" className="pixi-outfit-title">Change outfit</h2>
-    <button className="pixi-outfit-close" type="button" aria-label="Close outfit editor" disabled={saving} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+    <h2 id="outfit-title" className="pixi-outfit-title ui-title">Change outfit</h2>
+    <button className="pixi-outfit-close ui-close" type="button" aria-label="Close outfit editor" disabled={saving} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
     <div className="pixi-outfit-content">
       <div className="pixi-outfit-stage">
         {/* the stand lives in the same box as the duck, so his feet always land on it */}
@@ -164,7 +164,7 @@ export function OutfitEditor({initial, island, offline, onClose, initialTab = 'c
         {busy && <p className="pixi-outfit-status sr-only" role="status">Loading outfit</p>}
       </div>
       <div className="pixi-outfit-card">
-        <div className="pixi-outfit-tabs" role="tablist" aria-label="Outfit parts">
+        <div className="pixi-outfit-tabs ui-tabs" role="tablist" aria-label="Outfit parts">
           {Object.entries(outfitRows).map(([slot,label]) => <button type="button" role="tab" key={slot}
             aria-selected={tab === slot} onClick={() => setTab(slot)}>{label}</button>)}
         </div>
@@ -174,11 +174,11 @@ export function OutfitEditor({initial, island, offline, onClose, initialTab = 'c
         }}/> : <p className="pixi-outfit-loading" role="status">{wardrobeError || 'Loading items…'}</p>}
         {(previewError || saveError) && <p className="pixi-outfit-error" role="alert">{previewError || saveError}</p>}
         <div className="pixi-outfit-actions">
-          <button type="button" className="pixi-outfit-random" disabled={busy || saving} onClick={() => {
+          <button type="button" className="pixi-outfit-random ui-btn" disabled={busy || saving} onClick={() => {
             setSaveError('');
             setDraft(previous => randomOutfit(previous));
           }}><svg className="pixi-outfit-dice" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></svg>Randomize</button>
-          <button type="button" className="pixi-outfit-save" disabled={busy || saving || Boolean(previewError)}
+          <button type="button" className="pixi-outfit-save ui-btn ui-btn--main" disabled={busy || saving || Boolean(previewError)}
             onClick={() => changed ? save() : onClose()}>{saving ? 'Saving…' : 'Done'}</button>
         </div>
       </div>

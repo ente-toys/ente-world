@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="340" viewBox="0 0 220 340">
+<g stroke="#39472d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Four reusable roasting skewers -->
+<path d="M61 161 L29 38 M92 151 L83 23 M121 151 L132 30 M151 163 L185 52" fill="none" stroke-width="7"/>
+<g fill="#fff3cd">
+<path d="M12 12 Q25 4 39 11 Q46 14 48 27 L51 43 Q43 55 24 51 L17 45 L10 23Q7 16 12 12Z"/>
+<path d="M65 6 Q82 0 96 6 L101 34 Q89 45 70 37 L63 16Z"/>
+<path d="M118 13 Q134 7 147 17 L146 46 Q132 55 117 43Z"/>
+<path d="M175 27 Q190 23 203 36 L194 64 Q178 69 164 57Z"/>
+</g>
+<path d="M22 39 Q34 45 48 37 L51 43 Q43 55 24 51Z M70 28 Q84 34 100 27 L101 34 Q89 45 70 37Z M118 34 Q134 43 146 36 L146 46 Q132 55 117 43Z M169 48 Q182 59 198 52 L194 64 Q178 69 164 57Z" fill="#e3c89c" stroke="none"/>
+<path d="M17 20 L20 28 M74 12 L75 19 M127 20 L127 26 M182 35 L178 41" fill="none" stroke="#fffdf0" stroke-width="5"/>
+<path d="M13 16 Q27 24 42 18 M67 10 Q81 17 96 10 M120 18 Q132 25 145 20 M176 33 Q186 43 199 39" fill="none" stroke="#e3c89c" stroke-width="3"/>
+<path d="M31 32 Q37 27 41 33 Q40 39 34 39Z M125 34 Q128 29 133 32 Q136 38 131 39Z M178 51 Q183 46 187 51 Q187 57 181 57Z" fill="#e3c89c" stroke="none"/>
+<!-- Small stout wooden rack -->
+<path d="M26 144 L53 144 L52 323 Q52 333 41 333 L29 333Q18 333 19 323Z" fill="#885931"/>
+<path d="M156 143 L181 143 L193 320 Q194 333 181 333 L169 333Q159 333 159 321Z" fill="#885931"/>
+<path d="M14 138 L162 125 L197 144 L44 163 L14 153Z" fill="#c88941"/>
+<path d="M14 138 L162 125 L197 144 L44 150Z" fill="#edbc78"/>
+<path d="M44 150 L197 144 L197 160 L44 176 L14 161 L14 145Z" fill="#c88941"/>
+<path d="M151 147 L197 144 L197 160 L151 165Z" fill="#885931" stroke="none"/>
+<path d="M56 204 L169 194 L170 215 L55 228Z" fill="#c88941"/>
+<path d="M71 160 L68 182 M103 155 L103 177 M135 152 L139 174" fill="none" stroke-width="4"/>
+<path d="M31 188 L29 263 M169 181 L174 214" fill="none" stroke="#c88941" stroke-width="5"/>
+<path d="M72 213 Q99 205 119 209" fill="none" stroke="#885931" stroke-width="3"/>
+<!-- Open supply crate, front right -->
+<path d="M68 244 L157 228 L215 253 L215 313 L128 337 L68 310Z" fill="#885931"/>
+<path d="M68 244 L157 228 L215 253 L126 273Z" fill="#edbc78"/>
+<path d="M83 246 L155 237 L198 253 L127 264Z" fill="#885931" stroke-width="4"/>
+<path d="M103 250 L104 228 Q117 217 131 229 L133 255Z M139 247 L143 222 Q158 214 170 227 L168 251Z" fill="#fff3cd" stroke-width="4"/>
+<path d="M68 252 L126 275 L215 255 L215 313 L128 337 L68 310Z" fill="#c88941"/>
+<path d="M128 275 L215 255 L215 313 L128 337Z" fill="#885931" stroke="none"/>
+<path d="M70 272 L127 296 L213 276 M70 292 L127 317 L213 297 M128 275 L128 335" fill="none" stroke-width="4"/>
+<path d="M77 258 L86 262 L86 310 L77 306Z M194 265 L205 262 L205 311 L194 314Z" fill="#edbc78" stroke-width="3"/>
+<path d="M151 282 L179 275 Q183 279 180 284 L153 291Q148 287 151 282Z" fill="#39472d" stroke="none"/>
+<path d="M96 278 L111 284 M149 313 L174 306" fill="none" stroke="#edbc78" stroke-width="3"/>
+<path d="M92 285 Q97 279 102 285 Q106 291 100 293 Q94 294 92 285Z" fill="none" stroke="#885931" stroke-width="3"/>
+<path d="M32 304 L41 304 M176 309 L184 308" fill="none" stroke="#c88941" stroke-width="4"/>
+</g></svg>
