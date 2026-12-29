@@ -3,7 +3,8 @@ import {nearestSeaX} from '../world/flat-layout.js';
 import {nearbyCell} from './nearby.js';
 import {isletAt} from '../world/islet-walk.js';
 import {takeArrivalSocket} from '../app/arrival-start.js';
-import {DURATIONS, playEmote, playSailEmote, RUN_SPEED, WALK_SPEED, SAIL_EMOTES, startJump, setWalkDestination, walkStep} from '../gameplay/player-motion.js';
+import {DURATIONS, playEmote, playSailEmote, RUN_SPEED, WALK_SPEED, SAIL_EMOTES, DUCK_RADIUS, separateActors, startJump, JUMP_SECONDS, setWalkDestination, walkStep} from '../gameplay/player-motion.js';
+import {BEHIND_STEPS, ICE_SPEED, sliding} from '../gameplay/rink-slide.js';
 import {CHAT_INTERVAL, chatText} from './chat.js';
 import {nearbyFriend} from './friends.js';
 import {mapOf,islandMapReady} from '../world/island-maps.js';
@@ -24,6 +25,16 @@ const moving = input => input.x !== 0 || input.y !== 0;
 const nowSeconds = () => performance.now() / 1000;
 // Along-path errors smaller than this many seconds of travel are packet timing, not position.
 const JITTER_WINDOW = .3, ALONG_OMEGA = 2.5;
+// One walking step in the room, and the most walking a snapshot may be topped up with: what the line was last seen to
+// take, a little more for unevenness, and never over a second. Older walking is forgotten.
+const ROOM_STEP = 1/60, REPLAY_SECONDS = 1, LAG_SLACK = .05;
+// How near another Ducky must be for yours to meet it before the next snapshot, running, on a slow line.
+const BESIDE = 300;
+const RESUME_WALK_MS = 10_000;
+// What carries your Ducky on with no key held. The room does not send it, so a snapshot takes it from this browser's own walk.
+// A slide may have started here alone, right at the edge of the ice: then it carries no further than the room saw it move.
+const momentum = ({pace = 0, heading = null, ice}, travel = 0) =>
+  ice?.phase === 'glide' ? {pace:Math.min(pace, travel), heading:[ice.vx/ICE_SPEED, ice.vy/ICE_SPEED]} : {pace, heading};
 
 function sample(track, now) {
   const {from,to,start,poseAt=start,blendSeconds=.1,vx=0,vy=0} = track;
@@ -126,6 +137,8 @@ export class RoomClient {
   worldHere() { const map = mapOf(this.islandId); return map.home ? this.world : map.walk; }
 
   reset() {
+    if (this.player) this.walkingTo = this.mode === 'walking' && this.player.path?.length ? {islandId:this.islandId, to:this.player.path.at(-1), boatId:this.boatAhead, at:Date.now()} : null;
+    this.boatAhead = null;
     clearTimeout(this.chatTimer);
     this.lastChat = -Infinity;
     this.tracks.clear();
@@ -147,6 +160,8 @@ export class RoomClient {
     this.clearGlobePlayers();
     this.karma=0;this.feathers=[];this.featherIsland=null;
     this.pending = [];
+    this.beside = [];
+    this.forgetWalk();
     this.input = ZERO;
     this.lastInput = -Infinity;
     this.offsetX = this.offsetY = 0;
@@ -173,6 +188,7 @@ export class RoomClient {
     if (handoff) this.leavingSocket ??= old;
     if (old !== this.leavingSocket) old?.close();
     if (!this.leavingSocket) this.reset();
+    if (!reconnecting) this.walkingTo = null;
     if (!this.leavingSocket) this.onStatus(reconnecting ? 'reconnecting' : 'connecting');
     const url = new URL('/api/room', location.href);
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -370,6 +386,7 @@ export class RoomClient {
     const changed=this.islandId !== islandId || this.mode !== mode || this.epoch !== epoch;
     if (changed) {
       this.pending=[];
+      this.forgetWalk();
       this.input=ZERO;
       this.offsetX=this.offsetY=0;
       this.correctionX=this.correctionY=0;
@@ -396,17 +413,27 @@ export class RoomClient {
       const home=boat.islandId??islandId;
       return {...boat,islandId:home,...unplaceRigid(islandId,home,boat)};
     });
+    // Duckies push each other apart in the room. Those close enough to matter before the next snapshot, as it left them.
+    this.beside = !own || mode !== 'walking' ? [] : players.filter(p => p.id !== this.id && p.mode === mode && p.islandId === own.islandId &&
+      Math.hypot(p.x-own.x,p.y-own.y) < BESIDE).map(({x,y,turn,travel=0}) => ({x,y,vx:Math.sin(turn)*travel,vy:Math.cos(turn)*travel,path:[]}));
     const tracks = new Map();
     for (const pose of players) {
       if (pose.id === this.id && self) {
         const previous = changed ? null : this.player;
         const owned = (self.ownBoats ?? []).join();
         if (owned !== this.ownedKey) {this.ownedKey = owned; this.ownBoats = new Set(self.ownBoats ?? []);}
-        this.player = {...pose, path:self.path, sailTarget:self.sailTarget ?? null, docking:self.docking, until:now+self.emoteLeft,
-          pace:previous?.pace ?? 0, heading:previous?.heading ?? null,
-          ice:self.ice?structuredClone(self.ice):null,reducedMotion:self.reducedMotion===true};
+        const replay = this.unwalked(self.ack, self.steps), {pace, heading} = momentum(replay?.find(entry => entry.input) ?? previous ?? {}, pose.travel);
+        this.player = {...pose, path:self.path, sailTarget:self.sailTarget ?? null, docking:self.docking, until:(replay?.[0]?.at ?? now)+self.emoteLeft,
+          pace, heading, ice:self.ice?structuredClone(self.ice):null,reducedMotion:self.reducedMotion===true};
         this.pending = this.pending.filter(command => command.seq > self.ack);
-        for (const command of this.pending) this.predict(command, now);
+        if (replay) for (const {command,dt,at,input,held} of replay) {
+          // As the room does it: pressed in a slide, so not before the slide has begun.
+          for (let i = 0; command?.slides && !sliding(this.player) && i < BEHIND_STEPS; i++) this.move(ROOM_STEP, at, held);
+          if (command) this.predict(command, at);
+          else this.move(dt, at, input);
+        } else for (const command of this.pending) this.predict(command, now);
+        // Two ticks either way is timing, not another jump: let the one on screen play through instead of twitching back.
+        if (previous && Math.abs(previous.jumpLeft-this.player.jumpLeft) <= .1) this.player.jumpLeft = previous.jumpLeft;
         if (previous) {
           this.offsetX += previous.x - this.player.x;
           this.offsetY += previous.y - this.player.y;
@@ -434,6 +461,12 @@ export class RoomClient {
     const travelKey=`${islandId}:${mode}:${available}:${islet}`;
     if (changed || this.travelKey !== travelKey) this.onTravel({islandId,mode,available,islet});
     this.travelKey=travelKey;
+    if (own && this.walkingTo) {
+      // Back soon after a dropped connection, on the same spot: finish the walk that was under way, onto the boat if it led to one.
+      const {islandId:from,to,boatId,at}=this.walkingTo;
+      this.walkingTo=null;
+      if (from === islandId && mode === 'walking' && !this.arrival && Date.now()-at < RESUME_WALK_MS) boatId ? this.board(boatId) : this.destination(...to);
+    }
     this.resolveInitialIsland?.(islandId);
     this.resolveInitialIsland=null;
   }
@@ -479,10 +512,77 @@ export class RoomClient {
     if (changed) this.onNearby(next && {id:next.id,accountId:next.accountId,login:next.login});
   }
 
+  // Everything this browser has walked, sailed and sent since the last command the room confirmed. A snapshot is a round trip
+  // old: replaying what it cannot know yet keeps your Ducky where the keys have already taken it.
+  forgetWalk() {
+    this.walked = [];
+    this.walkedFrom = null;
+    this.walkedPast = 0;
+    this.lag = REPLAY_SECONDS;
+  }
+
+  // Standing on a quiet island the room sends nothing for minutes, so the log is kept short here and not by snapshots.
+  logStep(entry) {
+    const log = this.walked, old = entry.at-REPLAY_SECONDS;
+    log.push(entry);
+    for (let i = 0; log[i].at < old;) {
+      if (log[i].command) {i++; continue;}
+      const {dt} = log.splice(i, 1)[0];
+      if (i) log[i-1].past = (log[i-1].past ?? 0)+dt;   // for when the room confirms that command
+      else this.walkedPast += dt;
+    }
+  }
+
+  // The part of that walk the room had not run when it sent this snapshot, or null from a room that does not say.
+  unwalked(ack, steps) {
+    if (!Number.isInteger(steps) || (this.mode !== 'sailing' && !islandMapReady(this.islandId))) {this.forgetWalk(); return null;}
+    const log = this.walked, known = log.findIndex(entry => entry.command?.seq === ack), now = nowSeconds();
+    if (known >= 0) {
+      this.lag = now-log[known].at-steps*ROOM_STEP;
+      this.walkedPast = log[known].past ?? 0;
+      log.splice(0, known+1);
+    }
+    else if (ack !== this.walkedFrom) {
+      const next = log.findIndex(entry => entry.command);
+      log.splice(0, next < 0 ? log.length : next);
+      this.walkedPast = steps*ROOM_STEP;
+    }
+    this.walkedFrom = ack;
+    let done = steps*ROOM_STEP - this.walkedPast;
+    while (done > 1e-6 && log.length && !log[0].command) {
+      const {dt} = log[0], part = Math.min(dt, done);
+      if (part < dt-1e-6) log[0] = {...log[0], dt:dt-part}; else log.shift();
+      this.walkedPast += part;
+      done -= part;
+    }
+    // A repeat of the same keys changes nothing, so the room may be past it before it arrives. A new command waits its turn.
+    let start = 0, head = null;
+    for (; done > 1e-6 && start < log.length; start++) {
+      const {command,dt,repeat} = log[start];
+      if (command) {if (repeat) continue; break;}
+      if (dt > done+1e-6) {head = {...log[start], dt:dt-done}; done = 0; break;}
+      done -= dt;
+    }
+    if (done > 1e-6 && start === log.length) this.walkedPast += done;   // this browser froze for a moment: carry on from the room
+    const rest = log.slice(start);
+    if (head) rest[0] = head;
+    // A room that was held up never catches up with a long walk. More than the line takes is walking it will not run
+    // before it hears the next key, so showing it only makes the Ducky slide back then.
+    const waiting = log.find(entry => entry.command), lag = Math.max(this.lag, waiting ? now-waiting.at : 0);
+    let long = rest.reduce((sum,{dt=0}) => sum+dt, 0) - Math.min(REPLAY_SECONDS, lag+LAG_SLACK);
+    return rest.flatMap(entry => {
+      if (entry.command || long < 1e-6) return [entry];
+      const cut = Math.min(entry.dt, long);
+      long -= cut;
+      return entry.dt-cut > 1e-6 ? [{...entry, dt:entry.dt-cut}] : [];
+    });
+  }
+
   predict(command, now) {
     if(this.player.mode!=='sailing'&&!islandMapReady(this.islandId))return;
     if (command.type==='input' && typeof command.reducedMotion==='boolean') this.player.reducedMotion=command.reducedMotion;
-    if (command.type === 'jump') return startJump(this.player);
+    // It was allowed on this screen when it was pressed, so it plays from there even if the room is already in it.
+    if (command.type === 'jump') return startJump(this.player, JUMP_SECONDS);
     if (command.stop === true) {this.player.path=[];this.player.sailTarget=null;this.player.docking=false;this.player.pace=0;this.player.heading=null;}
     if (command.type === 'destination' && this.nav && this.player.mode !== 'sailing')
       return setWalkDestination(this.player, this.navHere(), command.x, command.y);
@@ -505,12 +605,17 @@ export class RoomClient {
     return null;
   }
 
-  send(command, now = nowSeconds()) {
+  send(command, now = nowSeconds(), repeat = false) {
     if (!this.player || this.socket?.readyState !== WebSocket.OPEN || this.pending.length >= 40) return false;
+    // The boat this walk leads to, until something else is asked for.
+    if (command.type === 'board') this.boatAhead = command.boatId;
+    else if (command.type !== 'jump' && (command.type !== 'input' || (moving(command) && !sliding(this.player)) || command.stop)) this.boatAhead = null;
+    if (this.player.ice?.phase === 'glide' && ['destination','board'].includes(command.type)) command.slides = true;
     command.seq = ++this.seq;
     command.islandId = this.islandId;
     this.socket.send(JSON.stringify(command));
     this.pending.push(command);
+    this.walked.push({command, at:now, repeat, held:this.input});
     return this.predict(command, now) ?? true;
   }
 
@@ -602,19 +707,36 @@ export class RoomClient {
     this.input = ZERO;
   }
 
+  move(dt, now, input) {
+    if (this.player.mode === 'sailing') sailStep(this.player,dt,input,now,this.boats);
+    else {
+      walkStep(this.player, this.navHere(), dt, now, input);
+      this.pushApart(dt);
+    }
+  }
+
+  // The room's own rule, or your Ducky walks through a standing one on this screen and slides back when you let go.
+  pushApart(dt) {
+    const {x,y} = this.player;
+    for (const p of this.beside) {p.previousX = p.x; p.previousY = p.y; p.x += p.vx*dt; p.y += p.vy*dt;}
+    const touching = this.beside.filter(p => Math.hypot(p.x-x,p.y-y) < DUCK_RADIUS*2-.02);
+    if (touching.length) separateActors([this.player,...touching], this.navHere(), dt);
+  }
+
   step(dt, input) {
     if (!this.player || (this.player.mode!=='sailing'&&!islandMapReady(this.islandId))) return;
     const now = nowSeconds();
     const {x,y,turn}=this.player;
     this.prev = {x:x+this.offsetX, y:y+this.offsetY, turn};
-    if (this.input.x !== input.x || this.input.y !== input.y || Boolean(this.input.run) !== Boolean(input.run) || this.input.reducedMotion!==input.reducedMotion || (moving(input) && now-this.lastInput >= .1)) {
-      if (this.send({type:'input',x:input.x,y:input.y,reducedMotion:input.reducedMotion===true,...(input.run ? {run:true} : {})}, now)) {
+    const same = this.input.x === input.x && this.input.y === input.y && Boolean(this.input.run) === Boolean(input.run) && this.input.reducedMotion===input.reducedMotion;
+    if (!same || (moving(input) && now-this.lastInput >= .1)) {
+      if (this.send({type:'input',x:input.x,y:input.y,reducedMotion:input.reducedMotion===true,...(input.run ? {run:true} : {})}, now, same)) {
         this.input = input;
         this.lastInput = now;
       }
     }
-    if (this.player.mode === 'sailing') sailStep(this.player,dt,input,now,this.boats);
-    else walkStep(this.player, this.navHere(), dt, now, input);
+    this.logStep({dt, input, at:now, pace:this.player.pace, heading:this.player.heading, ice:{...this.player.ice}});
+    this.move(dt, now, input);
     const settle = (offset, velocity, omega = 12) => {
       const c = velocity + omega * offset, decay = Math.exp(-omega * dt);
       return [(offset + c * dt) * decay, (velocity - omega * c * dt) * decay];

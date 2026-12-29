@@ -1,0 +1,25 @@
+/* The quiet "Add" chip for someone nearby: a toast with two buttons inside. It sits last in the notifications, at the
+   right edge above the map or thumb stick and under the join toasts, away from your Ducky in the middle of the screen. */
+.pixi-friend-chip { justify-self: end; width: max-content; max-width: min(300px, 100%); padding: 0; overflow: hidden; pointer-events: auto; animation: pixi-friend-chip-in 180ms var(--ease-out); }
+.pixi-friend-chip p { margin: 0; padding: 12px 16px; }
+.pixi-friend-chip p[role="alert"] { color: var(--error); }
+.pixi-friend-chip-row { display: flex; padding-right: 4px; }   /* its cross lines up with the arrivals' */
+.pixi-friend-chip button { border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; transition: background-color 300ms ease; }
+.pixi-friend-chip button:disabled { opacity: .6; cursor: default; }
+.pixi-friend-chip button:focus-visible { outline-offset: -4px; border-radius: var(--round-16); }
+.pixi-friend-add { box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 0 4px 0 16px; }
+.pixi-friend-add svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.pixi-friend-add span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .pixi-friend-chip button:not(:disabled):hover { background: var(--yellow); } }
+.pixi-friend-chip button:not(:disabled):active { translate: none; background: var(--yellow); }
+@keyframes pixi-friend-chip-in { from { opacity: 0; scale: .96; } }
+
+/* Name tags in a crowd: quick fades, and chat always on top. The engine hides a tag 160ms after it fades it out. */
+.pixi-duck-name { transition: opacity 160ms ease; }
+@starting-style { .pixi-duck-name { opacity: 0; } }
+.pixi-chat-bubble { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pixi-friend-chip { animation: none; }
+  .pixi-duck-name { transition: none; }
+}

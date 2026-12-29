@@ -1,4 +1,6 @@
 const walkMoves={"lib-139":{"x":1500,"y":3856},"lib-339":{"x":2818.74,"y":705.07},"lib-340":{"x":3412.9,"y":690.9},"lib-54":{"x":1037.1,"y":2666.7},"hamlet-paperboat-mooring-post-midwest":{"x":8095.15,"y":6758.82},"hamlet-paperboat-mooring-post-mideast":{"x":8897.5,"y":6821.25},"lib-166":{"x":3247.8,"y":1060.3},"lib-10":{"x":3552.7,"y":1912.13},"lib-128":{"x":3343.44,"y":1163.47}};
+import {layoutBeforeOwnLook} from './lib/own-look.mjs';
+const before=layoutBeforeOwnLook('library'); // benches and trees Pagepond has since made its own: qa/own-look.test.mjs
 import {retiredBoatIds} from '../scripts/pagepond-boats/config.mjs';
 import {test} from 'node:test';
 import {changedIds} from '../scripts/pagepond-benches/geometry.mjs';
@@ -13,6 +15,7 @@ const A='public/pixi-art/themes/library/',D='assets/world/themes/library/';
 const read=p=>JSON.parse(fs.readFileSync(p));
 const visualRemovals=new Set(['meadow-bench-nw','meadow-bench-ne','close-arc-0--45','meadow-quill-1','meadow-quill-2','lib-25','hamlet-inkleaf-paper-shelter','hamlet-inkleaf-pulp-vat','hamlet-inkleaf-deckle-table']);
 const squareSeats=new Set(['page-b-hill-bench','hamlet-quillwick-bench-west','hamlet-quillwick-bench-east']);
+const earlier=new Map(before.props.map(p=>[p.id,p]));
 const art=read(A+'art.json'),world=read(D+'world.json'),walk=read(D+'walk-world.json'),plan=read('scripts/pagepond/layout.json');
 const oldArt=read('scripts/bigger-library/original/art.json'),old=read('scripts/bigger-library/original/world.json');
 const checked=checkTheme('library'),map=makeMap('library',{world,walk,harbor:read(D+'harbor.json'),sleepers:checked.sleepers}),geo=geometry(map.walk);
@@ -32,9 +35,11 @@ test('Library art never contains a raster file, SVG image element or embedded pi
 test('Pagepond keeps literary signatures, residents, props and useful pier destinations',()=>{
  const keep=read('scripts/pagepond-ground/data/keep.json');
  const shadows=read('scripts/pagepond-b/shadows.json');
- for(const [src,hash] of Object.entries(keep.assets)){const strip=shadows.stripBakedGroundShadows.find(p=>p.file===A+src);if(strip){assert(!fs.readFileSync(A+src,'utf8').includes(strip.exactElement),src+' baked contact removed');}else assert.equal(createHash('sha256').update(fs.readFileSync(A+src)).digest('hex'),hash,src);}
+ // book-bench: the white patches behind its backrest became real openings, the rest of the drawing is the same.
+ const redrawn={'book-bench.svg':'de296422f9e026a757ac1882e6545c3cb00012b4382973ebb5b2f8811c6e0c2d'};
+ for(const [src,hash] of Object.entries({...keep.assets,...redrawn})){const strip=shadows.stripBakedGroundShadows.find(p=>p.file===A+src);if(strip){assert(!fs.readFileSync(A+src,'utf8').includes(strip.exactElement),src+' baked contact removed');}else assert.equal(createHash('sha256').update(fs.readFileSync(A+src)).digest('hex'),hash,src);}
  const b=read('scripts/pagepond-b/placements.json');
- for(const prior of keep.props){if(visualRemovals.has(prior.id)||prior.id==='lib-256'||retiredBoatIds.has(prior.id)||[...read('scripts/pagepond-bridges/report.json').clearedLandscape,...read('scripts/pagepond-bridges/report.json').retiredBridgeParts].includes(prior.id))continue;const actual=art.props.find(p=>p.id===prior.id);assert(actual,prior.id+' retained');const allowed=new Set(['shadow','shadowSize','shadowOffset']);if(walkMoves[prior.id]){for(const k of ['x','y','footprint'])allowed.add(k);assert.deepEqual([actual.x,actual.y],[walkMoves[prior.id].x,walkMoves[prior.id].y]);assert(Math.hypot(actual.x-prior.x,actual.y-prior.y)<=400,prior.id+' walking nudge bounded');}if(squareSeats.has(prior.id))for(const k of ['src','width','height','scale','anchor','flip'])allowed.add(k);if(changedIds.has(prior.id))for(const k of ['src','x','y','width','height','scale','anchor','flip','wind','footprint'])allowed.add(k);if(b.planting.replace.some(p=>p.id===prior.id))for(const k of ['src','width','height','scale'])allowed.add(k);if(b.planting.moves.some(p=>p.id===prior.id))for(const k of ['x','y','footprint'])allowed.add(k);for(const k of Object.keys(prior))if(!allowed.has(k))assert.deepEqual(actual[k],prior[k],prior.id+' '+k);}
+ for(const prior of keep.props){if(visualRemovals.has(prior.id)||prior.id==='lib-256'||retiredBoatIds.has(prior.id)||[...read('scripts/pagepond-bridges/report.json').clearedLandscape,...read('scripts/pagepond-bridges/report.json').retiredBridgeParts].includes(prior.id))continue;const actual=earlier.get(prior.id);assert(actual,prior.id+' retained');const allowed=new Set(['shadow','shadowSize','shadowOffset']);if(walkMoves[prior.id]){for(const k of ['x','y','footprint'])allowed.add(k);assert.deepEqual([actual.x,actual.y],[walkMoves[prior.id].x,walkMoves[prior.id].y]);assert(Math.hypot(actual.x-prior.x,actual.y-prior.y)<=400,prior.id+' walking nudge bounded');}if(squareSeats.has(prior.id))for(const k of ['src','width','height','scale','anchor','flip'])allowed.add(k);if(changedIds.has(prior.id))for(const k of ['src','x','y','width','height','scale','anchor','flip','wind','footprint'])allowed.add(k);if(b.planting.replace.some(p=>p.id===prior.id))for(const k of ['src','width','height','scale'])allowed.add(k);if(b.planting.moves.some(p=>p.id===prior.id))for(const k of ['x','y','footprint'])allowed.add(k);for(const k of Object.keys(prior))if(!allowed.has(k))assert.deepEqual(actual[k],prior[k],prior.id+' '+k);}
  for(const [pose,spots] of Object.entries(keep.sleepSpots))assert.deepEqual(world.sleepSpots[pose].slice(0,spots.length),spots);assert.equal(checked.sleepers.length,250);assert(checked.ready,checked.problems.join('\n'));
  for(const src of ['jetty-west.svg','jetty-east.svg','jetty-south.svg','pond-reading-dock.svg','hamlets/paperboat/south-jetty.svg'])assert(art.decks.some(d=>d.src===src),src);
  assert.deepEqual(world.coastRings,keep.coastRings,'paired page-like land retained');
@@ -74,7 +79,7 @@ test('Pagepond river mouths are open to the sea and preserve navigable original 
 test('Pagepond original tree clusters keep trunks and sleepers off paths',()=>{
  const floor=even(new Path2D(plan.floor)),plants=art.props.filter(p=>p.zone==='outer-grove');assert(plants.length>=45);
  const originalSources=new Set(oldArt.props.map(p=>p.src));
- for(const p of plants){assert(originalSources.has(p.src),p.id+' original art');assert(/reuse\/(?:tree-[1-5]|bush-[\w-]+)\.svg|lantern-tree\.svg/.test(p.src),p.id+' plant');
+ for(const p of plants){assert(originalSources.has(earlier.get(p.id).src),p.id+' original art');assert(/reuse\/(?:tree-[1-5]|bush-[\w-]+)\.svg|lantern-tree\.svg|^own\/pagepond-tree\.svg/.test(p.src),p.id+' plant');
   assert(!floor.isPointInPath(p.x,p.y),p.id+' trunk off paths');
   for(const b of checked.sleepers){if(b.tree===p.id)continue;const w=p.width*(p.scale??1),rx=b.r*.9+w*.16,ry=Math.min(34,Math.max(22,b.r*.42))+w*.065;assert(((p.x-b.x)/rx)**2+((p.y-10-(b.y-6))/ry)**2>=1,p.id+' trunk/sleeper footprints clear');}
  }
@@ -100,11 +105,9 @@ test('Every Pagepond tile has one opaque Home-system painter and the exact lane 
 });
 
 
-test('Pagepond visual fixes remove only the named garden furniture and keep square wooden seats',()=>{
+test('Pagepond visual fixes remove only the named garden furniture, and the squares stay clear of benches',()=>{
  for(const id of visualRemovals){assert(!art.props.some(p=>p.id===id),id+' removed');assert(!world.props.some(p=>p.id===id),id+' removed from world');}
  assert(art.props.some(p=>p.id==='lib-11'&&p.x===1980&&p.y===3528),'middle garden inkwell retained');
- for(const id of squareSeats){
-  const p=art.props.find(p=>p.id===id);assert.equal(p.src,'/pixi-art/detail/street--bench-wood.svg');assert.equal(p.height*(p.scale??1),113);assert.equal(p.flip,false);assert.equal(p.rotation??0,0);assert.deepEqual(world.props.find(q=>q.id===id),p);
- }
+ for(const id of squareSeats)for(const [where,list] of [['art',art.props],['world',world.props],['walls',world.obstacles],['walk walls',walk.obstacles]])assert(!list.some(p=>(p.id??p.name)===id),id+' gone from '+where);
  assert.equal(art.contactShadows,true);
 });

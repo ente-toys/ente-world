@@ -26,7 +26,7 @@ export default function IslandPresence({online, latestJoin, children}) {
 
   return <>
     <div className="pixi-presence-dock">
-      <div className="pixi-online" data-connecting={online === null ? '' : undefined}>
+      <div className="pixi-online ui-chip" data-connecting={online === null ? '' : undefined}>
         <span className="pixi-online-dot" aria-hidden="true"/>
         <span className="pixi-online-label">{status}</span>
         <span className="pixi-online-count" aria-hidden="true">
@@ -36,9 +36,9 @@ export default function IslandPresence({online, latestJoin, children}) {
       {children}
     </div>
     <div className="pixi-join-toasts" role="status" aria-live="polite" aria-relevant="additions">
-      {toasts.map(toast => <div className="pixi-join-toast" key={toast.id}>
+      {toasts.map(toast => <div className="pixi-join-toast ui-toast" key={toast.id}>
         <span>{toast.login ? `@${toast.login}` : 'A player'} joined the island</span>
-        <button type="button" aria-label="Dismiss join notification" onClick={() => dismiss(toast.id)}>×</button>
+        <button type="button" className="ui-close" aria-label="Dismiss join notification" onClick={() => dismiss(toast.id)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
       </div>)}
     </div>
   </>;

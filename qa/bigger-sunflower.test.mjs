@@ -1,3 +1,4 @@
+import {ownLook} from './lib/own-look.mjs';
 import {blockerFilter} from '../src/world/walk-rule.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,20 +18,20 @@ const moves=read('scripts/sunbob-ground/path-report.json').relocated;
 const old=read(B+'world.json'),originalArt=read(B+'art.json'),art=read('public/pixi-art/themes/sunflower/art.json'),extension=read(D+'bigger-sunflower.json'),map=mapFor('sunflower');
 
 test('Sunbob bloom replaces raised plaza, retains untouched props and resolves 90 residents',()=>{
- const centre=read('public/pixi-art/themes/sunflower/bloom/centre-placements.json');
+ const centre=read('public/pixi-art/themes/sunflower/bloom/centre-placements.json'),look=ownLook('sunflower');
  const retired=new Set(centre.retirePropIds);
  assert.ok(!art.props.some(p=>retired.has(p.id)&&!/^detail\/field-(flower|row-short)\.svg$/.test(p.src)));
  assert.ok(!art.decks.some(p=>['centre-back','centre-decal-floor','close-sunflower-rosette'].includes(p.id)));
  assert.deepEqual(map.world.centrePlacement.stairs,[]);
  for(const p of centre.props){
   let actual=art.props.find(q=>q.id===p.id);
-  const moved=moves.find(m=>m.id===p.id);if(moved){assert.deepEqual([actual.x,actual.y],moved.to);actual={...actual,x:p.x,y:p.y};}
+  const moved=!look.changed[p.id]&&moves.find(m=>m.id===p.id);if(moved){assert.deepEqual([actual.x,actual.y],moved.to);actual={...actual,x:p.x,y:p.y};}
   if(/(?:^|[-/])(?:tree|bush|shrub)(?=[-/.]|$)/i.test(p.src)){
    assert.match(actual.src,/^\/pixi-art\/plants\/(tree-[1-5]|bush-[1-4])\.svg$/);
    assert.deepEqual({...actual,src:p.src},p);
   }else assert.deepEqual(actual,p);
  }
- for(const p of art.props.filter(p=>/(?:^|[-/])(?:tree|bush|shrub)(?=[-/.]|$)/i.test(p.src)))assert.match(p.src,/^\/pixi-art\/plants\/(tree-[1-5]|bush-[1-4])\.svg$/);
+ for(const p of art.props.filter(p=>/(?:^|[-/])(?:tree|bush|shrub)(?=[-/.]|$)/i.test(p.src)))assert.match(p.src,/^\/pixi-art\/plants\/(tree-[1-5]|bush-[1-4])\.svg$|^own\/sunbob-tree\.svg$/);
  for(const key of ['islets','water'])assert.deepEqual(map.world[key].slice(0,old[key].length),old[key]);
  assert.equal(map.world.sleepTotal,SUNBOB_SLEEP_TOTAL);assert.equal(new Set(art.props.map(p=>p.id)).size,art.props.length);assert.equal(map.sleepers.length,90);
  assert.equal(new Set(map.sleepers.map(b=>b.pose)).size,8);
@@ -60,6 +61,9 @@ test('every Sunflower hamlet home has a reachable door and a solid base',()=>{
  const owner=(o,p)=>o.name===p.id||(o.x===p.x&&p.y-o.y>=0&&p.y-o.y<60);
  const changed=[...originalWalk.obstacles.filter(o=>originalArt.props.some(p=>(REMOVE_PROPS.includes(p.id)||MOVE_PROPS[p.id]||!art.props.some(q=>q.id===p.id))&&owner(o,p))),...map.baseWalk.obstacles.filter(o=>/^centre-fill-|^bloom-|^sunbob-outer-/.test(o.name??'')||art.props.some(p=>MOVE_PROPS[p.id]&&owner(o,p)))].map(o=>o.poly&&o.x===undefined?{...o,x:o.poly.reduce((s,q)=>s+q[0],0)/o.poly.length,y:o.poly.reduce((s,q)=>s+q[1],0)/o.poly.length,rx:200,ry:120}:o);
  for(const m of moves)for(const [x,y] of [m.fromPoint,m.to])changed.push({x,y,rx:250,ry:160});
+ // Sunbob's own benches and lamps: leave out the ground each one took or freed (qa/own-look.test.mjs pins them).
+ const look=ownLook('sunflower');
+ for(const [id,{walk}] of Object.entries(look.blocks))for(const o of [walk.before,map.baseWalk.obstacles.find(o=>o.name===id)])if(o)changed.push(o);
  for(let y=0;y<5600;y+=37)for(let x=0;x<8000;x+=37){if(!inShape(x,y,{x:3880,y:2608.5,rx:1750,ry:1100})&&inPoly(x,y,originalWalk.coast)&&!changed.some(o=>inShape(x,y,o,24))&&!FIELDS.some(f=>inPoly(x,y,f.poly)||f.poly.some((q,k)=>{const a=f.poly[(k+1)%f.poly.length],dx=a[0]-q[0],dy=a[1]-q[1],t=Math.max(0,Math.min(1,((x-q[0])*dx+(y-q[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-q[0]-t*dx,y-q[1]-t*dy)<40;})))assert.equal(after(x,y),before(x,y),'original walking terrain '+x+','+y);}
 });
 test('bigger Sunflower boats float, board and land through the production registry',()=>{

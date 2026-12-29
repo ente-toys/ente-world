@@ -98,7 +98,7 @@ test('arriving boats reserve separate water before commit, survive restart and r
   const staged=await state();
   assert.equal(staged.boats.length,0,'staging does not duplicate owned boats');
   assert.equal(staged.reserved.length,2);
-  const [a,b]=staged.reserved;
+  const [a,b]=['parking-a','parking-b'].map(id=>staged.reserved.find(boat=>boat.id===id));   // either one can get in first
   assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=PARKING_GAP,'simultaneous arrivals cannot reserve overlapping berths');
   assert.equal((await request('/stage',{id:'parking-a'})).status,204);
   assert.deepEqual((await state()).incoming,staged.incoming,'retry preserves the reservation and journal');

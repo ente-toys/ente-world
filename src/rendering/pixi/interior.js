@@ -133,7 +133,7 @@ export async function createInterior() {
       }
       eyesUpdate(dt, reduced);
       layout(width, height);
-      if (me.y < 880) me.inside = true;
+      if (me.y < 880 || me.y > DOOR.y + 20) me.inside = true;   // walked in, or turned straight back at the door
       return me.inside && EXIT(me.x, me.y) ? (leaving = () => true, false) : false;
     },
     jump() {return startJump(me);},

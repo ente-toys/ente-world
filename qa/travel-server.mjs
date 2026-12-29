@@ -73,7 +73,7 @@ const compiler=await createTravelCompiler({stdin:{resolveDir:root,contents:`
       if (account) await room.fetch(new Request('https://test.internal/__test/session',{method:'POST',body:account}));
       const headers=new Headers({Upgrade:'websocket'});
       if (account) headers.set('X-Session-Digest',account);
-      return room.fetch(new Request('https://test.internal/room?play='+url.searchParams.get('play'),{headers}));
+      return room.fetch(new Request('https://test.internal/room'+url.search,{headers}));
     }
     return env.ASSETS.fetch(request);
   }};

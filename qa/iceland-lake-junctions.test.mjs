@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Path2D,PathOp,StrokeCap,StrokeJoin} from '@napi-rs/canvas';
 import sharp from 'sharp';
-import {LIP_WIDTH,pathSamples} from '../scripts/iceland-final/lake-junctions.mjs';
+import {pathSamples} from '../scripts/iceland-final/lake-junctions.mjs';
+import {LIP} from '../scripts/iceland-final/snowfield.mjs';
 import {geometry} from '../assets/world/island-geometry.mjs';
 import {onRink} from '../src/gameplay/rink-slide.js';
 import {mapFor} from '../src/world/island-maps.js';
@@ -13,8 +14,9 @@ const world=JSON.parse(readFileSync('assets/world/themes/snow/world.json'));
 const terrain=readFileSync('public/pixi-art/themes/snow/'+art.ground.vector,'utf8');
 const landings=art.icelandFinal.lake.junctions,ice=world.iceland2.rink;
 const attr=(tag,key)=>tag.match(new RegExp(`\\b${key}="([^"]+)"`))?.[1];
-const unions=[...terrain.matchAll(/<path data-junction-union="true"[^>]+\/>/g)].map(m=>m[0]);
-const blueTag=unions.find(p=>attr(p,'fill')==='#a6deec'),blue=new Path2D(attr(blueTag,'d'));
+// The lake's outline is written once and used by every layer of the bank and by the ice itself.
+const unions=[...terrain.matchAll(/<use data-junction-union="true"[^>]+\/>/g)].map(m=>m[0]);
+const outline=attr(terrain.match(/<path id="lake-union"[^>]*>/)[0],'d'),blue=new Path2D(outline);
 const routeTags=[...terrain.matchAll(/<path\b[^>]*stroke="#a6deec"[^>]*\/>/g)].map(m=>m[0]);
 const lake=art.flats.find(p=>p.id==='rink'),lakeSVG=readFileSync('public/pixi-art/themes/snow/'+lake.src,'utf8');
 const point=(l,depth,side=0)=>l.center.map((v,j)=>v-l.normal[j]*depth+[-l.normal[1],l.normal[0]][j]*side);
@@ -25,7 +27,7 @@ test('all five lake routes enter three shared flared mouths with one exterior ou
  assert.equal(routeTags.length,world.iceland2.routes.length);
  assert.ok(!terrain.includes('<rect x="6399.252236043941"'),'retired rectangular rink knockout');
  const lakeBlue=lakeSVG.match(/<path id="lake-ice"[^>]+/)[0];
- assert.equal(attr(lakeBlue,'d'),attr(blueTag,'d'),'streamed lake cannot repaint an old shore across a mouth');
+ assert.equal(attr(lakeBlue,'d'),outline,'streamed lake cannot repaint an old shore across a mouth');
  for(const l of landings){
   assert.deepEqual(world.iceland2.shores[l.id],l.center);
   for(let depth=0;depth<=160;depth+=2)for(const side of [-l.width/2+10,0,l.width/2-10]){
@@ -44,11 +46,11 @@ test('all five lake routes enter three shared flared mouths with one exterior ou
 });
 
 test('actual composed pixels have no snow band across any mouth, and both lips flare into the shore',async()=>{
- assert.equal(unions.length,3);
- for(const [color,width] of [['#eef3f9',LIP_WIDTH*2],['#d4dfec',4]]){
-  const p=unions.find(p=>attr(p,'fill')===color);
-  assert.equal(attr(p,'d'),attr(blueTag,'d'));assert.equal(+attr(p,'stroke-width'),width);
- }
+ assert.equal(unions.length,LIP.length+1);
+ for(const u of unions)assert.equal(attr(u,'href'),'#lake-union');
+ assert.equal(attr(unions.at(-1),'fill'),'#a6deec');assert.ok(!attr(unions.at(-1),'stroke'),'the ice itself has no rim');
+ for(const [i,[color,out]] of LIP.entries()){assert.equal(attr(unions[i],'fill'),color);assert.equal(+attr(unions[i],'stroke-width'),out*2);}
+ const [,snow,shade]=LIP,rgb=snow[0].slice(1).match(/../g).map(h=>parseInt(h,16));
  const walk=geometry(world).walkable;
  for(const l of landings){
   const x=l.center[0]-300,y=l.center[1]-300,W=600;
@@ -59,13 +61,13 @@ test('actual composed pixels have no snow band across any mouth, and both lips f
    assert.deepEqual([...data.subarray(i,i+3)],[166,222,236],l.id+' snow gap at '+p);
    if(depth<=100)assert.ok(walk(...p),l.id+' blocked mouth corridor '+p);
   }
-  const outer=new Path2D(blue).op(new Path2D(blue).stroke({width:20,join:StrokeJoin.Round}),PathOp.Union);
-  const inner=new Path2D(blue).op(new Path2D(blue).stroke({width:8,join:StrokeJoin.Round}),PathOp.Union);
+  const outer=new Path2D(blue).op(new Path2D(blue).stroke({width:snow[1]*2-4,join:StrokeJoin.Round}),PathOp.Union);
+  const inner=new Path2D(blue).op(new Path2D(blue).stroke({width:shade[1]*2+4,join:StrokeJoin.Round}),PathOp.Union);
   const sides=[0,0];
   for(let py=0;py<W;py+=3)for(let px=0;px<W;px+=3){
    const p=[x+px+.5,y+py+.5];if(!outer.isPointInPath(...p)||inner.isPointInPath(...p))continue;
    const i=(py*W+px)*4;
-   assert.ok(Math.abs(data[i]-238)<=2&&Math.abs(data[i+1]-243)<=2&&Math.abs(data[i+2]-249)<=2,l.id+' broken outer lip at '+p);
+   assert.ok(rgb.every((v,c)=>Math.abs(data[i+c]-v)<=2),l.id+' broken outer lip at '+p);
    const side=(p[0]-l.center[0])*-l.normal[1]+(p[1]-l.center[1])*l.normal[0];sides[side<0?0:1]++;
   }
   assert.ok(sides.every(n=>n>50),l.id+' both flared edge lips checked');

@@ -5,6 +5,7 @@ import {placeIslet} from '../world/islet-placement.js';
 import {ISLETS} from '../world/islets.js';
 import {isletWalk} from '../world/islet-walk.js';
 import {WORLD_ISLANDS} from '../world/world-map.js';
+import {ARRIVAL_SPOTS} from './arrival-spots.js';
 import {atMuseumDoor, DUCK_RADIUS} from './player-motion.js';
 import {onIce} from './rink-slide.js';
 
@@ -14,21 +15,31 @@ export function pickSpawnIsland(onlinePlayers, random = Math.random) {
   return onlinePlayers >= 15 ? overflowIslands[Math.floor(random() * overflowIslands.length)].id : 'home';
 }
 
+// About one drawn Ducky, so two arrivals never overlap.
+const SPOT_GAP = 80;
+
 const clearance = Array.from({length:8}, (_, i) => {
   const angle = i * Math.PI / 4;
   return [Math.cos(angle) * DUCK_RADIUS, Math.sin(angle) * DUCK_RADIUS];
 });
 
-function findPoint({nav, bounds, coast, exit, fallback, home}, occupied, random) {
-  const safe = (x, y) => {
+function findPoint({nav, bounds, coast, exit, spots, fallback, home}, occupied, present, random) {
+  const safe = (x, y, others = occupied) => {
     const clear = (a, b) => nav.walkable(a, b) && inPoly(a, b, coast) &&
       !onIce(nav, a, b) && !(home && atMuseumDoor(a, b));
     if (!clear(x, y) || !clearance.every(([dx, dy]) => clear(x + dx, y + dy))) return false;
-    if (occupied.some(p => Math.hypot(p.x - x, p.y - y) < DUCK_RADIUS * 2)) return false;
+    if (others.some(p => Math.hypot(p.x - x, p.y - y) < DUCK_RADIUS * 2)) return false;
     const path = nav.route(x, y, ...exit);
     const end = path.at(-1);
     return end && Math.hypot(end[0] - exit[0], end[1] - exit[1]) < 1;
   };
+  // Land by the landmark while a spot is free. When all are taken, the search below spreads the crowd out.
+  // Only Duckies who are here now take a spot: the place of one who left is kept for good.
+  const free = spots.filter(([x, y]) => !present.some(p => Math.hypot(p.x - x, p.y - y) < SPOT_GAP));
+  while (free.length) {
+    const [[x, y]] = free.splice(Math.floor(random() * free.length), 1);
+    if (safe(x, y, present)) return {x, y};
+  }
   for (let i = 0; i < 64; i++) {
     const x = Math.round(bounds.origin.x + random() * bounds.width);
     const y = Math.round(bounds.origin.y + random() * bounds.height);
@@ -41,7 +52,7 @@ function findPoint({nav, bounds, coast, exit, fallback, home}, occupied, random)
 }
 
 export function pickWorldSpawn({
-  karma = 0, hasRoom = () => true, occupied = [], boats = [], random = Math.random, homeNav, prepareIsland,
+  karma = 0, hasRoom = () => true, occupied = [], present = occupied, boats = [], random = Math.random, homeNav, prepareIsland,
 } = {}) {
   const smallCrowd = occupied.length + 1 < 10;
   const regions = [];
@@ -75,8 +86,9 @@ export function pickWorldSpawn({
       const point = findPoint({
         nav, exit, home:map.home && !walk, bounds:walk?.world ?? map,
         coast:walk?.world.coast ?? map.walk.coast,
+        spots:walk ? [] : ARRIVAL_SPOTS[island.id] ?? [],
         fallback:walk ? [walk.foot] : [map.spawn, map.JETTY.foot],
-      }, occupied.filter(p => p.islandId === island.id), random);
+      }, ...[occupied, present].map(all => all.filter(p => p.islandId === island.id)), random);
       if (point) return {islandId:island.id, ...point, name:walk ? `an islet near ${island.name}` : island.name};
       return choose();
     };

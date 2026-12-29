@@ -6,6 +6,10 @@ import {createNavigation} from '../../src/world/navigation.js';
 import {geometry,inPoly} from '../../assets/world/island-geometry.mjs';
 import {resolveSleepSpots,sleepHalfWidths} from '../../src/world/home/sleep-spots.js';
 import {composeFixAll,clearCanopies} from './fix-all.mjs';
+// Pines, shrubs and the hand-placed mounds, stones and grass may have small ground marks at their feet. Furniture may not.
+export const standsInSnow=p=>['tree','shrub','smoke'].includes(p.finalKind)||p.id.startsWith('snowscape-');
+// Trails laid by hand. Camp 12's footprints pass between the gallery and its woodpile.
+export const HAND_TRAILS={'camp-12':[[7950,5075],[8010,5012],[8036,4930],[8050,4846],[8096,4804],[8210,4788],[8330,4780],[8610,4796]]};
 const round=n=>Math.round(n*100)/100;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const read=p=>JSON.parse(readFileSync(p));
@@ -30,7 +34,7 @@ export function maxSleepersInView(beds,width=1440,height=900){
 const CAMP_ANCHORS=[
  [2950,1620,'woodpile'],[4510,2270,'cocoa-table'],[6480,1500,'mini-snowman'],[8520,1500,'woodpile'],[10650,2200,'cocoa-table'],
  [1800,3550,'cocoa-table'],[3800,3550,'woodpile'],[5900,3550,'mini-snowman'],[8050,3300,'cocoa-table'],[10200,3500,'woodpile'],
- [1800,4850,'mini-snowman'],[4200,5000,'woodpile'],[5900,5850,'cocoa-table'],[8650,4950,'mini-snowman'],
+ [1800,4850,'mini-snowman'],[4200,5000,'woodpile'],[5900,5850,'cocoa-table'],[8650,4470,'mini-snowman'],
  [10650,6400,'woodpile'],[1700,7750,'mini-snowman'],[3700,7250,'woodpile'],[5500,8050,'cocoa-table'],[7000,7350,'cocoa-table'],[8800,6400,'woodpile'],
  [3200,4600,'cocoa-table'],[4800,6600,'woodpile'],[7200,3900,'mini-snowman'],[9500,1800,'cocoa-table'],[6500,8350,'woodpile'],[2300,2200,'mini-snowman'],
 ];
@@ -153,7 +157,7 @@ export function composeQuality3(root,art,w,report,catalog){
  }
  if(report.sleepers.length!==60)throw Error(`Only ${report.sleepers.length}/60 camp residents fitted; remaining ${JSON.stringify(counts)}`);
  report.camps.push({id:'snowman-scene',x:2550,y:7800,focal:'snowman-cabin',lamp:'snowman-door-lamp',patch:'snowman-clearing',residents:report.snowmanSeats.map(s=>({...s}))});
- const hidden=new Set(clusters.filter(c=>art.props.some(p=>!['tree','shrub','smoke'].includes(p.finalKind)&&overlaps(bounds(c),bounds(p),8))).map(c=>c.id));
+ const hidden=new Set(clusters.filter(c=>art.props.some(p=>!standsInSnow(p)&&overlaps(bounds(c),bounds(p),8))).map(c=>c.id));
  art.flats=art.flats.filter(p=>!hidden.has(p.id));
  for(let i=clusters.length-1;i>=0;i--)if(hidden.has(clusters[i].id))clusters.splice(i,1);
  for(const g of report.groups)g.members=g.members.filter(id=>!hidden.has(id));
@@ -164,7 +168,7 @@ export function composeQuality3(root,art,w,report,catalog){
    if(g.members.length>=5)break outer;
    const role=g.members.length%2?'pebbles-cluster':'drift-cluster',width=role==='pebbles-cluster'?96:150,height=role==='pebbles-cluster'?35.92:44.71;
    const p={id:g.id+'-foot-detail-'+g.members.length,x:tree.x+dx,y:tree.y+dy,width,height};
-   if(pathClearance(w,p.x,p.y)<90||!inPoly(p.x,p.y,w.coast)||art.props.some(q=>!['tree','shrub','smoke'].includes(q.finalKind)&&overlaps(bounds(p),bounds(q),8)))continue;
+   if(pathClearance(w,p.x,p.y)<90||!inPoly(p.x,p.y,w.coast)||art.props.some(q=>!standsInSnow(q)&&overlaps(bounds(p),bounds(q),8)))continue;
    const part=addFlat(art,clusters,p.id,role,p.x,p.y,width,height,g.id);byId.set(part.id,part);g.members.push(part.id);
   }
   if(g.members.length<5){
@@ -179,8 +183,8 @@ export function composeQuality3(root,art,w,report,catalog){
  for(const camp of report.camps){
   const end=camp.id==='snowman-scene'?[2550,8200]:[camp.x,camp.y+355];
   const starts=w.iceland2.routes.flatMap(r=>r.samples).sort((a,b)=>Math.hypot(a[0]-end[0],a[1]-end[1])-Math.hypot(b[0]-end[0],b[1]-end[1]));
-  let points;
-  for(const start of starts.filter(p=>nav.walkable(...p)).slice(0,80)){
+  let points=HAND_TRAILS[camp.id];
+  if(!points)for(const start of starts.filter(p=>nav.walkable(...p)).slice(0,80)){
    const line=nav.clearLine(start,end)?[start,end]:[start,...nav.route(...start,...end)];
    if(line.length>=2&&Math.hypot(line.at(-1)[0]-end[0],line.at(-1)[1]-end[1])<80){points=line;break;}
   }

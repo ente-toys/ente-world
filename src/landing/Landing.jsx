@@ -3,6 +3,7 @@ import GuestPanel from '../app/GuestPanel.jsx';
 import IslandConnecting from '../app/IslandConnecting.jsx';
 import './landing.css';
 import {imgExt} from './img-format.js';
+import {boatsOnScreen} from './end-view.js';
 import {startHomeHeadStart,warmSignInCache,headStartJSON,settleHomeHeadStart} from '../app/home-head-start.js';
 import {arrivalPending,rememberSignedIn} from '../app/arrival.js';
 import {startupSession,startArrivalSocket} from '../app/arrival-start.js';
@@ -52,7 +53,7 @@ export default function LandingGate() {
 
 // One camera move through one sky, alive from the first frame: clouds already stream past, the globe is
 // already there under the title, small and turning. The title drops in, lifts away, the camera dives through
-// the clouds onto Home, and the tint and Play buttons come in while it is still gliding down.
+// the clouds onto Home, and the Play buttons come in while it is still gliding down.
 // The clouds whoosh away over the first half second while the globe intro is already running underneath, 300 ms
 // into its own clock (G0), so the feather arrives with the clouds. The globe clock runs at PACE, a touch slower
 // than its native speed, so the whole thing breathes and still reaches the buttons inside 4 s.
@@ -90,14 +91,13 @@ const spring = (t, k = 170, d = 26) => {
 // instead of a white flash, the feather's own magic: the trail's glints (gold, pale gold, white four-point stars)
 // blast out of the impact on springs, twinkling and turning, and shrink away as they spread
 const SPARK_N = 170;   // more stars in the blast
-// the end screen arrives in one beat under the blast: the map dims over 260 ms while Ducky and the buttons spring
-// up from 86% out of a light blur, 120 ms after the hit; after 0.3 s the blast clears off them so they read
+// the end screen arrives in one beat under the blast, on the bright map: Ducky, the buttons and the cream card
+// under them (landing.css) spring up just after the hit; after 0.3 s the blast clears off them so they read
 let clearBox = null;
 const POP_AT = .3;   // seconds after the hit
 function placeArrival(t) {
   const panel = document.querySelector('.guest-panel[data-plain]'), s = (t - LAND) / 1000;
   if (!panel) {clearBox = null; return;}
-  const q = Math.min(1, Math.max(0, (s - .18) / .4)); panel.style.setProperty('--dim', (1 - (1 - q) ** 3).toFixed(3));   // the hit lands on the bright map; the dim follows 180 ms later over 400 ms
   // the blast peaks first, then the end screen arrives in order: the green button springs up from
   // 60% with a ~7% overshoot, Ducky peeks over it, and the guest button follows 120 ms after the green one
   panel.style.setProperty('--pop', (s > POP_AT ? spring(s - POP_AT, 320, 17) : 0).toFixed(3));
@@ -191,6 +191,17 @@ function placeWhoosh(clouds, T) {
 }
 
 
+// a little life on the end screen once the globe has come to rest: clouds pass slowly over the map (the page's own
+// code-drawn cloud, nothing to download) and a boat or two rides Home's water. All of it is moved by CSS, so the globe
+// stays one still picture. y: % of the screen height, w: share of the usual width, s: seconds to cross, at: % of the way over at the start
+const DRIFT = [{y:3, w:1, s:120, at:58}, {y:76, w:1.15, s:150, at:12}, {y:38, w:.7, s:100, at:86}];
+function EndLife({boats}) {
+  return <div className="ld-life" aria-hidden="true">
+    {boats.map(({x, y, size, sway}, i) => <span key={'b' + i} className="ld-boat" style={{left:x, top:y, width:size, '--sway':`${sway}px`, '--i':i}}><img src="/pixi-art/boat/spin/boat-00.svg" alt="" width="640" height="560"/></span>)}
+    {DRIFT.map(({y, w, s, at}, i) => <img key={'c' + i} className="ld-drift" src={window.EWClouds.url(1)} alt="" style={{top:`${y}%`, '--w':w, '--at':at, '--s':`${s}s`}}/>)}
+  </div>;
+}
+
 // each letter's resting tilt and lift, as on the Rewind site
 const REST = [[-3, 0], [2, -.03], [-1, .02], [2, -.02], [-2, .02], [3, -.02]];
 
@@ -204,6 +215,7 @@ export function Landing({signInAvailable, onWatch}) {
   const root = useRef(null);
   const canvas = useRef(null);
   const [panel, setPanel] = useState(false);
+  const [boats, setBoats] = useState(null);   // null until the end screen is in
   const [settled] = useState(() => {
     // the intro plays on every visit; only reduced motion skips straight to the end screen
     try {return matchMedia('(prefers-reduced-motion: reduce)').matches;}
@@ -233,6 +245,13 @@ export function Landing({signInAvailable, onWatch}) {
     placeWhoosh(whoosh, 0);   // and starts inside the cloud bank
     // the page's own first frame (index.html) cross-fades into the intro, which is already moving underneath it
     const dropBoot = () => {const b = document.getElementById('boot-sky'); if (b) b.animate([{opacity:1}, {opacity:0}], {duration:260, easing:'ease-out'}).finished.then(() => b.remove(), () => b.remove());};
+    // the card is drawn --pad outside the button stack, and 15 px lower with its edges (landing.css)
+    const placeBoats = () => {
+      const stack = el.querySelector('.guest-stack'), r = stack?.getBoundingClientRect(), css = stack && getComputedStyle(stack);
+      const pad = css ? parseFloat(css.getPropertyValue('--pad')) || 0 : 0, room = css ? parseFloat(css.getPropertyValue('--room')) || 0 : 0;
+      const card = r && {left:r.left - pad, right:r.right + pad, top:r.top + room - pad, bottom:r.bottom + pad + 15};
+      setBoats(globe ? boatsOnScreen(globe.spotOnScreen, innerWidth, innerHeight, card) : []);
+    };
     const finish = () => {
       dropBoot();
       if (done) return; done = true;
@@ -247,6 +266,7 @@ export function Landing({signInAvailable, onWatch}) {
       // (the trees and houses fade up over 400 ms after that, so it draws once more when they are fully in)
       globe?.homeReady.then(() => {const again = () => {if (!cancelled && done) globe.still();}; again(); later(again, 450);});
       setPanel(true);
+      later(placeBoats, 0);   // once the card is on the page, so no boat lands half under it
       warmSignInCache();
       // fetch the game code quietly once the landing has settled: download only, nothing runs, so the
       // end screen never freezes while the game code is evaluated (importing it here froze the end screen for 0.5 s)
@@ -262,7 +282,7 @@ export function Landing({signInAvailable, onWatch}) {
       if (t >= panelAt) setPanel(true);
       if (sceneT(t) >= Math.max(introT(globe.total), LAND + 1200)) finish(); else frame = requestAnimationFrame(loop);
     };
-    function onResize() {globe?.resize();}
+    function onResize() {if (!done) {globe?.resize(); return;} globe?.still(); placeBoats();}   // a resize empties the canvas, and the end screen has no loop to fill it again
     addEventListener('resize', onResize);
     // a tab that was in the background comes back with an empty canvas; the end screen is a still frame, so draw it again.
     // visibilitychange fires before the tab is on screen and Chrome drops a frame drawn then, so the redraw waits for
@@ -275,7 +295,7 @@ export function Landing({signInAvailable, onWatch}) {
       globeReady.then(() => !cancelled && finish());
       setPanel(true);
       warmSignInCache();
-      later(() => {const p = document.querySelector('.guest-panel[data-plain]'); p?.style.setProperty('--dim', 1); p?.style.setProperty('--pop', 1); p?.style.setProperty('--dpop', 1); p?.style.setProperty('--wpop', 1);}, 60);   // returning visitors: in place, no arrival
+      later(() => {const p = document.querySelector('.guest-panel[data-plain]'); p?.style.setProperty('--pop', 1); p?.style.setProperty('--dpop', 1); p?.style.setProperty('--wpop', 1);}, 60);   // returning visitors: in place, no arrival
       return () => {cancelled = true; cancelAnimationFrame(frame); timers.forEach(clearTimeout); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onShow); removeEventListener('focus', onShow); globe?.destroy(); releaseBlast();};
     }
 
@@ -394,6 +414,7 @@ export function Landing({signInAvailable, onWatch}) {
       </div>
     </div>
     <img className="ld-ente" src="/ente-wordmark-white.svg" alt="Ente" width="844" height="264"/>
+    {boats && <EndLife boats={boats}/>}
     {panel && <GuestPanel signInAvailable={signInAvailable} onWatch={onWatch} plain/>}
     <canvas className="ld-flurry" aria-hidden="true"/>
   </main>;

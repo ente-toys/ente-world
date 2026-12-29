@@ -122,7 +122,8 @@ for (const accountId of ['42','home']) test(`five reconnects and map reloads ret
     await act(async()=>current().receive({type:'friends-changed'}));
     assert.equal(friendReads,initialFriendReads+2,'friend change events still refresh immediately');
     await act(async()=>client.onNearby({id:'peer',accountId:'99',login:'friend'}));
-    assert.equal(document.querySelectorAll('.pixi-friend-prompt').length,1,'one friend notification portal');
+    await act(async()=>t.mock.timers.tick(800));
+    assert.equal(document.querySelectorAll('.pixi-friend-chip').length,1,'one friend notification portal');
     await act(async()=>document.querySelector('.pixi-profile-button').click());
     assert.equal(document.querySelector('.pixi-profile-panel').hidden,false,'profile opens');
     assert.equal(document.querySelectorAll('.pixi-friends-inline').length,1,'friends list sits in the profile panel');

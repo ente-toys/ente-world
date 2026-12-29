@@ -1,4 +1,5 @@
 export {prepareIsland,islandReady} from './rendering/pixi/art/whole-svg-loader.js';
+import './app/ui.css';   // first: the shared values and parts every other stylesheet builds on
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import LandingGate from './landing/Landing.jsx';

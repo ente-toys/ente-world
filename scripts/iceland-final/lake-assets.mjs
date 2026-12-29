@@ -73,7 +73,7 @@ svg('sled',115,155,`
  <path d="M29 25L16 19Q6 15 6 27L31 129Q35 145 46 136M82 20L93 14" stroke="${wood}" stroke-width="6"/>
 `);
 svg('ice-decal',780,455,`
- <path id="heart-carving" d="M396 365C340 302 160 258 147 185C129 96 294 61 383 156C459 59 624 47 643 126C666 214 477 280 326 386" stroke="#fffefa" stroke-width="5"/>
- <path id="skate-swirl-lines" d="M91 111Q123 79 166 74M103 128Q140 95 189 87M544 345Q637 334 691 291M571 357Q645 348 703 309" stroke="#fffefa" stroke-width="3"/>
- <path d="M111 257Q184 287 217 328M514 43Q548 30 590 34" stroke="#ccecf3" stroke-width="3"/>
+ <path id="heart-carving-shade" d="M396 370C340 307 160 263 147 190C129 101 294 66 383 161C459 64 624 52 643 131C666 219 477 285 326 391" stroke="#84c8e4" stroke-width="10"/>
+ <path id="heart-carving" d="M396 365C340 302 160 258 147 185C129 96 294 61 383 156C459 59 624 47 643 126C666 214 477 280 326 386" stroke="#fffefa" stroke-width="10"/>
+ <path id="skate-swirl-lines" d="M91 111Q123 79 166 74M544 351Q637 340 691 297" stroke="#effbfe" stroke-width="7"/>
 `);

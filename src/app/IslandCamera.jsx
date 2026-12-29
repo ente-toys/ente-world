@@ -66,7 +66,7 @@ function Polaroid({file, onClose}) {
     onClick={event => {
       if (event.target === event.currentTarget) dialog.current.close();
     }}>
-    <button type="button" className="pixi-polaroid-close" aria-label="Close photo" title="Close"
+    <button type="button" className="pixi-polaroid-close ui-close" aria-label="Close photo" title="Close"
       onClick={() => dialog.current.close()}><ActionIcon name="close"/></button>
     <div className="pixi-polaroid-printer">
       <div className="pixi-polaroid-camera" aria-hidden="true">
@@ -86,13 +86,13 @@ function Polaroid({file, onClose}) {
       </div>
     </div>
     <div className="pixi-polaroid-actions">
-      {url && <a className="pixi-polaroid-primary" href={url} download={file.name} autoFocus>
+      {url && <a className="pixi-polaroid-primary ui-btn ui-btn--main" href={url} download={file.name} autoFocus>
         <ActionIcon name="download"/><span>Save</span>
       </a>}
-      {canShare && <button type="button" onClick={share}>
+      {canShare && <button type="button" className="ui-btn" onClick={share}>
         <ActionIcon name="share"/><span>Share</span>
       </button>}
-      {canCopy && <button type="button" onClick={copy}>
+      {canCopy && <button type="button" className="ui-btn" onClick={copy}>
         <ActionIcon name="copy"/><span>Copy</span>
       </button>}
     </div>
@@ -133,12 +133,12 @@ export default function IslandCamera({island, ready, player, capture}) {
   }
 
   return <div className="pixi-camera">
-    <button type="button" ref={button} aria-label="Camera: take photo" title="Take photo"
+    <button type="button" className="ui-chip" ref={button} aria-label="Camera: take photo" title="Take photo"
       aria-busy={busy} aria-haspopup="dialog" disabled={!ready} onClick={takePhoto}>
       <CameraIcon/>
       <span className="pixi-camera-label">Camera</span>
     </button>
-    <div className="pixi-camera-error" role="status">{error}</div>
+    <div className="pixi-camera-error ui-toast" role="status">{error}</div>
     {file && <Polaroid file={file} onClose={() => {setFile(null); button.current.focus();}}/>}
   </div>;
 }

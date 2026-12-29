@@ -30,7 +30,9 @@ test('Campfire ground has one opaque Home sand union, only 128/104 route widths,
 });
 test('Campfire closed circuit keeps lawn holes and crops keep the same floor at every tile boundary',()=>{
  const canonical=new Path2D(plan.paths);
- for(const p of [[4000,2650],[4000,-450],[3000,5500]])assert.equal(canonical.isPointInPath(...p),false,'lawn remains lawn at '+p);
+ // The fire stands on one sand clearing, and every centre path runs into it.
+ for(const p of [[4000,2650],[3600,2700],[4400,2700],[3400,2600],[4600,2600],[4000,3150],[3510,2260],[4490,2260],[3560,2050],[3850,1650],[4300,1640],[3510,1832],[4000,2230],[4000,1800],[5600,2768],[5790,2950]])assert.equal(canonical.isPointInPath(...p),true,'joined centre sand at '+p);
+ for(const p of [[4000,-450],[3000,5500],[3880,2230],[4120,2230],[5760,2700],[3440,2450],[4560,2450],[3300,2900],[4700,2900],[4300,1900]])assert.equal(canonical.isPointInPath(...p),false,'lawn remains lawn at '+p);
  let checked=0;
  for(const t of tiles){
   const doc=parser.parseFromString(t.svg,'image/svg+xml'),path=group(doc,'paths');const actual=path?new Path2D(path.getAttribute('d')):new Path2D();

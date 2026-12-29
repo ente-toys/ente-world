@@ -46,7 +46,7 @@ export default function BogDock({engine,name='Ducky',profile:providedProfile,onE
   if(team)return <><BogGame {...options} engine={engine} team={team} name={name} profile={profile} onLeave={back} onOut={onOut}
       onReady={()=>setClouds(c=>c==='wait'?'ready':c)}/>{cover}</>;
   const connected=status==='connected'&&data;
-  const statusLine=<div className="bog-entry-status" role="status">{status==='disconnected'?<>The bog is unavailable. <button onClick={()=>setAttempt(n=>n+1)}>Reconnect</button></>:status==='connecting'?<FeatherWait text="Connecting to the bog"/>:'Ready to make a splash.'}</div>;
+  const statusLine=<div className="bog-entry-status" role="status">{status==='disconnected'?<>The bog is unavailable. <button className="ui-btn ui-btn--small" onClick={()=>setAttempt(n=>n+1)}>Reconnect</button></>:status==='connecting'?<FeatherWait text="Connecting to the bog"/>:'Ready to make a splash.'}</div>;
   if(panel==='welcome')return <BogWelcome dialog={dialog} onEnter={()=>setPanel('teams')} onExplore={onExplore} onLeave={onLeave} status={statusLine}/>;
   return <><BogTeamPick dialog={dialog} data={connected?data:null} onPlay={join} onLeave={onLeave} leaveLabel={leaveLabel} status={statusLine}/>{cover}</>;
 }

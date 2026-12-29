@@ -41,44 +41,60 @@ function stepClear(cur,dx,dy,n){
  return state===1;
 }
 function cell(x,y){return Math.floor((y-Y0)/CELL)*COLS+Math.floor((x-X0)/CELL);}
-function nearest(x,y,radius=150){
- if(walkable(x,y))return [x,y];
- for(let r=16;r<=radius;r+=16)for(let a=0;a<24;a++){let xx=x+Math.cos(a*Math.PI/12)*r,yy=y+Math.sin(a*Math.PI/12)*r;if(walkable(xx,yy))return [xx,yy];}
+function nearest(x,y,radius=150,suits=()=>true){
+ if(walkable(x,y)&&suits(x,y))return [x,y];
+ for(let r=16;r<=radius;r+=16)for(let a=0;a<24;a++){let xx=x+Math.cos(a*Math.PI/12)*r,yy=y+Math.sin(a*Math.PI/12)*r;if(walkable(xx,yy)&&suits(xx,yy))return [xx,yy];}
  return null;
 }
 function clearLine(a,b){let n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);for(let i=1;i<=n;i++)if(!walkable(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true;}
 function route(sx,sy,tx,ty){
  const near=nearest(tx,ty),target=near||shoreToward(sx,sy,tx,ty);if(!target)return [];
  if(clearLine([sx,sy],target))return [target];
- const path=search(sx,sy,target);if(path.length)return path;
+ const path=search(sx,sy,target,near&&!walkable(tx,ty)?around(sx,sy,tx,ty,near):null);if(path.length)return path;
  // Small restored-tree gaps can fall between the primary Home grid samples.
  if(CELL>8&&world.navigationCellSize===16&&walkable(tx,ty)){
   if(fineNavigation?.world!==world||fineNavigation.walkable!==walkable)
    fineNavigation={world,walkable,nav:createNavigation(world,{cellSize:8,walkable})};
   const fine=fineNavigation.nav.route(sx,sy,tx,ty);if(fine.length)return fine;
  }
- if(near)return path;
+ if(near&&walkable(tx,ty))return path;
+ if(near){const face=shoreToward(sx,sy,tx,ty),way=face?clearLine([sx,sy],face)?[face]:search(sx,sy,face):[];if(way.length)return way;}
  const edge=reachToward(sx,sy,tx,ty);return edge?[edge]:[];
+}
+// A tap on something solid can stop at any open spot beside it. The first one found may be a sliver nobody can reach, or
+// the far side of a house, so the search weighs them all: the shortest walk wins, and a spot further from the tap than
+// 32 px past the nearest one has to save four times that much walking.
+function around(sx,sy,x,y,near){
+ const r0=Math.hypot(near[0]-x,near[1]-y),reach=Math.max(150,r0+48),spots=[];
+ const add=p=>{const r=Math.hypot(p[0]-x,p[1]-y);if(r<=reach+1)spots.push({p,extra:Math.max(0,r-r0-32)*4/CELL});};
+ add(near);
+ for(let r=r0;r<=reach;r+=16)for(let a=0;a<48;a++){const p=[x+Math.cos(a*Math.PI/24)*r,y+Math.sin(a*Math.PI/24)*r];if(walkable(...p))add(p);}
+ const facing=shoreToward(sx,sy,x,y);if(facing)add(facing);
+ return {x,y,reach,spots};
 }
 // Generation stamps share seen/closed state; parents store one of eight
 // directions instead of a four-byte cell id. Costs keep Float32 rounding.
-function search(sx,sy,target){
+function search(sx,sy,target,beside=null){
  function nearCell(x,y){const c=cell(x,y);if(open(c)&&clearLine([x,y],point(c)))return c;for(let r=1;r<6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){let xx=Math.floor((x-X0)/CELL)+dx,yy=Math.floor((y-Y0)/CELL)+dy,id=yy*COLS+xx;if(xx>=0&&xx<COLS&&yy>=0&&yy<ROWS&&open(id)&&clearLine([x,y],point(id)))return id;}return -1;}
- const start=nearCell(sx,sy),end=nearCell(...target);if(start<0||end<0||components&&components[slot(start)]!==components[slot(end)])return [];
+ const start=nearCell(sx,sy),apart=id=>components&&components[slot(start)]!==components[slot(id)];if(start<0)return [];
+ let end=-1;const goals=beside&&new Map();
+ if(goals){for(const spot of beside.spots){const id=nearCell(...spot.p);if(id>=0&&!goals.has(id)&&!apart(id))goals.set(id,spot);}if(!goals.size)return [];}
+ else {end=nearCell(...target);if(end<0||apart(end))return [];}
  let cost,parent,seen,generation;
  if(!workspace||workspace.cost.length<openCount)workspace={cost:new Float32Array(openCount),parent:new Uint8Array(openCount),seen:new Uint8Array(openCount),generation:0};
  if(workspace.generation===127){workspace.seen.fill(0);workspace.generation=0;}
  ({cost,parent,seen}=workspace);generation=++workspace.generation;
  const heap=[],endX=end%COLS,endY=Math.floor(end/COLS);
- const heuristic=components?id=>Math.hypot(id%COLS-endX,Math.floor(id/COLS)-endY):id=>{const a=point(id),b=point(end);return Math.hypot(a[0]-b[0],a[1]-b[1])/CELL;};
+ const heuristic=goals?id=>{const a=point(id);return Math.max(0,Math.hypot(a[0]-beside.x,a[1]-beside.y)-beside.reach-CELL*8)/CELL;}:components?id=>Math.hypot(id%COLS-endX,Math.floor(id/COLS)-endY):id=>{const a=point(id),b=point(end);return Math.hypot(a[0]-b[0],a[1]-b[1])/CELL;};
  function push(id,f){let i=heap.length;heap.push({id,f});while(i){let p=(i-1)>>1;if(heap[p].f<=f)break;heap[i]=heap[p];i=p;}heap[i]={id,f};}
  function pop(){let top=heap[0],end=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=end.f)break;heap[i]=heap[c];i=c;}heap[i]=end;}return top.id;}
- if(seen)seen[slot(start)]=generation;cost[slot(start)]=0;push(start,heuristic(start));let found=false;
- while(heap.length){let cur=pop(),curSlot=slot(cur);if(seen[curSlot]===(generation|128))continue;seen[curSlot]=generation|128;if(cur===end){found=true;break;}
+ if(seen)seen[slot(start)]=generation;cost[slot(start)]=0;push(start,heuristic(start));let found=false,best=Infinity;
+ while(heap.length&&heap[0].f<best){let cur=pop(),curSlot=slot(cur);if(seen[curSlot]===(generation|128))continue;seen[curSlot]=generation|128;if(cur===end&&!goals){found=true;break;}
+ if(goals?.has(cur)){const total=cost[curSlot]+goals.get(cur).extra;if(total<best){best=total;end=cur;found=true;}}
  const x=cur%COLS,y=Math.floor(cur/COLS);
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;let xx=x+dx,yy=y+dy,n=yy*COLS+xx;if(xx<0||yy<0||xx>=COLS||yy>=ROWS||!open(n))continue;const nSlot=slot(n);if(seen[nSlot]===(generation|128))continue;if(dx&&dy&&(!open(y*COLS+xx)||!open(yy*COLS+x)))continue;const nc=cost[curSlot]+(dx&&dy?Math.SQRT2:1);if(seen&&(seen[nSlot]&127)!==generation||nc<cost[nSlot]){if(!stepClear(cur,dx,dy,n))continue;if(seen)seen[nSlot]=generation;cost[nSlot]=nc;parent[nSlot]=(dy+1)*3+(dx+1);push(n,nc+heuristic(n));}}}
  if(!found)return [];
- const cells=[];for(let n=end;n!==start;n=n-(parent[slot(n)]%3-1)-(Math.floor(parent[slot(n)]/3)-1)*COLS)cells.push(point(n));cells.reverse();cells.push(target);
+ const cells=[];for(let n=end;n!==start;n=n-(parent[slot(n)]%3-1)-(Math.floor(parent[slot(n)]/3)-1)*COLS)cells.push(point(n));cells.reverse();cells.push(goals?goals.get(end).p:target);
  const raw=[];
  for(const p of cells){
   while(raw.length>1){const a=raw.at(-2),b=raw.at(-1),dx=b[0]-a[0],dy=b[1]-a[1],ex=p[0]-b[0],ey=p[1]-b[1];

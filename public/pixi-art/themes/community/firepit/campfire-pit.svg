@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650">
+<g stroke="#39472d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<!-- Broad lower stone step -->
+<path d="M7 487 C7 421 174 369 380 369 C586 369 753 421 753 487 L753 528 C753 593 586 646 380 646 C174 646 7 593 7 528 Z" fill="#9a91a7"/>
+<path d="M380 604 C552 604 700 566 753 510 L753 528 C753 593 586 646 380 646 C250 646 133 625 64 590 C163 612 280 621 380 604Z" fill="#777489" stroke="none"/>
+<ellipse cx="380" cy="487" rx="373" ry="117" fill="#c5bbcf"/>
+<path d="M47 480 C77 426 208 392 343 391" fill="none" stroke="#eee3eb" stroke-width="13"/>
+<path d="M28 526 L28 550 M118 570 L118 602 M241 597 L241 637 M380 604 L380 646 M523 594 L523 636 M648 565 L648 610 M731 520 L731 553" fill="none" stroke-width="6"/>
+<path d="M83 438 L112 457 M213 395 L233 424 M380 370 L380 408 M548 396 L529 425 M678 438 L647 457" fill="none" stroke-width="5"/>
+<!-- Deep raised upper drum -->
+<path d="M79 389 C79 319 214 263 380 263 C546 263 681 319 681 389 L681 455 C681 525 546 581 380 581 C214 581 79 525 79 455 Z" fill="#ada4ba"/>
+<path d="M380 515 C517 515 632 478 681 421 L681 455 C681 525 546 581 380 581 C271 581 180 557 124 520 C215 548 316 548 380 540Z" fill="#827c95" stroke="none"/>
+<path d="M97 453 C137 505 250 538 380 538 C510 538 623 505 663 453 M146 477 L146 529 M259 510 L259 568 M380 515 L380 578 M505 509 L505 567 M615 476 L615 530" fill="none" stroke-width="5"/>
+<ellipse cx="380" cy="389" rx="301" ry="126" fill="#c5bbcf"/>
+<ellipse cx="380" cy="385" rx="247" ry="87" fill="#68616d"/>
+<path d="M137 380 C158 323 270 297 380 298 C491 298 602 330 623 380 C539 345 456 335 380 335 C280 335 201 350 137 380Z" fill="#514f54" stroke="none"/>
+<!-- Front coping covers the ends of the fuel bed -->
+<path d="M80 389 C80 459 214 515 380 515 C546 515 680 459 680 389 L626 386 C626 435 516 473 380 473 C244 473 134 435 134 386Z" fill="#c5bbcf"/>
+<path d="M109 419 C150 463 255 496 380 496 C472 496 552 479 609 452" fill="none" stroke="#eee3eb" stroke-width="10"/>
+<path d="M160 446 L142 468 M259 469 L248 500 M380 473 L380 513 M500 468 L514 500 M599 443 L619 468" fill="none" stroke-width="5"/>
+<!-- A few broad chips keep the masonry hand-cut -->
+<g fill="none" stroke-width="4">
+<path d="M185 550 L194 544 L205 548 M550 540 L559 548 L575 544 M318 620 L330 625 L345 623" stroke="#c5bbcf"/>
+<path d="M179 482 L186 475 L196 479 M557 475 L564 481 L575 478 M303 561 L313 556 L324 560" stroke="#827c95"/>
+</g>
+<!-- Lavender tufts rooted against the stone -->
+<g stroke-width="5">
+<path d="M64 596 Q29 583 30 558 Q58 555 73 581 Q67 548 86 533 Q104 552 89 582 Q108 562 128 574 Q117 597 87 606Z" fill="#4aa539"/>
+<path d="M79 592 L66 537 M83 588 L96 526 M72 585 L44 549" fill="none"/>
+<path d="M58 548 Q46 544 53 533 Q47 522 58 518 Q59 506 69 510 Q81 504 85 516 Q95 520 87 531 Q91 545 79 547 Q68 557 58 548Z" fill="#b7ace9"/>
+<path d="M89 539 Q78 531 84 521 Q78 510 90 506 Q89 493 101 495 Q112 489 116 502 Q126 508 118 519 Q121 532 108 536 Q101 546 89 539Z" fill="#b7ace9"/>
+<path d="M35 563 Q24 554 33 545 Q29 532 42 532 Q49 522 57 532 Q70 534 63 546 Q70 558 57 563 Q46 573 35 563Z" fill="#b7ace9"/>
+<path d="M55 540 Q69 546 81 531 M85 526 Q99 534 113 518 M33 553 Q47 561 60 547" fill="none" stroke="#9989d9" stroke-width="6"/>
+<path d="M665 603 Q630 588 634 564 Q656 560 675 582 Q670 552 690 541 Q705 555 695 582 Q718 564 738 577 Q723 603 692 610Z" fill="#4aa539"/>
+<path d="M680 596 L664 539 M689 594 L706 531 M677 593 L647 556" fill="none"/>
+<path d="M654 551 Q641 545 648 534 Q641 522 653 519 Q655 506 666 511 Q678 505 682 518 Q693 525 683 535 Q689 546 675 551 Q664 560 654 551Z" fill="#b7ace9"/>
+<path d="M699 544 Q685 536 694 526 Q687 512 700 509 Q700 496 712 500 Q725 495 727 508 Q739 515 730 526 Q734 539 720 542 Q712 552 699 544Z" fill="#b7ace9"/>
+<path d="M638 570 Q625 563 633 551 Q629 539 642 539 Q649 529 658 540 Q671 541 665 554 Q670 566 657 570 Q647 577 638 570Z" fill="#b7ace9"/>
+<path d="M650 540 Q665 548 679 532 M696 533 Q709 541 726 523 M635 559 Q648 566 662 552" fill="none" stroke="#9989d9" stroke-width="6"/>
+<path d="M60 520 L68 517 M94 505 L102 502 M39 541 L44 537 M656 520 L664 517 M704 509 L713 508 M638 547 L643 543" fill="none" stroke="#e2daee" stroke-width="6"/>
+<path d="M72 600 Q50 592 42 580 M687 604 Q707 593 722 584" fill="none" stroke="#2b7a37" stroke-width="5"/>
+</g>
+</g></svg>

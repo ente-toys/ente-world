@@ -27,7 +27,7 @@ export function composeLake(root,art,w,report){
  for(const route of w.iceland2.routes){route.ends=route.ends.map(rename);route.id=rename(route.id);}
  const shape={type:'natural-lake',x,y,width,height,poly:poly.map(([px,py])=>[round(x+px),round(y+py)]),heart:[x+550,y+355],exclusions:[]};
  w.iceland2.rink=shape;
- const shell=`<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="740" viewBox="-30 -30 1160 740"><title>Natural frozen lake with continuous snowy shore</title><path id="shore-snow" d="${d}" fill="#a6deec" stroke="#eef3f9" stroke-width="48" stroke-linejoin="round"/><path id="shore-shadow" d="${d}" fill="#a6deec" stroke="#d4dfec" stroke-width="6" stroke-linejoin="round"/><path id="lake-ice" d="${d}" fill="#a6deec"/><path id="light-ice-swirls" d="M165 359C283 273 391 293 472 242M638 511C766 506 884 414 959 363M531 135Q584 108 646 128" fill="none" stroke="#bce6f0" stroke-width="4" stroke-linecap="round"/><g transform="translate(160 175)">${LAKE_ASSETS.get('ice-decal').svg}</g></svg>\n`;
+ const shell=`<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="740" viewBox="-30 -30 1160 740"><title>Natural frozen lake with continuous snowy shore</title><path id="shore-snow" d="${d}" fill="#a6deec" stroke="#eef3f9" stroke-width="48" stroke-linejoin="round"/><path id="shore-shadow" d="${d}" fill="#a6deec" stroke="#d4dfec" stroke-width="6" stroke-linejoin="round"/><path id="lake-ice" d="${d}" fill="#a6deec"/><g id="lake-carving" transform="translate(160 175)">${LAKE_ASSETS.get('ice-decal').svg}</g></svg>\n`;
  files.set(path.join(base,dir,'lake.svg'),shell);
  art.flats.push({id:'rink',src:dir+'/lake.svg',x:x-30,y:y-30,width:1160,height:740,topLeft:true,preload:true,resolution:3.5,finalKind:'scene-base',finalRole:'lake-ice',scene:'rink-scene',lakePart:true,shadow:false});
  const add=(role,id,px,py,pw,obstacle=true)=>{
@@ -42,10 +42,10 @@ export function composeLake(root,art,w,report){
  const jetty=add('jetty','jetty',6585,5150,210,false),jx=jetty.x-jetty.width/2,jy=jetty.y-jetty.height,k=jetty.width/240;
  for(const [px,py]of [[28,65],[215,65],[78,109]])w.obstacles.push({prop:jetty.id,x:round(jx+px*k),y:round(jy+(py+25)*k),rx:8,ry:8});
  shape.exclusions.push([[30,55],[174,25],[222,61],[221,72],[79,106],[30,69]].map(([px,py])=>[round(jx+px*k),round(jy+py*k)]));
- for(const [i,px,py,pw]of [[1,6435,5345,132],[2,6640,5445,105],[3,7500,5160,115],[1,7380,4940,110],[2,7115,4730,95],[3,7420,5490,85]]){const p=add('rock-'+i,`rock-${px}`,px,py,pw);solid(p,pw*.4,Math.min(23,pw*.16));}
+ for(const [i,px,py,pw,id=px]of [[1,6435,5345,132],[2,6516,5448,105,6640],[3,7500,5160,115],[1,7380,4940,110],[2,7115,4730,95],[3,6478,5492,85,7420]]){const p=add('rock-'+i,`rock-${id}`,px,py,pw);solid(p,pw*.4,Math.min(23,pw*.16));}
  for(const [i,px,py,pw]of [[1,6430,5330,85],[2,7490,5140,90],[1,7315,4955,74]])add('reeds-'+i,`reeds-${px}`,px,py,pw,false);
- const bench=add('bench-skates','bench-skates',7360,5535,265);solid(bench,105,24,0,-38);
- const lamp=add('lantern-post','lantern-post',7550,5440,120);solid(lamp,12,12,29,-10);
+ const bench=add('bench-skates','bench-skates',7664,5252,265);solid(bench,105,24,0,-38);
+ const lamp=add('lantern-post','lantern-post',6130,5366,120);solid(lamp,12,12,29,-10);
  for(const [i,px,py,pw,role]of [[0,6240,4955,210,'pine-large'],[1,6630,4760,195,'pine-medium'],[2,7130,4750,210,'pine-large'],[3,7355,4820,195,'pine-medium'],[4,7530,4930,210,'pine-large']]){
   const source=art.props.find(p=>p.finalRole===role),p={id:'lake-bank-pine-'+i,name:'snowy bank pine',src:source.src,x:px,y:py,width:pw,height:round(pw*source.height/source.width),finalKind:'lake',finalRole:role,scene:'rink-scene',lakePart:true,resolution:4,shadow:false,wind:false};art.props.push(p);solid(p,14,12);
  }

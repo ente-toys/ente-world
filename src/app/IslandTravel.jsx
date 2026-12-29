@@ -20,12 +20,12 @@ function DestinationPicker({source, balance, pending, notice, onClose, onConfirm
   useEffect(() => {close.current?.focus();}, []);
   const price=destination ? teleportPrice(destination) : 0;
   const feather = <img className="pixi-teleporter-feather" src="/pixi-art/karma/golden-feather.svg" alt="" draggable="false"/>;
-  return <section className="pixi-teleporter" role="dialog" aria-labelledby="teleporter-title"
+  return <section className="pixi-teleporter ui-card" role="dialog" aria-labelledby="teleporter-title"
     onKeyDown={event => {if (event.key === 'Escape') {event.preventDefault(); onClose();}}}>
     <header>
-      <h2 id="teleporter-title">Island teleporter</h2>
-      <button ref={close} type="button" className="pixi-teleporter-close" aria-label="Close teleporter" onClick={onClose}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <h2 id="teleporter-title" className="ui-title">Island teleporter</h2>
+      <button ref={close} type="button" className="pixi-teleporter-close ui-close" aria-label="Close teleporter" onClick={onClose}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
       </button>
     </header>
     <p className="pixi-teleporter-balance">You have <b>{balance}</b>{feather}<span className="pixi-sr">golden {balance === 1 ? 'feather' : 'feathers'}</span></p>
@@ -34,10 +34,10 @@ function DestinationPicker({source, balance, pending, notice, onClose, onConfirm
       if (destination && balance >= price && !pending) onConfirm(destination);
     }}>
       <fieldset disabled={pending}>
-        <legend>Where to?</legend>
+        <legend className="ui-label">Where to?</legend>
         {ISLANDS.filter(({id}) => id !== source && TELEPORTERS.has(id)).map(({id,name,accent}) => {
           const cost=teleportPrice(id), short=cost-balance;
-          return <label key={id} data-short={short > 0 || undefined}>
+          return <label key={id} className="ui-row" data-short={short > 0 || undefined}>
             <input type="radio" name="destination" value={id} checked={destination === id} onChange={() => setDestination(id)}/>
             <i className="pixi-teleporter-dot" style={{background:`#${(accent ?? 0xffda69).toString(16).padStart(6,'0')}`}} aria-hidden="true"/>
             <span><strong>{name}</strong>{short > 0 && <small>Need {short} more</small>}</span>
@@ -46,9 +46,11 @@ function DestinationPicker({source, balance, pending, notice, onClose, onConfirm
         })}
       </fieldset>
       {notice && <p role="status" className="pixi-teleporter-notice">{notice}</p>}
-      <button className="pixi-teleporter-confirm" disabled={!destination || balance < price || pending}>
-        {pending ? 'Teleporting…' : destination ? <>Teleport for {price}{feather}</> : 'Pick an island'}
-      </button>
+      <div className="pixi-teleporter-foot">
+        <button className="pixi-teleporter-confirm ui-btn ui-btn--main ui-btn--wide" disabled={!destination || balance < price || pending}>
+          {pending ? 'Teleporting…' : destination ? <>Teleport for {price}{feather}</> : 'Pick an island'}
+        </button>
+      </div>
     </form>
   </section>;
 }
@@ -83,9 +85,9 @@ export default function IslandTravel({travel,playing,room,island,notice,teleport
   function stop() { island.current?.stopInput(); }
   const touch=typeof matchMedia==='function' && matchMedia('(pointer: coarse)').matches;
   return <>
-    {!open && notice && <p className="pixi-travel-notice" data-feather={/feather/i.test(notice) || undefined} role="status">{notice}</p>}
-    {!open && actionLabel(options) && <button className="pixi-travel-action" data-teleporter={options.teleport || undefined} onClick={() => island.current?.travelAction()}>
-      {actionLabel(options)} <kbd>Enter</kbd>
+    {!open && notice && <p className="pixi-travel-notice ui-toast" data-feather={/feather/i.test(notice) || undefined} role="status">{notice}</p>}
+    {!open && actionLabel(options) && <button className="pixi-travel-action ui-btn ui-btn--main" data-teleporter={options.teleport || undefined} onClick={() => island.current?.travelAction()}>
+      {actionLabel(options)} <kbd className="ui-key">Enter</kbd>
     </button>}
     {open && <DestinationPicker key={teleportSource} source={teleportSource} balance={balance} pending={Boolean(pending)} notice={notice}
       onClose={() => setTeleportSource(null)} onConfirm={destination => {

@@ -50,16 +50,16 @@
     {
       "id": "bloom-lamp-0",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
-      "x": 3398.85,
-      "y": 2023.81,
-      "width": 432,
-      "height": 1837,
+      "src": "own/sunbob-lamp.svg",
+      "x": 3494,
+      "y": 2130,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -95,16 +95,16 @@
     {
       "id": "bloom-lamp-1",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
+      "src": "own/sunbob-lamp.svg",
       "x": 5015.31,
       "y": 2453.6800000000003,
-      "width": 432,
-      "height": 1837,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -140,16 +140,16 @@
     {
       "id": "bloom-lamp-2",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
+      "src": "own/sunbob-lamp.svg",
       "x": 4642.3,
       "y": 3037.54,
-      "width": 432,
-      "height": 1837,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -185,16 +185,16 @@
     {
       "id": "bloom-lamp-3",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
-      "x": 4980.139999999999,
-      "y": 2483.26,
-      "width": 432,
-      "height": 1837,
+      "src": "own/sunbob-lamp.svg",
+      "x": 5420,
+      "y": 2412,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -230,16 +230,16 @@
     {
       "id": "bloom-lamp-4",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
+      "src": "own/sunbob-lamp.svg",
       "x": 4265.08,
       "y": 4286.41,
-      "width": 432,
-      "height": 1837,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -275,16 +275,16 @@
     {
       "id": "bloom-lamp-5",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
+      "src": "own/sunbob-lamp.svg",
       "x": 3111.05,
       "y": 2955.31,
-      "width": 432,
-      "height": 1837,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -320,16 +320,16 @@
     {
       "id": "bloom-lamp-6",
       "name": "Bloom lamp",
-      "src": "reuse/lamp-lantern.svg",
+      "src": "own/sunbob-lamp.svg",
       "x": 1922.08,
       "y": 1468.1999999999998,
-      "width": 432,
-      "height": 1837,
+      "width": 114,
+      "height": 340,
       "anchor": {
         "x": 0.5,
-        "y": 0.993
+        "y": 1
       },
-      "scale": 0.113,
+      "scale": 0.63,
       "flip": false
     },
     {
@@ -364,18 +364,19 @@
     },
     {
       "id": "bloom-bench-0",
-      "name": "Bloom bench",
-      "src": "reuse/street--bench-wood.svg",
-      "x": 4232.28,
-      "y": 1975.1,
-      "width": 818,
-      "height": 463,
+      "name": "Sunflower bench",
+      "src": "own/sunbob-bench.svg",
+      "x": 4345,
+      "y": 1985,
+      "width": 300,
+      "height": 243,
       "anchor": {
-        "x": 0.5,
-        "y": 0.9740820734341252
+        "x": 0.49,
+        "y": 1
       },
-      "scale": 0.18,
-      "flip": false
+      "scale": 0.6,
+      "flip": false,
+      "wind": false
     },
     {
       "id": "bloom-planter-10",
@@ -391,21 +392,6 @@
       },
       "scale": 0.29,
       "flip": false
-    },
-    {
-      "id": "bloom-bench-1",
-      "name": "Bloom bench",
-      "src": "reuse/street--bench-wood.svg",
-      "x": 2957.72,
-      "y": 2999.96,
-      "width": 818,
-      "height": 463,
-      "anchor": {
-        "x": 0.5,
-        "y": 0.9740820734341252
-      },
-      "scale": 0.18,
-      "flip": true
     },
     {
       "id": "bloom-planter-11",
@@ -424,18 +410,19 @@
     },
     {
       "id": "bloom-bench-2",
-      "name": "Bloom bench",
-      "src": "reuse/street--bench-wood.svg",
-      "x": 2957.72,
-      "y": 2217.04,
-      "width": 818,
-      "height": 463,
+      "name": "Sunflower bench",
+      "src": "own/sunbob-bench.svg",
+      "x": 3346,
+      "y": 2056,
+      "width": 300,
+      "height": 243,
       "anchor": {
-        "x": 0.5,
-        "y": 0.9740820734341252
+        "x": 0.49,
+        "y": 1
       },
-      "scale": 0.18,
-      "flip": false
+      "scale": 0.6,
+      "flip": false,
+      "wind": false
     },
     {
       "id": "bloom-planter-12",
@@ -1362,8 +1349,8 @@
   "walkBlockers": [
     {
       "name": "bloom-lamp-0",
-      "x": 3398.85,
-      "y": 2019.81,
+      "x": 3494,
+      "y": 2126,
       "rx": 18,
       "ry": 13
     },
@@ -1425,8 +1412,8 @@
     },
     {
       "name": "bloom-lamp-3",
-      "x": 4980.139999999999,
-      "y": 2479.26,
+      "x": 5420,
+      "y": 2408,
       "rx": 18,
       "ry": 13
     },
@@ -1509,10 +1496,32 @@
     },
     {
       "name": "bloom-bench-0",
-      "x": 4232.28,
-      "y": 1971.1,
-      "rx": 69,
-      "ry": 22
+      "poly": [
+        [
+          4259,
+          1945
+        ],
+        [
+          4271,
+          1981
+        ],
+        [
+          4419,
+          1983
+        ],
+        [
+          4435,
+          1941
+        ],
+        [
+          4419,
+          1893
+        ],
+        [
+          4273,
+          1889
+        ]
+      ]
     },
     {
       "name": "bloom-planter-10",
@@ -1520,13 +1529,6 @@
       "y": 1986.1,
       "rx": 65,
       "ry": 25
-    },
-    {
-      "name": "bloom-bench-1",
-      "x": 2957.72,
-      "y": 2995.96,
-      "rx": 69,
-      "ry": 22
     },
     {
       "name": "bloom-planter-11",
@@ -1537,10 +1539,32 @@
     },
     {
       "name": "bloom-bench-2",
-      "x": 2957.72,
-      "y": 2213.04,
-      "rx": 69,
-      "ry": 22
+      "poly": [
+        [
+          3260,
+          2016
+        ],
+        [
+          3272,
+          2052
+        ],
+        [
+          3420,
+          2054
+        ],
+        [
+          3436,
+          2012
+        ],
+        [
+          3420,
+          1964
+        ],
+        [
+          3274,
+          1960
+        ]
+      ]
     },
     {
       "name": "bloom-planter-12",
@@ -3532,8 +3556,8 @@
     "blocked": [
       {
         "name": "bloom-lamp-0",
-        "x": 3398.85,
-        "y": 2019.81,
+        "x": 3494,
+        "y": 2126,
         "rx": 18,
         "ry": 13
       },
@@ -3595,8 +3619,8 @@
       },
       {
         "name": "bloom-lamp-3",
-        "x": 4980.139999999999,
-        "y": 2479.26,
+        "x": 5420,
+        "y": 2408,
         "rx": 18,
         "ry": 13
       },
@@ -3679,10 +3703,32 @@
       },
       {
         "name": "bloom-bench-0",
-        "x": 4232.28,
-        "y": 1971.1,
-        "rx": 69,
-        "ry": 22
+        "poly": [
+          [
+            4259,
+            1945
+          ],
+          [
+            4271,
+            1981
+          ],
+          [
+            4419,
+            1983
+          ],
+          [
+            4435,
+            1941
+          ],
+          [
+            4419,
+            1893
+          ],
+          [
+            4273,
+            1889
+          ]
+        ]
       },
       {
         "name": "bloom-planter-10",
@@ -3690,13 +3736,6 @@
         "y": 1986.1,
         "rx": 65,
         "ry": 25
-      },
-      {
-        "name": "bloom-bench-1",
-        "x": 2957.72,
-        "y": 2995.96,
-        "rx": 69,
-        "ry": 22
       },
       {
         "name": "bloom-planter-11",
@@ -3707,10 +3746,32 @@
       },
       {
         "name": "bloom-bench-2",
-        "x": 2957.72,
-        "y": 2213.04,
-        "rx": 69,
-        "ry": 22
+        "poly": [
+          [
+            3260,
+            2016
+          ],
+          [
+            3272,
+            2052
+          ],
+          [
+            3420,
+            2054
+          ],
+          [
+            3436,
+            2012
+          ],
+          [
+            3420,
+            1964
+          ],
+          [
+            3274,
+            1960
+          ]
+        ]
       },
       {
         "name": "bloom-planter-12",

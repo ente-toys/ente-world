@@ -1091,15 +1091,11 @@
     "sources": {
       "version": 1,
       "theme": "sunflower",
-      "modelSha256": "a0b444ee0e4895050a9daa360ddb8bcfa5c111573fd36ddcbe4354701a3c3ec5",
+      "modelSha256": "99e0532db4a32b9eade1a435db623e11c91b9a52bfdd33bb3ec7b991fa9916c9",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
           "sha256": "43c9fd1318145f12eb4ef1c4e5b3ed663d1e2c376acea24781ee627c0203b53a"
-        },
-        {
-          "path": "public/pixi-art/detail/street--bench-wood.svg",
-          "sha256": "0eada8da38c75aeaebad9c52bb6fd8bfb34163b53e54bba5bba2ffacbed8a2f0"
         },
         {
           "path": "public/pixi-art/home-review/hill/mound.svg",
@@ -1151,7 +1147,7 @@
         },
         {
           "path": "public/pixi-art/themes/sunflower/art.json",
-          "sha256": "6d93aa9073b394b7f0b01b041e304fafb5273f55abe084622b84dc4577840b7d"
+          "sha256": "b94b83c8752276f41af52ac2d5d0ccf74a2b8c35767d67c3c8b31d7af07b7335"
         },
         {
           "path": "public/pixi-art/themes/sunflower/bigger/arch-original-1.svg",
@@ -1622,10 +1618,6 @@
           "sha256": "7e153157c0497b2572b47968ecd78be90dfa3a6d917959b15449c8b9294f6593"
         },
         {
-          "path": "public/pixi-art/themes/sunflower/hamlets/hayhello/acorn-lamp.svg",
-          "sha256": "d1dc707c4c37c2cc39b55ddbf631a7237bf1945977ff4f0ada1932a29ae9ddb2"
-        },
-        {
           "path": "public/pixi-art/themes/sunflower/hamlets/hayhello/cottage-green.svg",
           "sha256": "7b5e51471a9095bbae0ee9767c78299b9554bf3eb964f39510493dce3c3e04f9"
         },
@@ -1724,10 +1716,6 @@
         {
           "path": "public/pixi-art/themes/sunflower/hamlets/petalpost/flower-wrapping-workbench.svg",
           "sha256": "aa27a9192349295eaf701c76919c601ebf50dc10b6f175bf2085e632d8c66e2f"
-        },
-        {
-          "path": "public/pixi-art/themes/sunflower/hamlets/petalpost/lamp.svg",
-          "sha256": "0fa1406a53e04383e46f3ba80bf8fcaaed902178b7fc6235c10f4c922ee7b1be"
         },
         {
           "path": "public/pixi-art/themes/sunflower/hamlets/petalpost/petalpost-florist-and-parcel-room.svg",
@@ -1840,10 +1828,6 @@
         {
           "path": "public/pixi-art/themes/sunflower/hamlets/pollenpatch/mossy-rock-cluster.svg",
           "sha256": "ea0b4fb30e3a5cb8349490ce5033952690448b050ab9dbb3bc9bddbf345ed930"
-        },
-        {
-          "path": "public/pixi-art/themes/sunflower/hamlets/pollenpatch/path-lantern.svg",
-          "sha256": "d423eda3e4a4bf6097a2d546a8704ae71ebcac8946c15c3feb8c1abe5aacbf7b"
         },
         {
           "path": "public/pixi-art/themes/sunflower/hamlets/pollenpatch/potting-workbench.svg",
@@ -2058,6 +2042,18 @@
           "sha256": "b03edc07bb8233ad40a192dfdb7aa876bd684d7a1a6abe7a0a8fcccf27632669"
         },
         {
+          "path": "public/pixi-art/themes/sunflower/own/sunbob-bench.svg",
+          "sha256": "a1ac9ac84ec0163617e98ca5c6d8386d3949f702c5ad64aefa01181e0bdedd88"
+        },
+        {
+          "path": "public/pixi-art/themes/sunflower/own/sunbob-lamp.svg",
+          "sha256": "7a121f719131ac08f75d5c0256aa78e191fa2ed73c9f66ae59d544dcf9bbc38a"
+        },
+        {
+          "path": "public/pixi-art/themes/sunflower/own/sunbob-tree.svg",
+          "sha256": "64153b7cf9cc77f239597cefd13b5b6f737bb641f3e01c725f9d89820255ebf2"
+        },
+        {
           "path": "public/pixi-art/themes/sunflower/reuse/beach--shell-scallop.svg",
           "sha256": "8e9c260b22ee0cf042e07cd6a82313630bf4949ce0aa47abae2f19cec7c7b75f"
         },
@@ -2080,10 +2076,6 @@
         {
           "path": "public/pixi-art/themes/sunflower/reuse/flower-3.svg",
           "sha256": "f2333bc45c6e0c6eba117079b3f211fa7bb6128b2d5fd7e8eab827709b71b62c"
-        },
-        {
-          "path": "public/pixi-art/themes/sunflower/reuse/lamp-lantern.svg",
-          "sha256": "2db253a439a2fa868bbb5fd8f67ac3b0bef365f0d9842d1aa0f5f6a2c052eb62"
         },
         {
           "path": "public/pixi-art/themes/sunflower/reuse/lily-pad-flower.svg",
@@ -2112,10 +2104,6 @@
         {
           "path": "public/pixi-art/themes/sunflower/reuse/sandcastle-turrets.svg",
           "sha256": "ef39ce6733f4cfc20e594415d5e6fce9fbda7251378cb0e0524954f0a2ac953e"
-        },
-        {
-          "path": "public/pixi-art/themes/sunflower/reuse/street--bench-wood.svg",
-          "sha256": "0eada8da38c75aeaebad9c52bb6fd8bfb34163b53e54bba5bba2ffacbed8a2f0"
         },
         {
           "path": "public/pixi-art/themes/sunflower/reuse/umbrella-garden.svg",
@@ -2150,14 +2138,14 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "7ea6f51c9c45a608d427c7d24adf11bffaf1059c4eb3ee7eac2a4f7c1fae3d43"
+      "sha256": "5b5cd85d66c5987b8312659ff3977415f5cb7c423ff136eb1f03496ec9d88207"
     },
     "groundSha256": "9ccbb8ccdcc856fbee572465311b5041240705b4b64336793493b855ae057189",
     "src": "/pixi-art/globe/sunflower.svg",
-    "sha256": "8e5f52d307e69ff368be1255d5357a410ee8c0a6405706d106420ea06b49bb5a",
+    "sha256": "2341b78f02ebaf01b0efeb72de7a213ce6262ff73dcbd6557ed1b4678cfec336",
     "width": 1024,
     "height": 717,
-    "bytes": 1191517,
+    "bytes": 1193556,
     "groundBytes": 357246,
     "quality": {
       "tolerance": 0.4,
@@ -2175,7 +2163,7 @@
     "sources": {
       "version": 1,
       "theme": "pink",
-      "modelSha256": "ac7ea0bb9246381b4e171a122cd0f8f2cb8590aa14a6774d1d733ba9545f711e",
+      "modelSha256": "cfea4ce67db0d4448c645ab830fdfbb38bcb0f6db665439ef93c39f78e58cb57",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
@@ -2228,10 +2216,6 @@
         {
           "path": "public/pixi-art/detail/nature--rock-round.svg",
           "sha256": "fe840f1cd31ad41cf234c78c464927a0075d35b066458ea716eb3f7155e204a9"
-        },
-        {
-          "path": "public/pixi-art/detail/street--bench-wood.svg",
-          "sha256": "0eada8da38c75aeaebad9c52bb6fd8bfb34163b53e54bba5bba2ffacbed8a2f0"
         },
         {
           "path": "public/pixi-art/detail/street--planter-flowers.svg",
@@ -2331,7 +2315,7 @@
         },
         {
           "path": "public/pixi-art/themes/pink/art.json",
-          "sha256": "552776df158e1323c4f1e71e97fd65def710360d699ac916a0942aa237a0e660"
+          "sha256": "621ca4faa89a3c71dbf1121b792634997d290032065a6db1ea2a9ffbd94703ae"
         },
         {
           "path": "public/pixi-art/themes/pink/detail/bow-bench.svg",
@@ -2388,54 +2372,6 @@
         {
           "path": "public/pixi-art/themes/pink/detail/picnic-blanket.svg",
           "sha256": "2978f1c2472392709a0b9f584ac6bea7a21d05fc270e271e80ea2c9db918d1ac"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-cafe-30.svg",
-          "sha256": "c4b0eb14ede829b03b92a8eb2a10f3a72c6ca79e17433c908590391c9ad55e09"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-cafe-70.svg",
-          "sha256": "8925a429ca6ecafade1f0c5cf588072221f54cf72b878f47e46b82541f472e5a"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-festival-130.svg",
-          "sha256": "2982d6a19623e638dd474f938b2317a3cb47f085dac390d33a6d71512972e032"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-festival-45.svg",
-          "sha256": "d7c8c25f0e555a0fcd4e40af2cf16acce282f132609da6aa8db9b57a5b5d2cde"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-meadow--145.svg",
-          "sha256": "0907569fbd57b1716fdfaa312dd9051927a1c8671a0d0d331d4780e9621b9c80"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-meadow--45.svg",
-          "sha256": "79e79371ffd9f52edc8fcdf6fc9580b6e6b326b6b01fa9de4bee70f7788eb94e"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-picnic--130.svg",
-          "sha256": "02091013c5e5856705644bf39f9a53e070936d3aef042286a62e95a2f0d5c4e9"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-picnic-140.svg",
-          "sha256": "54dcce4adb7c86dfa475fc16f3b76832d51fe9721697a96ed837ec6182ea0b6e"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-plaza-125.svg",
-          "sha256": "297037bb86ee7f8714de0b66f90f85b0284afc811767df61cebdee9d7f3c054f"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-plaza-55.svg",
-          "sha256": "f24a8efae7c441259004dcf9d981f936683827611bb868538d9655d5037d43dd"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-pond-30.svg",
-          "sha256": "707713dfb6448cb39594696411bfca11ca0f223cdcc1f6e6cad420304587dbc7"
-        },
-        {
-          "path": "public/pixi-art/themes/pink/detail/pink-arc-pond-65.svg",
-          "sha256": "e9721b576544fd17cc66181d7dd3f8ce2d80ffa23e6aacf7e2ec4fc57f60721b"
         },
         {
           "path": "public/pixi-art/themes/pink/detail/pink-bed-48-22.svg",
@@ -4950,14 +4886,14 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "a5d217b29f79be441fdb91acb1cc9a81d57fc19c741d8d0a39fe25cc3fc666d1"
+      "sha256": "209e8e6887403c0ae38d579e52aa8e915d995d7505c4ab44c59e564f0bde6717"
     },
     "groundSha256": "4a2bfe012c25cde81a98819c586f7730ce716f938aa26be92c03181cb0b11678",
     "src": "/pixi-art/globe/pink.svg",
-    "sha256": "1669113efef6d0c1cc8208fdf3e30fff7c89fc4022e4a7fc0cdd8dbd7d10b1f8",
+    "sha256": "4fcb7f10e2e182cf26a3eb4f2f4ac2ae9ba0ea3776e16223fbb6d21203d982ee",
     "width": 1024,
     "height": 760,
-    "bytes": 934761,
+    "bytes": 918519,
     "groundBytes": 378783,
     "quality": {
       "tolerance": 0.2,
@@ -4975,15 +4911,11 @@
     "sources": {
       "version": 1,
       "theme": "library",
-      "modelSha256": "beb6c0b950793d95818aea822a2140e01d5abe8d2fcece280ef3dfaffdac0917",
+      "modelSha256": "e5c9bda8ce51dfd9dd1b20f9c6065bf87eab7d593ef99895b4bb8db6bafb9dc4",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
           "sha256": "43c9fd1318145f12eb4ef1c4e5b3ed663d1e2c376acea24781ee627c0203b53a"
-        },
-        {
-          "path": "public/pixi-art/detail/street--bench-wood.svg",
-          "sha256": "0eada8da38c75aeaebad9c52bb6fd8bfb34163b53e54bba5bba2ffacbed8a2f0"
         },
         {
           "path": "public/pixi-art/home-review/hill/star-sign.svg",
@@ -4994,60 +4926,8 @@
           "sha256": "4719e48116c9535cd5ec60fbe63a151fdfa05b10c391f2397122d6dc24533712"
         },
         {
-          "path": "public/pixi-art/themes/library/arc-globe--143.svg",
-          "sha256": "ad42749f19648071293be47be5d3790e922ef5552f39dc2f289bd0c534f6b198"
-        },
-        {
-          "path": "public/pixi-art/themes/library/arc-globe--35.svg",
-          "sha256": "199ac2ea20b60f3d9438abb96a3783f071c276be5a408545cc40d38ee831885c"
-        },
-        {
-          "path": "public/pixi-art/themes/library/arc-globe-143.svg",
-          "sha256": "44d82307d764cb6b776d7c54a4dac1379e22c3331bf024b5626ab2a212a311c4"
-        },
-        {
-          "path": "public/pixi-art/themes/library/arc-globe-65.svg",
-          "sha256": "7138af1c83a3c9d18eacd9adc2690a73f6eced7a28c5c097feafc25653e1a35f"
-        },
-        {
           "path": "public/pixi-art/themes/library/art.json",
-          "sha256": "784bab8ed516565fe88596389c21fe99614cb965843c7907fb3f41b5dd8081a3"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/arc-bookstore-105.svg",
-          "sha256": "c0b343355c373148c25b8aa14abd43d36ba21a3edcd91a1eb33bd15ea44cb0cd"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/arc-bookstore-134.svg",
-          "sha256": "1ef5fab03a83b57f443e1397f0df1f052dfcbbaa782b27dd1335f4b0db7fd44d"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/arc-bookstore-48.svg",
-          "sha256": "c4d0638d942259f76aab52844685983aaddb1ab15980bb50c5725e48519fab61"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/arc-bookstore-76.svg",
-          "sha256": "590296a622ef4734416908a209fc83ca6680d249fd4c7a28cda777b059942051"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/close-arc-2--120.svg",
-          "sha256": "05848c656ac8bc878c37ec2c3414a999682ccb1a293603c6410bbd85f08c1494"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/close-arc-2--60.svg",
-          "sha256": "dafc8b9ea6f4e149f11e995b16e72e6ddc775e1d7efde4763ce3cf207b9a273f"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/close-arc-2-148.svg",
-          "sha256": "572e0fe00b71be85f7229957ecabaef3f57ead1877191064a30d582c166c87a3"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/lib-40.svg",
-          "sha256": "baa3aa6667b8f36c7077663f7628dcd19e9fe8dd40bef43fd000ce3f53f74ec8"
-        },
-        {
-          "path": "public/pixi-art/themes/library/benches/lib-41.svg",
-          "sha256": "efae56017af3137f29aca3d6fea6c19fdfcd94899b5832ccfc22b68ce043cd83"
+          "sha256": "54f1fadd19293d7ef5caa433329f027f597394f6f9b98139cbdfb74e795ca8c9"
         },
         {
           "path": "public/pixi-art/themes/library/bigger/ground-0-0.svg",
@@ -5471,7 +5351,7 @@
         },
         {
           "path": "public/pixi-art/themes/library/book-bench.svg",
-          "sha256": "fa0207751017636d76aef0aad2a571df7fb3c3a776626032edf2a1e913e96c43"
+          "sha256": "de296422f9e026a757ac1882e6545c3cb00012b4382973ebb5b2f8811c6e0c2d"
         },
         {
           "path": "public/pixi-art/themes/library/book-climber.svg",
@@ -5554,24 +5434,12 @@
           "sha256": "b4fcbd657f93b929870497fe33c9e660cfd1ed03a9e0d46e1e428126e2689d01"
         },
         {
-          "path": "public/pixi-art/themes/library/close-arc-1--135.svg",
-          "sha256": "46a70db8dc485c0a5997d9dab6b113d87493027725ee7014b616fdc9090cb771"
-        },
-        {
-          "path": "public/pixi-art/themes/library/close-arc-1--45.svg",
-          "sha256": "a581e462376f112a02a0aa86aa465cb6b167fc5d37c3b79bab643ff3905f9f68"
-        },
-        {
           "path": "public/pixi-art/themes/library/hall.svg",
           "sha256": "ecce852a411a6a84664dcea4b3bf537f6e7acc9120948c70c760a542c3044013"
         },
         {
           "path": "public/pixi-art/themes/library/hamlets/bedtime/bench-northeast.svg",
           "sha256": "c41582be19c36191e5a0d23a1227fa28174a2dff65ff2c11e97271334ab37b6e"
-        },
-        {
-          "path": "public/pixi-art/themes/library/hamlets/bedtime/bench-west.svg",
-          "sha256": "bdd29fa7fc3616e2d269742e701e71b69386d8386d1bc43ee9eb186e2b7219f9"
         },
         {
           "path": "public/pixi-art/themes/library/hamlets/bedtime/books-chair.svg",
@@ -6238,16 +6106,8 @@
           "sha256": "49100e300b638e911c5cdf2eb63990162bce8e54d364165ea0ba5ad12d19d51b"
         },
         {
-          "path": "public/pixi-art/themes/library/hamlets/inkleaf/reading-bench-courtyard-east.svg",
-          "sha256": "f99a1f6c696d36f49701a8dd2d02819b9d8ab3e5f8b17a787244e165dd5f97c4"
-        },
-        {
           "path": "public/pixi-art/themes/library/hamlets/inkleaf/reading-bench-courtyard-front.svg",
           "sha256": "92b05f11162be20b4121fbfed5fc45b018537ce440b3db8b42713a59c8e56b23"
-        },
-        {
-          "path": "public/pixi-art/themes/library/hamlets/inkleaf/reading-bench-courtyard-west.svg",
-          "sha256": "e1d87bb95d8f759f8a3a6350af2c5a9d86b7b6744ba1be013edc795214a779ab"
         },
         {
           "path": "public/pixi-art/themes/library/hamlets/inkleaf/reading-garden-planter.svg",
@@ -6256,10 +6116,6 @@
         {
           "path": "public/pixi-art/themes/library/hamlets/inkleaf/scroll-basket.svg",
           "sha256": "263cdfc053030f94a4f4a63946cd335f15721d0695960afac924adfc4e798ee8"
-        },
-        {
-          "path": "public/pixi-art/themes/library/hamlets/paperboat/bench-west.svg",
-          "sha256": "65e292f55c99fab177912503450c0cdc06d2cbf8d32252d702d6259a50e0e33a"
         },
         {
           "path": "public/pixi-art/themes/library/hamlets/paperboat/blue-striped-book-kiosk.svg",
@@ -7110,6 +6966,10 @@
           "sha256": "b92f269ec04de5f6980d4b2ea907f1c617a2ed0e67ab663039b5822089ed9f0f"
         },
         {
+          "path": "public/pixi-art/themes/library/own/pagepond-tree.svg",
+          "sha256": "f9c5d9737c7268005a80ccfc376c9ab5c498d8cb1a523c1975014eb1855fd867"
+        },
+        {
           "path": "public/pixi-art/themes/library/pagepond/bridge-0-home.svg",
           "sha256": "9dcf84e2e616ffcf376185d5fe0667527d5da88a150cf127dff329b1f31b9b77"
         },
@@ -7162,14 +7022,6 @@
           "sha256": "a970099a363504f44f97fc26f3a617045c706fcf701d3d4c3db1cad9b4c44836"
         },
         {
-          "path": "public/pixi-art/themes/library/pagepond/meadow/bench-se.svg",
-          "sha256": "af0f3dbbee931303ac7b24e87d8cfc3aa6d2871318acc12d946f64660573e90c"
-        },
-        {
-          "path": "public/pixi-art/themes/library/pagepond/meadow/bench-sw.svg",
-          "sha256": "6f49cfc0a62beac69d776e51f8bc44fd7d308f0b3c1f257b2929201b64a5a44c"
-        },
-        {
           "path": "public/pixi-art/themes/library/pagepond/meadow/boat-wake.svg",
           "sha256": "537c104e0dc5ceb9ddd27165f3dba9a67e83af0ffa4e201f622ec89abc2c5e90"
         },
@@ -7179,7 +7031,7 @@
         },
         {
           "path": "public/pixi-art/themes/library/pagepond/meadow/contact-shadows-floor.svg",
-          "sha256": "f0ff2b73887025619c4332e34998bb6893dbc0cc45d6f3e7c4dadb349e41fade"
+          "sha256": "867fe6601dc83ee3f5f6358fb2f3cde88c11aca9620aa9902fbf4198bfe76e93"
         },
         {
           "path": "public/pixi-art/themes/library/pagepond/meadow/inkpot-quill-planter.svg",
@@ -7362,14 +7214,6 @@
           "sha256": "58931c64016c285a40f3d53275c61d890e356bfcef04d6eaffea4a7fa5ef7a3a"
         },
         {
-          "path": "public/pixi-art/themes/library/reuse/street--bench-park.svg",
-          "sha256": "1330a5b540154e80a40a0a26295211eddc6f9ff89a2e70446a568bada6e90ea9"
-        },
-        {
-          "path": "public/pixi-art/themes/library/reuse/street--bench-wood.svg",
-          "sha256": "0eada8da38c75aeaebad9c52bb6fd8bfb34163b53e54bba5bba2ffacbed8a2f0"
-        },
-        {
           "path": "public/pixi-art/themes/library/reuse/street--picnic-blanket.svg",
           "sha256": "1feabca99c8d7ae9aa6b7f3fdda64463d2a0d07e59b01c24d52585dcf46f27da"
         },
@@ -7434,15 +7278,15 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "57a8633498b30814714bd1e71304b14ec42a0d5bd022df3f6e78cc51fecb0002"
+      "sha256": "00b56eefde49134e2a10774d116628a50acfdeaf31aa7991243763d5f06ab49e"
     },
-    "groundSha256": "b1e2068757db08e88bed6f6678004f5f6c1a7c2f8e046b81134bf1f715a90105",
+    "groundSha256": "de63335c5a1b6c6205ca09d40afbf0deac7326cee5abd3f136064f77639a18d3",
     "src": "/pixi-art/globe/library.svg",
-    "sha256": "e336a2c15ceb90e1e9abaa7874e2d932bbe33a0a5d05dbc487d5c2cbc872a2b1",
+    "sha256": "9fdd0c7e216d6737755639744f617b7c5315cf5347b7df0a8932549cf27b633d",
     "width": 1024,
     "height": 761,
-    "bytes": 1257666,
-    "groundBytes": 652865,
+    "bytes": 1237722,
+    "groundBytes": 652570,
     "quality": {
       "tolerance": 0.2,
       "minArea": 0.12,
@@ -7459,7 +7303,7 @@
     "sources": {
       "version": 1,
       "theme": "community",
-      "modelSha256": "92360d617b9b11de65a5748f79bd733816563aa20f212bd19335935ca05cb40f",
+      "modelSha256": "fcabe1d903a59193bd2e5a5d4fc5342e1de076344982f2dc727de44d0d66f99b",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
@@ -7623,7 +7467,7 @@
         },
         {
           "path": "public/pixi-art/themes/community/art.json",
-          "sha256": "98c15e76ebf7b8d360e3f14f8bdadf724bfd7900e6d9ddf81be708f667f3b5c5"
+          "sha256": "bc6eda9b0f297e72abff7fc62dc53d1237947495604454d6466a28310442ccfa"
         },
         {
           "path": "public/pixi-art/themes/community/bridge-islet-1.svg",
@@ -7838,46 +7682,6 @@
           "sha256": "30ba8ebb1d4d04009a32d6162a3c3c03d06b0a32ac4fe30e0e973dfa42798ab3"
         },
         {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-campfire-1.svg",
-          "sha256": "7f96b6d4cea209b1d5015a6ca101b38ef706fe76ce278349293f56f4e9dfaf3e"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-campfire-2.svg",
-          "sha256": "08315732d1a7d0374d39548591da63b3e277a63542ea9891786c777d1a8230cb"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-campfire-3.svg",
-          "sha256": "47221665878a4515e41e282bfa261de6f89b1f455131aab239d5f3a07bee2fd3"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-campfire-4.svg",
-          "sha256": "33f7eb223ddc953018b81b44f2631d3df2feb90a1c77c736f39e228a21efb786"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-game-1.svg",
-          "sha256": "91ccb3b634edf33f4a6d47a66aab99fbd77e7dbddb9ce9d8c1d2b34169537843"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-game-2.svg",
-          "sha256": "c987ef66dba3280778ea6bef145e3fe9213f9f1ae20d584d3578a8f70915524e"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-member-1.svg",
-          "sha256": "d751022c26780addd0bac80d7c1c044113948f5afead1542682bbcd471a7248d"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-member-2.svg",
-          "sha256": "d6c0c80224ddb7ed416e13875490b0945433828144614dfb383a6d17a0323e20"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-voice-1.svg",
-          "sha256": "4ca3079e5d255a930c4f3c05e4d7385e5688023145dfe65b519164488536fff9"
-        },
-        {
-          "path": "public/pixi-art/themes/community/detail/ten-arc-voice-2.svg",
-          "sha256": "66fe84b1294f4e3b3bf14eee8d8c5ff287e7ec75b4955dd1116581bade873e81"
-        },
-        {
           "path": "public/pixi-art/themes/community/detail/tree-lilac.svg",
           "sha256": "4115e2bea05c583f1f270a1ccc8bec169f4134ffb648fa7b00e718d9e6c824af"
         },
@@ -7892,6 +7696,26 @@
         {
           "path": "public/pixi-art/themes/community/expansion/jetty.svg",
           "sha256": "b11fec1ae26aab9fa30ca0c377e224224d46ea2ae34d1a034c68cc323d5bddb4"
+        },
+        {
+          "path": "public/pixi-art/themes/community/firepit/campfire-flame.svg",
+          "sha256": "231601d5d234b70479674fb66236f193f2814b9369e0c6495eff5f6fc437ef95"
+        },
+        {
+          "path": "public/pixi-art/themes/community/firepit/campfire-logs.svg",
+          "sha256": "4df5fd1793aabf5483fa842d5178c9f6340e1106ad4e0a2495723e008a182089"
+        },
+        {
+          "path": "public/pixi-art/themes/community/firepit/campfire-pit.svg",
+          "sha256": "b7ae911c7d6a1f2077bfc7c1369800cec592566825f395b391484eb85346370b"
+        },
+        {
+          "path": "public/pixi-art/themes/community/firepit/log-seat-front.svg",
+          "sha256": "21bf43580631abfe8c7c5c5f0e36f5f6e6cd2fc14cda8f0aeb7999a61f25dd64"
+        },
+        {
+          "path": "public/pixi-art/themes/community/firepit/marshmallow-rack.svg",
+          "sha256": "36e2b1ff0d89e082df843ee46ca86f67b331a226ec3597616c0360388599f064"
         },
         {
           "path": "public/pixi-art/themes/community/ground.svg",
@@ -8442,24 +8266,24 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "036135ee6310d92a5c29d8c5bc893b0eb3f2483c99c60d84d9cda8ab15cdb9af"
+      "sha256": "cac85777b3ae056890cf802eca9341b75e22b745868c7827b329bb751c138503"
     },
-    "groundSha256": "56ca5b43b287cbfbfb290f654f917a0311a042d4be767993605833f2ca3519d2",
+    "groundSha256": "e711ea52f04e30bfd25014e6202f05af654c517a58fb63420a43e33a4f595690",
     "src": "/pixi-art/globe/community.svg",
-    "sha256": "f8ae0cb447a8874df4550e3dbcd1c92b033cfd9dd0f5a0c09bcbb931b11cb425",
+    "sha256": "d123efa3cc9c707859fcae0665427f828485ff5c3c8e0024c91e70b273effe5f",
     "width": 1024,
     "height": 768,
-    "bytes": 726743,
-    "groundBytes": 179856,
+    "bytes": 726447,
+    "groundBytes": 178543,
     "quality": {
       "tolerance": 0.2,
       "minArea": 0.12,
       "paletteDistance": 0,
       "quantum": 0.25
     },
-    "worldPaths": 56,
+    "worldPaths": 69,
     "walkways": 13,
-    "flats": 1536,
+    "flats": 1522,
     "decks": 14,
     "bridgeDetails": 0
   },
@@ -8923,7 +8747,7 @@
     "sources": {
       "version": 1,
       "theme": "snow",
-      "modelSha256": "0e75f3c4617bc9dcb00e9807a43f2bef3074dedabfd1cff72003686408d5d18e",
+      "modelSha256": "ccd8a42053a8219dcc03358b08ba023af859528b06f1b08eaf3baa457fce3d18",
       "files": [
         {
           "path": "assets/world/island-geometry.mjs",
@@ -8935,7 +8759,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/art.json",
-          "sha256": "83076bc96d929ee08a52904c0f15585d714588d8396c85a27ddd41c2a192e4a8"
+          "sha256": "291b3922f0ef362e6434d1fc3702285c98e4ec93235a8a6f9cd140d72d7f9c5f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/buildings/bakery.svg",
@@ -8978,6 +8802,14 @@
           "sha256": "f80703f1ba3dcc6a2c67081855b87f0600e673f56568e336fdfadf8685cf3084"
         },
         {
+          "path": "public/pixi-art/themes/snow/final/palace/ice-boulder-rock.svg",
+          "sha256": "14fb9358705d4383ae177bd8317376c62b85db9d458a5a29c85ba5e3c8995d8f"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/palace/ice-palace-towers.svg",
+          "sha256": "9c18bccdd7e54c80b5f70e45315b87b3d953720b4a307763136d319507ce404b"
+        },
+        {
           "path": "public/pixi-art/themes/snow/final/props/bench-view.svg",
           "sha256": "819504f4a12228cdc7de4f260480116b25f7bcba401a323ae799c552de2edb98"
         },
@@ -8991,7 +8823,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/camp-snow.svg",
-          "sha256": "508d2921615f6fe3eb9ff33aeacefb09a3cb2bb9d16e47c796ec90e18b835b6f"
+          "sha256": "8df1198789b42c97ed453a0316ba5720842adf94a8b42b2f7721faeae25b1ab0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/cocoa-cart.svg",
@@ -9003,7 +8835,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/drift-cluster.svg",
-          "sha256": "9d53a02daee3107e0e5e5d113e2d438b4e2fdf5c9be050776e415299cee439cb"
+          "sha256": "185179d0430a2090fec564eb3b36cd215e80ef80cebee43a1f1a06dbd6a983d3"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/fences/snowman-east-1.svg",
@@ -9043,7 +8875,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/frost-cluster.svg",
-          "sha256": "0fada300af3a3c81fd50e99c7543db3e180f09bb5520a7341fec9f281da5dbb9"
+          "sha256": "453b3a91160f96c9f9ae37332048f29da0ffd3acff2299b017af906d73d0fa58"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/lamp.svg",
@@ -9059,7 +8891,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/pebbles-cluster.svg",
-          "sha256": "d3cf71389151fd14265c2a35821fd28b7217093a914abc9876bf43fa3abe5f2f"
+          "sha256": "f1721a7c7d0c020d418f1d12a79cbaf49036de4567a0adc9eb7747751c3f3311"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/pine-large.svg",
@@ -9086,12 +8918,20 @@
           "sha256": "9158b88ed62e7aa57b5848b828ecbd33de2cd9137f3053efe75baf8b80abfa92"
         },
         {
+          "path": "public/pixi-art/themes/snow/final/props/signpost.svg",
+          "sha256": "9f4e52b7a007a41ed02b084d755e5cdff8296a0e6bd1ce1fbb7f5650f0b0da6e"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/props/skate-rack.svg",
+          "sha256": "54ed0704565fa495987a4ba7f99729bb51659b113b3e8dfac9d6095ed7cdb8c3"
+        },
+        {
           "path": "public/pixi-art/themes/snow/final/props/sled-1.svg",
           "sha256": "07bd41bb3204a666fa43d0ed1c25626b833a576afa1d9103edb91a8fb931aa77"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/sled-hill.svg",
-          "sha256": "4c78e93e931a847e337e7216a33c7804c81871af5bdaad5336d8e69e638d2b3f"
+          "sha256": "f096d16fa6a5c55c1c793e5d35795b2c1dd1b1dc61311dd68eee8432bcd662e0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/snow-cabin.svg",
@@ -9115,1327 +8955,1295 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-0.svg",
-          "sha256": "f65b8f8df37334bcc988d55a722d98225dbd60e844df33bba89cd297a5e65904"
+          "sha256": "03687bb78d8a4588485d497cfabcc61cbb686f56f48026d2569c31fc9c45261c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-12.svg",
-          "sha256": "bc45cbaa68ab92049e85d42e7ed4ecbc8fa26b5f2354e63d211211f61f0a1f36"
+          "sha256": "ffcba4f4bdff0969663fc3c1ea229c469a13145de210c62547ba6b0fc9282d1e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-16.svg",
-          "sha256": "0f67605e1659c2252c0137d5bc0520e81e30b1e9eaae74da6e078fdd11bbdb08"
+          "sha256": "f536571fff490225bdba3690fcbfbdef50de2154d869b80beeab4f0e1bb88612"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-20.svg",
-          "sha256": "6c79d6dc2463f483823a97d45d12da136fb4c3f2e13bb579de9edf52ac509cdd"
+          "sha256": "5528a42696c6cf219b3f02bbb4883c5b7ca52811bb1ec1647bb270b38d8af8d2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-24.svg",
-          "sha256": "3a76e36f017f2546d4eec9ecd11706db281f8a95fe9982da793ce188886df5b0"
+          "sha256": "8d525da347c8d3199baf65156c33d3c38b2c6964417a3545ab25e9c0e7ac8db1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-28.svg",
-          "sha256": "190beb7bdf8cfef1d7fad6cb99f7073163ebb2f8eb2189116bbec14d83be82c7"
+          "sha256": "ea63f22ccdf1af9525e96af0f5b2062e6417f5ee68c0e36477aa78ba0bc6cc06"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-32.svg",
-          "sha256": "a13bf91a184e041d81726f5e56fed2586ecd503095bde8183d9a7fd88304ef89"
+          "sha256": "4c52c3ab7a1b92da268649dfc12b02308613796bab77ada94b2dad740d2225e9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-36.svg",
-          "sha256": "456837518a526edea22f7e69db0419f1b99f88b290869300953112f579e61adf"
+          "sha256": "8f5ada488fcd51624e390a5bfa627086a54f59dbedf1a401843cdd1f843d8abb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-4.svg",
-          "sha256": "0edfe525f5875fd6ce206355228821fa58c1d1c3b5fb79845580bc7dbfd94af1"
+          "sha256": "73c01daa9ac40ce8fce2b624ffcfa08c6ab3987dfbbe28d84fbc762dbb72a097"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-40.svg",
-          "sha256": "c8558bc4b88d15a32f45ade57d3d7184b10ea69a812446892313acd1aa6573e6"
+          "sha256": "c0678c8aa18e14f3604ddc979d04e74f7b57d1a4094a9e46df25bde21a4f78fb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-44.svg",
-          "sha256": "2f0994da6f4da143a208f8422d86ae6a82ef3c7d18f66bad265d82f03027c011"
+          "sha256": "7a00d894f3273d03a2059fad66bda3438f439e6a53d91255ebb382f810aadf32"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-48.svg",
-          "sha256": "44c6944a5a13fb76b4fd2ede7b18357b80e604b929937b7d519bc115bac7c977"
+          "sha256": "529aa56b27cef96dacc73e8d04fb854665525abbf510c8fd18aa623bd6e698b1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-0-trail-8.svg",
-          "sha256": "a6c072f081ba15f7315c55a3b4f308a7cb436ba0c60b0fa61a5df5b96a22c357"
+          "sha256": "946ab73a5a0dc9e23fe028c349141374195b5d4c981e8b114f6caafb32bcbefc"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-0.svg",
-          "sha256": "6286c4144c34a93807ddd9079395d54225b0aa819b4c4ab3e502351fba77fa48"
+          "sha256": "98a54f4bdbce7fd9665a632ddccc043ac7fdb28e07160bf606bc618cfc66f338"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-12.svg",
-          "sha256": "9665034fa85b267656b5697af7ba8562af529b6c43a72e271aadba8b9a41cd7a"
+          "sha256": "f89d7de9750d87f6eecccebf75061a018514f1ff8b664c2e8f1c37ceda030618"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-16.svg",
-          "sha256": "829dc0b0b0766856bda9a50d5c59938bf083bd4d26de76cdc3fbdf81e7fa90b4"
+          "sha256": "18706adc6f8e2e096bb3693343efba10ce6ab35154a9898fe4b117fa72211e80"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-20.svg",
-          "sha256": "4160d4ab573098f4ec6e7eca1f46049d539ad686352fcfa6c93024b9ff71729b"
+          "sha256": "7324b97719e97d3073c77a8caf0af3cd482610c4b0784ac7ab245e37f52318d5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-24.svg",
-          "sha256": "18319b8ea68bb92852ee43083124a5921e950f61c0c8e6b88836734bb8224b87"
+          "sha256": "1d01316365646c6642b10d93e3e24d57b299a586523b029502597f6180c521d2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-28.svg",
-          "sha256": "390b803dfd84627f08a987a76799aab2f0d0e17ccc07bcde743173be81c7a42c"
+          "sha256": "cfd1d8cdd710e8a9133ed88359527d78cfd6b9e858a2175ccd9a0aa803ced04b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-4.svg",
-          "sha256": "f1ef87f50ea5dd25ed1242c739e4bff954b01f3931194baa9775733253cf88a0"
+          "sha256": "a094fe3d88a704bc0b77c752df5ef6bfd07e6183343bc7f964ba074a0ca1de8b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-1-trail-8.svg",
-          "sha256": "39d3c994e0dc56261d4703154a04c655b04e7d1621dd5ae9c0dcc7f9d103bf19"
+          "sha256": "f4253f551a8451dafe2d771b8e5c67d7ccf7c5c9815d3f1d9a65f9d43e411fb8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-0.svg",
-          "sha256": "4f2d9e13ea5fc9086930ee40a868b54ac3f8cca099c9cb13b0164ccc0707e11d"
+          "sha256": "914c4effa140f6e27a6e59ae7c3f188884eb56cb9b1f85fe5966e08f3627e5e1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-12.svg",
-          "sha256": "b6c1025764400b388e27570f662669dff37383cc6d74f64d1f36ede670b6fbd9"
+          "sha256": "21b8bbfb346f0c3c0f822e5d971cd3a8ad2692d4ed420c221c42e26cc902d839"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-16.svg",
-          "sha256": "b6c1025764400b388e27570f662669dff37383cc6d74f64d1f36ede670b6fbd9"
+          "sha256": "21b8bbfb346f0c3c0f822e5d971cd3a8ad2692d4ed420c221c42e26cc902d839"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-20.svg",
-          "sha256": "b6c1025764400b388e27570f662669dff37383cc6d74f64d1f36ede670b6fbd9"
+          "sha256": "21b8bbfb346f0c3c0f822e5d971cd3a8ad2692d4ed420c221c42e26cc902d839"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-24.svg",
-          "sha256": "95ab32274a84fbc96424ae7b7c6a47d15188e0576a29a4d3882c69714bf903d0"
+          "sha256": "e27cad59e0c60957b2ac9575689e6cd4b6190a9f2b91c26455c0e00e5bbb6fd4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-28.svg",
-          "sha256": "d1e634154cb0ec7674d5729c5d1591ab5653c2ab9ac55e3be33b25a35befeb34"
+          "sha256": "236fa881f7c2c30a9a33d90475e6c37a4dcd1b818d5fc02f568af1377c126971"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-32.svg",
-          "sha256": "73ed0eb05869202e1aa7317efd1d808d0e813198d4de593593ef625cfc405d75"
+          "sha256": "8fd2147138ddbc6de49e788dd725adf3bdd8355dcf377dc04307f745ff8938fd"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-36.svg",
-          "sha256": "a8a0be1f32d0818051e99103f0a3c6dc9313388f6fc4d45b13e8b5b85c556a00"
+          "sha256": "be4c9017877afaae78a3c130e8abd40e8c7c7eb68f8d885297f8d9b71039f656"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-4.svg",
-          "sha256": "7dc746c37f6a132f2e34fcba72c1884cd6732edc6dd395ed43d8effee3c5ad70"
+          "sha256": "bae3b01a5d47db97e5f1778cf9e11a937dedf2627a11c2246470948c4e3a866e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-40.svg",
-          "sha256": "277c7fb8ba8fa2dfd225b14fdef035fe8d9305fb96e34e3921eb7955771863ab"
+          "sha256": "b75efd498cfccb64efe0c06af5ebbdadbc8c870e4e2869f7f3e62561c60368d3"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-44.svg",
-          "sha256": "2c6c2771b6c9fa847c316c96e1d8e690e6bccddf7d5c4d5d4ffc413f8d224927"
+          "sha256": "78de6d6aa76880d0d828320a6f9d9458f8cdaa653a0014fa2565019dafc14e16"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-48.svg",
-          "sha256": "47535a8ef52569bac0584de7967f68d3e36bd06736178de63859871e93a05f34"
+          "sha256": "9e659e517460144dd3dfdf471c9a18e24c88b7767f1b8d71c5103657c79a55fa"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-52.svg",
-          "sha256": "9974a1b2a95271e9813621b5686fd970978b1eaf8b9de4cde91a189c8b4e186b"
+          "sha256": "a0cc482192ede1f84f8f1d4a589711996b943d6f22a26036a5f8e081ddfb734c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-10-trail-8.svg",
-          "sha256": "b6c1025764400b388e27570f662669dff37383cc6d74f64d1f36ede670b6fbd9"
+          "sha256": "21b8bbfb346f0c3c0f822e5d971cd3a8ad2692d4ed420c221c42e26cc902d839"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-0.svg",
-          "sha256": "246b65f1e79c3284cebaa671769130f0332f63d03f322933e79a5a60213a07a1"
+          "sha256": "b055c1ca3e933e2a9bb6a150d62f8babc81528f29a92e998a35a2a246945ef37"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-12.svg",
-          "sha256": "6711fefcfaf773590a1dc801f44e43830a981c61fa2e3b63c7bf2db5885f985d"
+          "sha256": "bfb3bd696dc1c99d6a92e3a2aa882e874a5c4a4f8d28041e4438f09fe3ad699f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-16.svg",
-          "sha256": "92393eeb0f7aeb1dda8bdbbdd3637d51c573e2393c432d31f48970ae5b56c2f9"
+          "sha256": "18062b7f31d83feed3aece28fb26906b29b0262841bb2f4446dfdef8b6ce0ce4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-20.svg",
-          "sha256": "268adfdeba1525eca83511cb3896a62e7701b1e4735459b1dad665781c9ae7d0"
+          "sha256": "775cb7e6e29f9047e1642f098a459273951d13fb28fd8f6c1200a4c1fd86d832"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-4.svg",
-          "sha256": "a810f9801f072792094c172247fa652f1d33e2e3c4982b08a7604007a0e7b665"
+          "sha256": "d66f2d23bb35068ba691c92d0960bb84a8f846e0dbe5149dd3e547344af5101a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-11-trail-8.svg",
-          "sha256": "80fda7c78a8a3c0e6db2cfd692c7d87303f163ea83ca48c198c379afc2408bb6"
+          "sha256": "eb7f6f50662313f34b1913a74c2b0a7bcc77c1a3d1308b9994ac7cc3b5381445"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-0.svg",
-          "sha256": "a3b81afa09884d600e970e9ab3f5ab7c2f02d008345edb8e17262b9465e3c075"
+          "sha256": "baa63ff2aaf26ad23d6a0d535aba50011e7301bf3a17f3da617abf88237ca3ae"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-12.svg",
-          "sha256": "7e8b92263d71354e6dba71aa447d0b1c745ff6e722e16748fb98cbe7aa5efdc6"
+          "sha256": "185086ecb41ecebc4f9678ee86f4b83323821cdd66d4efbfb550270ec9668f30"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-16.svg",
-          "sha256": "bd9e4d1e37c6a7ad1d2e3ed8c552c0e0705d71ea4b88670162bdeb6720936764"
+          "sha256": "d07546be07347656fe1714faaa5be13a677ce526cf954647e4798c56351a4b21"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-20.svg",
-          "sha256": "3e7f2068955948e393aab13176a98f443d78364c5eaaf27c6374f041a4dc95bc"
+          "sha256": "b0fd97ecfc229e0a6bec0dbb2038102f195c31d04850df5865c12e8eab852aa1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-24.svg",
-          "sha256": "09b065e51394a0795d697224f9fb22d58f34485126c0db4dcc1ceeb21d5f0617"
+          "sha256": "14027ad245e9d78157e41ec1a14e38eba02a75c292a5d804ab7daff5afd41c9d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-28.svg",
-          "sha256": "209013d52d5a63539fef479af63b305a16baeec08313460ac2ba3a35b9db27a5"
+          "sha256": "8c8fd7f2ddcc0ab4e4b925f17b55b8c3bd84175c386b08a05fa3ecdecfb83c9b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-32.svg",
-          "sha256": "209013d52d5a63539fef479af63b305a16baeec08313460ac2ba3a35b9db27a5"
+          "sha256": "c4b47841faa07f14c2baee3dd02d9d464d8f71c359facf5491e85de7ce780095"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-36.svg",
-          "sha256": "209013d52d5a63539fef479af63b305a16baeec08313460ac2ba3a35b9db27a5"
+          "sha256": "225653fbd3069d9552b78b115fc99202557515e5f0a76f8d81d72a8e7d598eec"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-4.svg",
-          "sha256": "6df9a0d18a76a361a1c239e60e4f80634d5c53074bdd05e09e6d1983ec22fb5b"
+          "sha256": "4798dbd8b099e2f9ebeb501c7c2f5034ec061a62da7fda2ed590719dedcda29a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-40.svg",
-          "sha256": "209013d52d5a63539fef479af63b305a16baeec08313460ac2ba3a35b9db27a5"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-44.svg",
-          "sha256": "dca4353a3589f0bcff026056530a25ef49fcd565554e708628eea51806d92f11"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-48.svg",
-          "sha256": "c813290ab042eea377ac225a63ff9d829a3a02d106f0ce770e6695071c94ab4a"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-52.svg",
-          "sha256": "464eea1ce9a24da95fbaee626f8aed00aa4d361b3b3b398f6c90f160674e2a7b"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-56.svg",
-          "sha256": "0fb6471123e2bc423b963b15e2a5979b4eb9d726ea5498d67ee96b8e7162547a"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-60.svg",
-          "sha256": "10bfa12ed4daa8f9f97942a6495821cb6d787c5c42349944f5851c3f7a9d66c6"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-64.svg",
-          "sha256": "7edb7103c56832405ddb03e0a7e16a4e4d74f447c2c432d080b39ad202986462"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-68.svg",
-          "sha256": "d41c909c39fdc0bee744f6740d90cebcf584774d704a8efe7242058c771b5b8f"
-        },
-        {
-          "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-72.svg",
-          "sha256": "43587ea0544d6af8754a9c27b4a942aad2c38ed6b7f5ff2feea8ff35c4f36af4"
+          "sha256": "5584cd8e5363a38b5312ef20d72669d24c2b3cf72a05d056b179afe5ba975928"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-12-trail-8.svg",
-          "sha256": "f84fbabf2d59889f2bf3f567f3391e9da266c8e423c057cd1347478801d58e73"
+          "sha256": "c701e7bf1b736d457c9eb2c5a1a448f0f5a4818f39d1fc8b53ed208b68500494"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-0.svg",
-          "sha256": "1fe8e08b8cfd01c249c72c624d8c99873105c01b36586cf21f40679d4ab634de"
+          "sha256": "ee6845576e0c0db8dd31e60dc3f4b1a80e3e1b48c243ac69583cb5de997ae712"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-100.svg",
-          "sha256": "0ac8342cca509fe9f235a0a0730f3c81ee3e3fa0d0c91b59d5f8b4a13d20ec03"
+          "sha256": "dfdad9bf39720a25a93d6c61694694e680f626fc93670f42d89166692d5ea347"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-12.svg",
-          "sha256": "cda30417e49760ac35e25321496f1a5be643303900703afde011dff5191529fe"
+          "sha256": "9707096ec29518cf6317c15c567ba1691b1600b8dbaa4cc809a39667a86746cb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-16.svg",
-          "sha256": "cda30417e49760ac35e25321496f1a5be643303900703afde011dff5191529fe"
+          "sha256": "9707096ec29518cf6317c15c567ba1691b1600b8dbaa4cc809a39667a86746cb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-20.svg",
-          "sha256": "bdbb5f1b142987b5ba3a47b42e5bba7c549709b0dabf33464d3e0e7ebe431050"
+          "sha256": "5d3f2effd19ceb66fc6a9c24add2fb9eda99f2b68ef35b9976b13e5233ac9462"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-24.svg",
-          "sha256": "764621f57476a81853ccdd5e8f58dc76394d08a65b7c7dd217f8a0aff867b392"
+          "sha256": "467f1f36756bc880c57619c594b4ec2494d4a3a95d1c327e5403bae0c0cb3311"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-28.svg",
-          "sha256": "38372f31e37d200af7d6f89542e62426fbc1a4fb3af6a05e50806776ada15a5f"
+          "sha256": "eaeeafadc81a211c07421708db7330f4ed3f3d47d7a9f4102ee4e1fd6ebe9b7c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-32.svg",
-          "sha256": "7b2f6356b1e33ad277974d2d5d7c96327bab7322fcba3d3ba7dc630a6df3d5f8"
+          "sha256": "0d711b79ea463cb1fb4181f917cccf0424811c114b12a11bd7c47f7f61a7ac8c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-36.svg",
-          "sha256": "f23e5faffa0211c161ca96f2affac23d3ee3b13cb9e5b811b2762f6adb5435d7"
+          "sha256": "109409862409e6fc0588dbfe91d7f08c4d7ba3f3ff8dc4d5a39f533b53640fd5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-4.svg",
-          "sha256": "24d926582221c60b2099c33fa707c2f961f1916da3ba6857e8c74f8ab812fd0c"
+          "sha256": "5dc462a150ea11bf2c5a9fe165e84453f5058785464d27f0b60e9950d342555e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-40.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-44.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-48.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-52.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-56.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-60.svg",
-          "sha256": "ecf4b3d231f1888fb4ca448bd52be88c28bd70ab52b303abd8569f075a88eef8"
+          "sha256": "17aa35fefcf90762e74188f32297a6dd4f7f425c4d83488b241a347d27e8819b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-64.svg",
-          "sha256": "d772dac1a1f9b7f0995f36f86a8525f72a59b59c5c1762f92c31181126f31db0"
+          "sha256": "3d92264db5f0e5f5077da7e6a871373a89cf333c341c64973c1da020bca5aaf6"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-68.svg",
-          "sha256": "d119e67f1c438320d365a697dcf4670a87a102aeca18a5e929072f7725eca4b0"
+          "sha256": "ccdd8bf8e6687581d5ffc098a663242d8c838f747722be4774f6bd1cf7c5f273"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-72.svg",
-          "sha256": "cb1f5df2870be45c5b5351670b5b2df8da7d6a364eef4b42789943f5eb58267e"
+          "sha256": "d5fef37736d443f9d766898dddbcf58b5ee01014a0433126b1c94addfc2a4d1b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-76.svg",
-          "sha256": "57a3ad3b19876dd908bab42dc055fdcf7a65d156d45f67807ef207ccd3ac16fc"
+          "sha256": "387373f1d2bbe1a0da143c0a11cb6583ba5c45b17e5913dbd51664c6e336ec00"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-8.svg",
-          "sha256": "741195d070ae2a61276511d0522cb576c5695cdb73e1014633f758ab73d604ab"
+          "sha256": "40613ba1b7318a950a8e540a1ac433ecb739514c4d8fc867577b755f3415bdf2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-80.svg",
-          "sha256": "3269cbc3d0c948d8c783952457ed363908e931b9e87a95281419fbab2b77050d"
+          "sha256": "cacb35274248877a0d900defaea7af03b4eb37b9775554aaa98d054f97b2d0a9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-84.svg",
-          "sha256": "3c97cc43317f06a7603557b4966cf1b4d0b9f3d31060d64b9757b78b59d067e7"
+          "sha256": "fc0e0c7e67982e1b36112cedead8930dfbbe3d12db35edf240666f39bb367041"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-88.svg",
-          "sha256": "c9dd1bafab2394da3c49fc6790e012d24377ba64f47fa0fe4d85ed770e3b66c1"
+          "sha256": "73de5073c2e75aa4bd79f904b0fb2710e41bc74a2b8bf65cb5b25989d47c6ee9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-92.svg",
-          "sha256": "4c86621444b04087fc2f3fec919d5e484f36c5ac3d45bb5b461df4b31ac09769"
+          "sha256": "9f7d0dc7220dfa09e5b853a4487c07612690ffe50a4adcbe54dd9f28d95bed8e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-13-trail-96.svg",
-          "sha256": "6d5fd2ab6a3a90df4bf4686aefdf7880cf3edf06a18f75bc21a53c56d23a005d"
+          "sha256": "4c060db545a464dc7b904be86ff77fda24b65842c3a8e23bb5c94bc67405dfeb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-14-trail-0.svg",
-          "sha256": "f0f0543337dc975a0777bb5dc788e0e8474ea5df3c9f55d36419d5a22b7c9df9"
+          "sha256": "60ef7e348fc1510782bfc2d6085bba4730ec48c1b17774f0e00a9709f998b04e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-14-trail-4.svg",
-          "sha256": "df620a526a64bccf7d97461f6524a886c4a4906966a7bff2a8d487b9c7465f73"
+          "sha256": "81c75a2d73e1190efbd37ec06142309d4ba29ed59d5dcab80a354a4aed4a7906"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-14-trail-8.svg",
-          "sha256": "f3fb9c45abf0ca6723da677e198d207b98e9aae45f03078e94629ec24c02f986"
+          "sha256": "386495dc1bb61bb94fce4db2c6e1ab93310a0b2fe7fbacb85c3592705e3606cd"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-0.svg",
-          "sha256": "070679656d9b9d67cf0e714d240a943d793b96e7eebac722d40e6c6b5892605e"
+          "sha256": "3ef58bb0ea465825040f5ef2cc75a94949e3999d1a7df2dae8ffe93407a4baaf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-12.svg",
-          "sha256": "b21dd1893797c221d3be5b5dd25440beb2f722adb261d4d16fbe4bb6c660dcab"
+          "sha256": "d4cf9fef036148a17b2c0e0e26b5faf3156fe07974b14fa6e4f3b6bcbde0bd2e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-16.svg",
-          "sha256": "bb947fdb4eaad41f9af3ed25e9082f47581ad61c8b4b247297f68ee1b7f9265f"
+          "sha256": "438e69e4587e40a49c597fb39794c4b5e7644169d384f24b828688fdd8406eaa"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-20.svg",
-          "sha256": "d9dd9b9cfaa38bceff23d243220f802e95ed3b87146f154bbad6a02c6ff44cbb"
+          "sha256": "9fbab59c25b2da84e1e8edde5081d7bda21e6a34536f06b8d9c77d5718e3ad5e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-24.svg",
-          "sha256": "f7808ae5e9900a8830f145c2711b2b2e61b6e11af295d190f91039a11df702ca"
+          "sha256": "5fb4e3fbb4f408c3bc67aa0273d2e6e46c4e568fec15e40b03496242d6aefbf7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-28.svg",
-          "sha256": "fd819f0d86b19dbe5661ac8283a55b6388bc00b0bff9b0bebcfd7255b3b856e8"
+          "sha256": "63c5a88db87c082b4fbbf1e19dcba3ba3f477cd45c99d3041c08f55b4444f520"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-32.svg",
-          "sha256": "cccee4c8a19dd8e259c0842d9210d0e71f57bd45b46a1e9697d2912b72d8946e"
+          "sha256": "998e85cbbe5231eedd179f602015e508ccc37e209d7f3cbede3176ed0fd0709b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-4.svg",
-          "sha256": "904399ed94750bdfd830dd7535563a05a395040c9bd1edeae89897555256e1b0"
+          "sha256": "e59785f142f6a1bb7688699ed5c4d4fc53184c0b5d60278ffb76be91e2b93b1b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-15-trail-8.svg",
-          "sha256": "4a4ce7b8b5e2104704fea53ee795b1be60883a30a4fa6dcbe86feb6e22a6adaa"
+          "sha256": "8d8d30fc20afe67fb2ef6cfbb676306e14b6dfeb95d4aed21b7fe2c6a9d905db"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-0.svg",
-          "sha256": "76d3864b5d28bdb30ced3408085496fb4722a7c0dc6979e0dbb02a2db7bb87ee"
+          "sha256": "56f2d65cd4c5a527b7caee69b546c3c380e3772cdad9a03ca2ac324b9df04e1b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-12.svg",
-          "sha256": "38b3554b37147066e3a4aca9cb25fea10ba7aba04d252e277e9a8a6b1d8fce11"
+          "sha256": "e23e871ae18128ddd8dccdb43e716ffb1d6435ae0b51b33303ec7dc054f61d3a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-16.svg",
-          "sha256": "b20319cf6d00d7591ea8054ba1813c9431b3c515baa34be735b690230a4f2632"
+          "sha256": "7d0571992e48d78b74f455c2112520e92f44d99fe2e4ee528ff6b1d3b0f33dbc"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-20.svg",
-          "sha256": "1afc9641747aadbbee8975d34cc23dc412e6dca7b766449f809ccf424f96d6fc"
+          "sha256": "03193796a37db3e08b873916b8d08eaa31ba78033f50668c2c8518e8c3da7cdb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-24.svg",
-          "sha256": "039da3d79b5e8e1fb3a9a63b9cd24b0adca5ece3a7cc0df524c0c79fbfc615f3"
+          "sha256": "5d79f962e6d83db3ea18fb33302d389fd084115180837fd700e3e86a60d95091"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-28.svg",
-          "sha256": "6ff8e73ebed3f5f0e605ac0473a9956979647fe455649a07731de090803db500"
+          "sha256": "e8aa05ad37ae1744de3f6d25a72d0664b264616ea4eef02691dacced579d0848"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-32.svg",
-          "sha256": "db443718ec5d561d29706454e52afb188defff4e3fc598a4d4c6f8125fdfcece"
+          "sha256": "a9f8fc0d1b9454a04d68a4b97239546cd071a07de5f833097ec4957bdad2a5d6"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-36.svg",
-          "sha256": "2f89bd178ca979aba58b1ec89c949586734559f2f30d60c09c0876c5ca446f59"
+          "sha256": "3c3fdba1e4942b0bdbcf1d112e1438c116c1047d674f738f991a9a1a265dfa5e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-4.svg",
-          "sha256": "38b3554b37147066e3a4aca9cb25fea10ba7aba04d252e277e9a8a6b1d8fce11"
+          "sha256": "48ffa36f84f2850747d20af9dbaa6d1d6384839a30aae59b9bf809d45e813aa5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-16-trail-8.svg",
-          "sha256": "38b3554b37147066e3a4aca9cb25fea10ba7aba04d252e277e9a8a6b1d8fce11"
+          "sha256": "e23e871ae18128ddd8dccdb43e716ffb1d6435ae0b51b33303ec7dc054f61d3a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-17-trail-0.svg",
-          "sha256": "362dda92f7e9e09faae169203387da0428a1f19d7c633ff57e0fa870c353af2e"
+          "sha256": "82ab49b61ac7b060f14cbcb83dbdb44e2cb3d3776d94a1dda2c7baecb4b642c9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-17-trail-12.svg",
-          "sha256": "625f8e85462d90aa743c4e19072a57939b0efce76245e7d598ef954a7087484d"
+          "sha256": "f34ff14ad4ce333f477b7b2959aaf366d359e26a8f5b5e5379f853b90922ad7b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-17-trail-16.svg",
-          "sha256": "0fd3bb57b6edd6b7977bd6aa2a974319305e6761cc3da61205806947337c207b"
+          "sha256": "812ad9ac77fb4829fdba37183de5e4e2eecffbc5e25ddb2188bb9e11ca07e379"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-17-trail-4.svg",
-          "sha256": "019235e901c90aec993a501d7601dbccff67114d5f3dce831db331cf83498c31"
+          "sha256": "3f62f2b3507bda45dcf58aa665ac2e131f99859ab6f5113cd968004e1db9f31c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-17-trail-8.svg",
-          "sha256": "f8fc986f6384c0d1b226f65adfdb4e957eaee9c10373d7f22232d033daeecd70"
+          "sha256": "0cf3edcbc45b6808acd30a5f4382bcba93cfc8e21f85ee691ff763ad49abbd4b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-0.svg",
-          "sha256": "8b0e907f36361950bf444ac01006ad87e658d2c5c98db23e9a158c5e42b18c1d"
+          "sha256": "780f08a01cadf27605bda93815fd0e77b23564ab28655d125899773d664906d4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-100.svg",
-          "sha256": "4259f34b177790b2e0ea60b3055908e2237cab3f7122920267215bec56cd9525"
+          "sha256": "cc8f74fe60bb7a57261a528745d06b42d486e79664ba32b7e66bc7d1b1eb4c6a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-104.svg",
-          "sha256": "8a8f067dee81b8d6d6444c271f2c854799ddf1a31d1fd858ef7975f8c1285fbd"
+          "sha256": "d8e3b7364b8ab7d0f6305862e60289840aa4b0d6347dba563877f60480a5b4f2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-12.svg",
-          "sha256": "6a8f5d6bdd161fd5c821d34a944bf323d44e5078aac9d83e1251e93880bfc81c"
+          "sha256": "fdbc63ce4de87e9b9622491a4ca29b34e7f3baa6b6c4ae59c52d3cc98d19125d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-16.svg",
-          "sha256": "6a8f5d6bdd161fd5c821d34a944bf323d44e5078aac9d83e1251e93880bfc81c"
+          "sha256": "022092337493c8f4de75eba37ca53e1f2bd6752fd7f8278ce39004253ef52d49"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-20.svg",
-          "sha256": "6a8f5d6bdd161fd5c821d34a944bf323d44e5078aac9d83e1251e93880bfc81c"
+          "sha256": "fdbc63ce4de87e9b9622491a4ca29b34e7f3baa6b6c4ae59c52d3cc98d19125d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-24.svg",
-          "sha256": "6a8f5d6bdd161fd5c821d34a944bf323d44e5078aac9d83e1251e93880bfc81c"
+          "sha256": "fdbc63ce4de87e9b9622491a4ca29b34e7f3baa6b6c4ae59c52d3cc98d19125d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-28.svg",
-          "sha256": "6a8f5d6bdd161fd5c821d34a944bf323d44e5078aac9d83e1251e93880bfc81c"
+          "sha256": "fdbc63ce4de87e9b9622491a4ca29b34e7f3baa6b6c4ae59c52d3cc98d19125d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-32.svg",
-          "sha256": "51c39f9b004170bde0ab8c45b0f82311b3d2b9fefaa48b273e2012e0d16923d4"
+          "sha256": "a87faf6e9108ef21fb0702a4bfedf83ebd1d66e61a93a3d6ceb982a5912d8146"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-36.svg",
-          "sha256": "8e2731d35c5567a3692403e1cf7d1bc005f1120bc6116fceadbd218e62a2e0de"
+          "sha256": "7db81dddfa99ec644b952679c6cdd7dfa16482ba182064ae1c69dbdb2a332842"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-4.svg",
-          "sha256": "15b74c421b454c7ebefd789f6b50cbc16a828c77b48ef95f94b315b0f5d7c5b1"
+          "sha256": "42080e580ee4be66da84292db723acfbbee25720c6c814ba6200d3b41f0b3fea"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-40.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-44.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-48.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-52.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-56.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-60.svg",
-          "sha256": "eab36fe42ab2b846062246a41ed85931addc6025857eac8e360776ef747cf56d"
+          "sha256": "eba96763d345b3a7ca1d92d4aa963c7411327576947f238f2ef3030c477f3b94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-64.svg",
-          "sha256": "821b3d1cf41bad2c51c99e853ad377c309495db57b868a0730e859598bd4a541"
+          "sha256": "548c3177041152afd7dc37c6e5fb5950c17327b5eda7cd720d4c076b6e79be34"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-68.svg",
-          "sha256": "fcc2b1378a2eeb9bbaeb6651372949a73199ca2fef085c0b18c1c82800918e41"
+          "sha256": "3b685c3cd8827e8267be266fbc34dda925ce1f7e35d28849900ab70ca34a77a2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-72.svg",
-          "sha256": "a8d4e78de8fa50a8213e4f40ad6cb9b204b594fec5a2374cd28b197f4cea9966"
+          "sha256": "34513e02e96039ea091fd3c5edbed19794e6e8d8d5f791fbdf2ebbbde9426f6f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-76.svg",
-          "sha256": "f4c2f8bbf00d84bc2e3a54b613ccde6d555728bca0127192db3ee0f9a5368728"
+          "sha256": "3eda71cc8e0b527a6cb477964323c2d0f769aa6fe6371fe4c9c6034c46376be2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-8.svg",
-          "sha256": "138440544d13ee1c3833eae97926daa752e3022b1e62379ad49b2a1833a29e13"
+          "sha256": "95f292d11e71c5c7436740fb9f9cdc2c9b71bd2fab00ef5eae90030615740299"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-80.svg",
-          "sha256": "1dfb0112c546a5c91a2e144f8533834ab8e39ceec5b93f43a550385d3f40326b"
+          "sha256": "d50560678d264431379868be82e4e9b5e21b8ada644d78dec4688880fa744b1a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-84.svg",
-          "sha256": "a93c89aeea44f25e41f0acab8b80a66c6d15642ab349a096b8de8399fecdab4d"
+          "sha256": "a0c19b5b28a07b90ca74d0525faa84b911b1451c368334c6119c8c5e57604608"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-88.svg",
-          "sha256": "1de9343d34bccbb2ab9ce1c2745efe5f9ffa8490371619df56be3b68ab5e693f"
+          "sha256": "eb8e0e64771816f0ae777ed758406798f52e1d3c42070688ea7cfcb4872fedb1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-92.svg",
-          "sha256": "aeac9f6aa2131240caf0e1ddd7b9bb146249c32118693cd81a972c5c1b41e2ef"
+          "sha256": "f18df6186865dd2a7b3d7b89ce90f16d4775a63778a85f85b9e0c91944a0c5b9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-18-trail-96.svg",
-          "sha256": "af85b622e654c8d4bae4208e1a0f44aac97ced73151bd93873bb022e592b79f9"
+          "sha256": "2a8dcecc81a08989c5f2a75948e6bab233d5546ccc0ae2e47ea6dc60665f67ff"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-0.svg",
-          "sha256": "005f82c67b45f7d01a8752cce2844b230a1b03fc6762da270d8872152f027907"
+          "sha256": "e07e664e4209f0d75169294146f8553c910dd3fd98628016d0dfadd2d3b81b97"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-12.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "49c55c9fbf28f90782c907d6a8537ef5af778ac834a3c9dd23d8f8386b067986"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-16.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "49c55c9fbf28f90782c907d6a8537ef5af778ac834a3c9dd23d8f8386b067986"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-20.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "49c55c9fbf28f90782c907d6a8537ef5af778ac834a3c9dd23d8f8386b067986"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-24.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "49c55c9fbf28f90782c907d6a8537ef5af778ac834a3c9dd23d8f8386b067986"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-28.svg",
-          "sha256": "926b979db00d05cc8027c52953c137e47a935291ba338a2ffcc2f5dad62e0357"
+          "sha256": "8b17edf5b50ab376851a9d43b090b69f1b4659a6b008800f75f8ebfa8d5680b9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-32.svg",
-          "sha256": "95826d70b48335aba1087d7a1062bf71eef3888d50d5e680145df8aabadb770f"
+          "sha256": "f1737274d0954522f48e12c5caf6e2e93429f61357dadde0aeedee9990cb647a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-36.svg",
-          "sha256": "0a1a0b3c80d83acb4f687fb1d44b3c5f7fda374a377e5b4fd33d4da288241413"
+          "sha256": "86ae21a79d7764211c87bdec12ae35da6b850b53041bfb5f3d2e6103f5696b44"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-4.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "8518e557058703ff365c873cdfae754e49dc2dc1101163e53b3b869303e3910b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-40.svg",
-          "sha256": "f375f46959e1e9621f08429d3505dca590f0cfde6ac1a017ef8edad7d529d138"
+          "sha256": "e7885e6be47a9efe619d2e54922e27255e36f19f0b6df6a7135537f4a8f25a46"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-44.svg",
-          "sha256": "29c31d7ece137b32149061c7fb3a3d11b64a22219b504ed11ad1fbb8bea21acb"
+          "sha256": "2b9a39f070b776afb0d52f5754fba2ab39ceaa11cf0047f4cfd593061949f854"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-48.svg",
-          "sha256": "85f7b2afb6a078eec22977e5177f3a0dbdf2161a0d6ebf745b2e67194bc54e06"
+          "sha256": "cd0525fd24fe5ac416fb3c8c9915251b3d3695c6d8f000630f773e01336ab906"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-52.svg",
-          "sha256": "456fe8e7eef6a6e0426ffb811a4c7a8dbc3d628d52ef010062bcb9129caeb08e"
+          "sha256": "c248d23138d04b4f4a3a7b2939e2cc2b105700464c15a3299016d5b6190e228b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-56.svg",
-          "sha256": "1e44167b29b325a79162614c6b2d427f569495cb2f5d3a51595e5d6064a7ef6a"
+          "sha256": "ef0b760ff9721e87ec1c8d5be76e9eae707e82ead139d0bccece25d8442f7fea"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-19-trail-8.svg",
-          "sha256": "c1294a1f415367a1d7d7d038f882704996a53b90510e6da79f508785ef3f43bf"
+          "sha256": "49c55c9fbf28f90782c907d6a8537ef5af778ac834a3c9dd23d8f8386b067986"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-0.svg",
-          "sha256": "d85627aa6da24c5c9d9191e28d346d20ecaaaf05ad71f2e0b1632e60ef7fcd1b"
+          "sha256": "b99955d4eb7e790f70733ea6e7b865a5e45b015b96e3ac7fb0d18cc3e3ee941d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-12.svg",
-          "sha256": "ebff69a8a1040e3a7d8e7ffec120ee294fdab64e2decb3882ef84532c15b75e7"
+          "sha256": "46d74fc55c26cec99ad900476bc51232fa12f4990e85a8830c38577df0d63f3e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-16.svg",
-          "sha256": "f9741d7a24b1e1a23eb905deb865db8d9eeea34d5aa93a466e613281355a6836"
+          "sha256": "12f62127c0ac3f59a1c866cc609b204f4345b5b232a722b41339d85c2bb7f755"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-20.svg",
-          "sha256": "e23361eff1033a568836c6e6cdd62d34e15da2330d74d2443a8d56a6cecbf0da"
+          "sha256": "3576e524512f8f9530b0ba70269d2bd0ff86bd84aac724226b6db5828449274c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-24.svg",
-          "sha256": "a02905d39616d4caa789dbdf8b4e9043a362dba2858e33512908d67771701297"
+          "sha256": "cedd5c0b5804cca179960b553dc57c9fe2d29acb1650529d1b127d11641c7df9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-28.svg",
-          "sha256": "b3d95a61693be12bd1307a8d302d9bc5220239fb01bdb5c56f50c23d816dd7ca"
+          "sha256": "65d28ef2d49baaf88fc5b2d0b0d0ebcbeb2baaa6e3665238e1556437ed0da8bf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-32.svg",
-          "sha256": "7b84e4cb00c44ad4522705daa337d252535c6d0d95e8227ed886e5504d514c9f"
+          "sha256": "4e4d83dc5ce7026b4e14871fc96f76d1caea634dc1af28602db05814c230ecb3"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-36.svg",
-          "sha256": "752ff9cf218d46c870449c3b0af9b9c0f37f67766049cda8b29122107c446d5a"
+          "sha256": "9a96125aa42b9d5bef2985e1dbee02f738de21448c9aabd379a8a1f64f9ad898"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-4.svg",
-          "sha256": "d63f49e68a6fef32dc7869c9a233bc93bec46d3ae4af146f76fd9dd65645dd82"
+          "sha256": "807fe48ab4952fc212951a53d065ff2c1397fafbd4bf21c46482e8ed9bd352a4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-40.svg",
-          "sha256": "b327fd45077e2e76d388603ac9fdd2d14dc67c4317112ab09fd5df2cd0bb6478"
+          "sha256": "bf87b8090c96acc7c76c0e045f23625e2a92fda1cf86a7d9fa2d2b04e8a1f3c8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-44.svg",
-          "sha256": "633c00d622ba44cf881310b32fdc0a61e52ce5f2a016e67ae4c32714495dc1e3"
+          "sha256": "33233f484c2ed0ae126f479aafae135ada5f5be81a94321daa3b1158683b1d83"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-48.svg",
-          "sha256": "1cae0a1e6dded505a9f79df9c4e6905e7b2322642b2c025d08a4592ade2a6e1a"
+          "sha256": "468342dcc541a0b923b0cf13b8fc85309ec4e514c826c1735f7d99e26de10459"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-52.svg",
-          "sha256": "74227f4922df3556b7a8dc374b0f9c20c88442ec1f9599c1c1cc751a6d4a3078"
+          "sha256": "3e8688b99a5e373c2e4a6e04a4e7f4aeae6de28b07c89f905bd8f778bbc516f9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-56.svg",
-          "sha256": "7edf272ebaf8b91e2166aef5169d5b68f92632d1eaf09354a06e9d367520044f"
+          "sha256": "b28f01290f91422df40d934fcdfd42c83fec9fe174e4e0aa0b26ab150b7474ea"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-60.svg",
-          "sha256": "c62a244cf2720f52cb5449e1ac3323cfc634f87cbcbf6ab73566e356e0f038ed"
+          "sha256": "e9dc1841ee0bfa18f339f1e6d18c417a1e64fd8a850d7749881dd7d30cd8e8bc"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-64.svg",
-          "sha256": "6631533bf3be390212c285748d7343a5afa9f5e192b547b81d78862f1ef793b6"
+          "sha256": "c61ce3dd0781f0f13e27a495cd10f6d429f79f73668b407c91a714ac5dbcc7d3"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-68.svg",
-          "sha256": "8d32714de9586efa59ea6d170edf57fed57d4ea74c96b88ec855d3a1ea1f9b22"
+          "sha256": "1e1913caa27d58c76f5ad2cf97cb06a0945699a7c9a8ee10bb21951a9e740ac1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-72.svg",
-          "sha256": "aed4adaa65c40aa42937025e5174d254070b96053d695642c9e398b8697bee04"
+          "sha256": "b6ce12a6a33a222c6bc1e7e651d0caa7452541b4b4cf21acb7f1c90b68561fbe"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-76.svg",
-          "sha256": "da2db3240d057deda859185ff17f140dc56d480a3d5091fe2c54938a3f91270d"
+          "sha256": "ea4fadffb9f6c883c8de30242aa67c6da4a92df34061c97d49378b080e836898"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-8.svg",
-          "sha256": "195572aa16a244a98ebe700fb81e3e0ec7332fd372f2104d9aa4b0583743dce4"
+          "sha256": "f0b091505917e07ccbcdfbeae8d2bddb7946cacdde1b020963b0a94540a1f626"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-2-trail-80.svg",
-          "sha256": "7612220b189cabad60f3ec6486d37851bfec4b8ec0432be30a94a8926b0434b7"
+          "sha256": "389037cccb3da4fe4bed753e41cf3a4b0de29bc764b1d8ecdf4626a3a502a541"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-0.svg",
-          "sha256": "06d41a18be6dc141ee8a1ab58f21d7f04c284ea4f5239d2c6c81a954e2e12f00"
+          "sha256": "f37f91a3bff9d336adba2237b71f2e57fc209c750438bda8bb52a269419b5ce8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-12.svg",
-          "sha256": "b1ff0789987a756b6cdaa221118be97eb15211295efd76c87042ecc275d84b7b"
+          "sha256": "39e5afc917eb559c66b2269816ac58cc31efdf0a09daf8f6a72258c48e84e7f7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-16.svg",
-          "sha256": "b1ff0789987a756b6cdaa221118be97eb15211295efd76c87042ecc275d84b7b"
+          "sha256": "39e5afc917eb559c66b2269816ac58cc31efdf0a09daf8f6a72258c48e84e7f7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-20.svg",
-          "sha256": "b1ff0789987a756b6cdaa221118be97eb15211295efd76c87042ecc275d84b7b"
+          "sha256": "39e5afc917eb559c66b2269816ac58cc31efdf0a09daf8f6a72258c48e84e7f7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-24.svg",
-          "sha256": "e9e03bee1e60e9be82275f740023990dae6a0c547920005e68cdd9de30ab5c06"
+          "sha256": "9fa8960cc197f4df45202bfe595261a6a7372d24be816bb8691af0e09b0e7583"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-28.svg",
-          "sha256": "bee88a3f6a9649dec4ccdb93892099de8744459386597be8dba0ed7b0e6077a7"
+          "sha256": "6333ae43de5345b15f34ede904ea2c42f73de18717ef9cdd8be21a6bade2103a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-32.svg",
-          "sha256": "5566fd637345ac9daa0d9a58607b8085887b96a2cab0966f4be4e47791126400"
+          "sha256": "8ee5591aadc2403436a63589e6835c1fe8eebb01d687638d7e73f3ca827f5cb8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-36.svg",
-          "sha256": "7cef209a31e9f345d7440e1998aca8f33731cf8a234e279fa2ad2077fbbc2b59"
+          "sha256": "f7ab53d82b7e06db5504593cf2081d8c1760e2d051370561260e4af635ddbc15"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-4.svg",
-          "sha256": "c74dd611b607b4e1d23888c3243814a9e7c5a4b419f2545feaf990706f162ab0"
+          "sha256": "1f305342954079955432800f8abc5972c94bd81d4b5eba97a1afc6799bd9bc8a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-40.svg",
-          "sha256": "28af975f817958a3f3b15f41aab4d1df89cdff6c800301848f0fa17c99a331b1"
+          "sha256": "309ef55709362d690fdd23a8f428691938cb65ee22472b1879562ae692e80ac0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-44.svg",
-          "sha256": "97d0a83cb060731157b22ffe09982bcc40f67ee58b28ed81d30ffd9d46739ef5"
+          "sha256": "ba1028ed9d417806b204ed771764d91483269d54f41cbff0cadc20d0dbe1f2cb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-48.svg",
-          "sha256": "11bbd60775244083247a7d24a3939a99cbd338e2f7fc94eef139f7c7b807095f"
+          "sha256": "221ee014df5833211a816191a9ebef202df34728a4933445bf68acb8da3678d1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-3-trail-8.svg",
-          "sha256": "fd4720cc2270f00e37e6b04f0603722902b5e0ad46a2d47e78c7084453c5c081"
+          "sha256": "a4daaf02bda722e27a12a63f41d1a8c7db3b9c274a125ae95fd317e8043a2f8e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-0.svg",
-          "sha256": "8b0e907f36361950bf444ac01006ad87e658d2c5c98db23e9a158c5e42b18c1d"
+          "sha256": "780f08a01cadf27605bda93815fd0e77b23564ab28655d125899773d664906d4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-100.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-104.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-108.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-112.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-116.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-12.svg",
-          "sha256": "574a383545bdc279e97e576daae6e0be09a9246223cd7183675500875d11ce96"
+          "sha256": "a7aac52740c9857e9272dafa84912f1cd0363cdc5620cccaa970d0370b7c4aa1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-120.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-124.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-128.svg",
-          "sha256": "3731c3a251bfd440c517004dca0363219548ac596259299416c4439b468f0d0d"
+          "sha256": "c0c18c4339e3f9b8327d95933acd4f16e0b758222a7516f64f5e2376f1677615"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-132.svg",
-          "sha256": "c415c658168ddfcc67d6807b70353b3ea114d7702ed365225d736a9adcc61e82"
+          "sha256": "308ed4cf58745be9f955d85e7b2168247da2cd2809e8023b038b59a689daedb4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-136.svg",
-          "sha256": "fa1a4ad505ee0eacf5b0e08fda4217087a46cd917c9a9e4fd58a96cfca6ac19b"
+          "sha256": "bd7b1d7a3ec0bfbe3f0836f1f1a7852d6851afbc27ee1bc362ad200eb6cd4d38"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-16.svg",
-          "sha256": "5a0819ea07fc86df7e131d80b0b1335575714b59851c26dad6256ae916128dd3"
+          "sha256": "c6f34c5785480b1f3365a057469514a9ac475a029800c5a4ed811187b491804f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-20.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-24.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-28.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-32.svg",
-          "sha256": "ca82791e2d1a0253a78788541173e18eb71b7cd76c98192b20e1d60b9a4c7956"
+          "sha256": "367e2498afe09721d79d665e0be5a7d3cdb41e5082a42365025457c018c6a685"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-36.svg",
-          "sha256": "ee3560312b20a79c5770cc76c3cedb074146d0ccfe2cedecb2c7335c622b598c"
+          "sha256": "49ce9f6320acdafdb867225ef5c3ba3fb5c77d1a3062e95c1a6b145bfd5d6516"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-4.svg",
-          "sha256": "457f32f18ed682131523755e98bc851aa09966bc794718f446f3018f1c9bceb7"
+          "sha256": "9c77067db08470fafc00e59a9f7e7c74ada5e1f835e0740ad636d93599b5ac30"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-40.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-44.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-48.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-52.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-56.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-60.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-64.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-68.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-72.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-76.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-8.svg",
-          "sha256": "7f12dee512fff356b8e850842eee61f9cac5f6b69643e411a842dfa2a61a2bca"
+          "sha256": "97082036e23301c7232f69313386d2ebf1c186a1fe4ea32df3ff4200755dcc21"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-80.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-84.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-88.svg",
-          "sha256": "6ba229ac5568910cba194a714b910a553eb79501d317755e3702734288a9c20d"
+          "sha256": "ae981823dfbcf3c027ece46f854e71a0ff5b5076386f547fdf6bc8088d2bd3c0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-92.svg",
-          "sha256": "169ebee4894f63557ef0fbf4a053c7930406a6f82651ea4784adbb4370419ea6"
+          "sha256": "4154b28b43dde72b2bbd84426c8d8e96bee9a6cbebc8cda4e375c9ab05583cee"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-4-trail-96.svg",
-          "sha256": "bf52e0d59e9232b51342ed75b03b9c074fb2f502927e11281819e3753fe24073"
+          "sha256": "ce4470d8814ee8f440ea0a95e86f3cb8adea55b78bbec8df6d073174541dc321"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-0.svg",
-          "sha256": "997c472b055087f6710ffb4de37215287dbfd975eff3c6635baa9ee6b226ae55"
+          "sha256": "774702394533f299d8eba6364db650ab353a180a20b2a658a296e20572cf0e5e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-12.svg",
-          "sha256": "2c61ba2f1d5915c6a3898a558be6c8c016f50aa4142f7c98a65c391e1489de80"
+          "sha256": "12795714c409770fa604aeba34ce9d872342246941c912c4d13778e0f783dc01"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-16.svg",
-          "sha256": "21979af42603dccaeb400a64a4689062a625e1c227e24704ff2ec66515a24fbd"
+          "sha256": "a5ec8e1bd3e5be5810c5939a05f51c91a8d10ad8bac00fe366f7a698313a4c75"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-20.svg",
-          "sha256": "53397f59cb9afb63be6871f822f23319f3f727d4ef66cf344aa0f9b6ee63cfde"
+          "sha256": "e580abc269c770fa9b0172c84786d48f7b5407fdad09ac2cd1787af7b848214d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-24.svg",
-          "sha256": "b064390473e37a05611bc0805726099ee28483d063cdb09ed7bc573f15bd3369"
+          "sha256": "04f696ee27850c23eb223b1e94583b908a90e8921b716e15df6a81e76a8ec372"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-28.svg",
-          "sha256": "de9208256317d56eb4ecaab5f42e920c32ed9ce4f7ed2c05c08684978b34e29d"
+          "sha256": "91b5b5c97b2c910c67c40258c2b590cbf9eb6a17fe9c1d790f5ed994a54433db"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-32.svg",
-          "sha256": "e3e5d98392a3dea1ae3a864a6c0afb9ff1d34a64e13af1b01a73d4fa4d076b61"
+          "sha256": "3f3241fc97863a104bd8bc4770d996e1c1c9036a9aee9cf7c002227e07dce56f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-36.svg",
-          "sha256": "bcb75a0b7da3b053d7760831f9b57eb60c7aa67986b8a11ddd167cd7758553e2"
+          "sha256": "d6804599b05ac51cb468d782e3e4bfcf5faa952b2935795aab6112fc724a7069"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-4.svg",
-          "sha256": "926f33fbda57ce165f188f2aeccda7c0e8a3e8c0bd43faa8e236f3d8d35b8a54"
+          "sha256": "f5b66aff817f6938f231c58cce4d9a7c672d7084dc6f0ec44ef1863276a883c7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-40.svg",
-          "sha256": "ce6db7650ef4d9867e2b47a1c717e4af0cc4120eddbe012a2cde81abc50fb849"
+          "sha256": "042d2bc18d9c37996045dbfda862069588ceefacbda4427527c990472e7c4f9d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-44.svg",
-          "sha256": "d475f3c2dc8726e87c5b668ebd19063ce4d0b20a05423ab4fab3db489f92d42d"
+          "sha256": "419e2329f21d66e471052e7449725984089c69af7d2fdc1e91b95576c9bb399d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-48.svg",
-          "sha256": "ad3e83ea46ee07de83c6dd5a6fd888b5bb014acbe3a49a4fb18b224e0ddd6e91"
+          "sha256": "acd635f6b5c6fbb40028ffeb7abadafb0deef9456fd932093acc3233f6cb14c7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-5-trail-8.svg",
-          "sha256": "73faaed7f1342572f27ea8b23187d658deff72fb94cec2ff9466d475e1f49b19"
+          "sha256": "e61bc76574065cf1958ca8afc3c6e1a57034a0be081862375d2475fbd69bfb98"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-0.svg",
-          "sha256": "f60c9f88e36578d7a2a439ae2504eab6b8c9fedfceaf4ef56eec6bf132400097"
+          "sha256": "04aaeae5ed79bd4fa093bf9d498b9e41b2cb09ef73d287d496be191ca53a1d09"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-12.svg",
-          "sha256": "4737c9e89686ea51c8613a64e7a66a30ec7b3bc31f7b7adb2ef0605299abb2ca"
+          "sha256": "095edd682e773e1fb77c91b760770a02cd8c393060a98049abddee053e3cb401"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-16.svg",
-          "sha256": "d28e3f0fd846dec9328303dc6e98f804b8bc4badf7d896085b220eb6e3045232"
+          "sha256": "43adefe793838f11d2cc1434aeaea05f75c73833b203fa0a7ade07a8c4894cf8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-20.svg",
-          "sha256": "839fb8b443b221089723f67a1ae8c690287570da135860a636b068a67f737a55"
+          "sha256": "03f3e4cf693ebb008b1e55ba82bdc5cb6d2f3674647350a26a8cd77229e9bc9c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-24.svg",
-          "sha256": "fb4c9575d1e17feb35d5bc72e33e588b95592ce26c75c1936c144e2690aa8cca"
+          "sha256": "3314dfa0126f3916f6402f2023db397a77757440f3d43eddbbb5365d941c89e8"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-28.svg",
-          "sha256": "0fbaca1c325240f585881c010f0e96a14485735a3b2a9f6ace816d4d732cae00"
+          "sha256": "a420ca0f0f6da383d4536aa77dc86518f79673f79b4b2c414b9d6abefb2ba711"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-32.svg",
-          "sha256": "7e3fca6a0d35db74f230966cbc4152c0265b3080d8c9d49dc921f3f65702f693"
+          "sha256": "0ba0bd390f5ebdf57474cc1916e8023c0636b5c25606ca139622c2d2ceb53008"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-4.svg",
-          "sha256": "439fe1038cd2e7e670c5bed7954ef6f1ad446f4242f042e66cd27f152ce8cded"
+          "sha256": "3a1eb69c263c27ad9036d2c8f1c5c55fe66d518c1476beb9b8686d146f99eef2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-6-trail-8.svg",
-          "sha256": "4c25440e38860b765dbef7eec8ea72a8831c8fb3169b2c70127b61abdeb20da5"
+          "sha256": "86c21091cb8625ba6634ef6513b0a7f28897669369947ba49ae1c202ddc539c4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-0.svg",
-          "sha256": "e4b421869b6a80a37e79e0370c538acb7cc343921ca4caaf1a559dbefaccd8bd"
+          "sha256": "d365e8a2f38206c9fd3116caa8c1ab04a1965ac4c1694580c595b40692f72ea4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-12.svg",
-          "sha256": "6543c354dd817db21135f9bbd4f5efa76a74eb8e6a9e950d490e8518594981ac"
+          "sha256": "456469d136983768027064b1088a3d7654bf7b707a8df88501abdb88ca01780d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-16.svg",
-          "sha256": "ffae4ed9d0fdc6729a36cdbc66f7b9553ecc0f979d8175d2a5f7f75221b1ab1b"
+          "sha256": "d26de3f8abaef25a2df7574f31f8e4c34a1c90d6bb0b420a93d995d98688b2a5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-20.svg",
-          "sha256": "97d7243fe95358b202a6f66c2b93340aa6bf2b3dbade68df82ccf9a611e4737e"
+          "sha256": "8fa18545d471b5158cb69ce2720c5722504cd8b9a0b5c8598f9257c9b255f273"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-24.svg",
-          "sha256": "178da2e45ee991b8b9e42ceaf26454b30fea37c39c16ee3bd18ee13b918a06fe"
+          "sha256": "6b7ebc5250b283294255e680e36626a842f094346d94779d16f09646d61b7e68"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-28.svg",
-          "sha256": "178da2e45ee991b8b9e42ceaf26454b30fea37c39c16ee3bd18ee13b918a06fe"
+          "sha256": "6b7ebc5250b283294255e680e36626a842f094346d94779d16f09646d61b7e68"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-32.svg",
-          "sha256": "178da2e45ee991b8b9e42ceaf26454b30fea37c39c16ee3bd18ee13b918a06fe"
+          "sha256": "6b7ebc5250b283294255e680e36626a842f094346d94779d16f09646d61b7e68"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-36.svg",
-          "sha256": "178da2e45ee991b8b9e42ceaf26454b30fea37c39c16ee3bd18ee13b918a06fe"
+          "sha256": "6b7ebc5250b283294255e680e36626a842f094346d94779d16f09646d61b7e68"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-4.svg",
-          "sha256": "31c16d364614dfe069cb834640c37a64eda11f270cdfe520a8858789b515f559"
+          "sha256": "131d2fab00bc7e917b831e923aaa1e51edeaa4e23f3b198782b2bab6e44812da"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-40.svg",
-          "sha256": "178da2e45ee991b8b9e42ceaf26454b30fea37c39c16ee3bd18ee13b918a06fe"
+          "sha256": "6b7ebc5250b283294255e680e36626a842f094346d94779d16f09646d61b7e68"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-44.svg",
-          "sha256": "c148962ec9a006c3c4d90f8c8c3300843f44e44ede6af91f7553e84ac57bd83c"
+          "sha256": "38fc1e917c56e1dc48becda526da7581fda4c5c4a88092815acbdfa4e4298aa4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-48.svg",
-          "sha256": "b93f503c265b6d12ef02a9988ba890d964fa010bf6e2f202cfea6d662c7b0321"
+          "sha256": "8ca28df976002d98d84ced06c844a342d56325b8ad5069c78e0a76893c76ca9f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-52.svg",
-          "sha256": "b8fca9be0ae7dfc4232af0d6a8e905347815d5888b56a776736454d8b295ed72"
+          "sha256": "b9e887ef581174af84bc172be767212dde36d7b23552c3b2c1e91f9a5b97d234"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-56.svg",
-          "sha256": "b60c5c12a8e1f6c4c756768e9eb6ae4988043f6e89707459eb57a80f46ab2a5f"
+          "sha256": "68f84b9aa184da8b15db6130121bba13c5faa20b064812e218dea0166a45c70a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-60.svg",
-          "sha256": "49e55ab34c8f21e9d827e96e2f22e3086cb3778365fd1c4e9b1bbd685cc401d7"
+          "sha256": "88db2a34cf291d176dec17b3de55ad54b4fcaadbcb4211c4057d56a14692c16b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-7-trail-8.svg",
-          "sha256": "1f94221e88dd6ac549b4751e0948423da8e93e529bf0271bf0ff1306e5388887"
+          "sha256": "82cb05e6171ae9a761a23745d4298cfdd64e870fcbb173376d81c1297f2d7f0e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-0.svg",
-          "sha256": "8b0e907f36361950bf444ac01006ad87e658d2c5c98db23e9a158c5e42b18c1d"
+          "sha256": "780f08a01cadf27605bda93815fd0e77b23564ab28655d125899773d664906d4"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-12.svg",
-          "sha256": "574a383545bdc279e97e576daae6e0be09a9246223cd7183675500875d11ce96"
+          "sha256": "a7aac52740c9857e9272dafa84912f1cd0363cdc5620cccaa970d0370b7c4aa1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-16.svg",
-          "sha256": "5a0819ea07fc86df7e131d80b0b1335575714b59851c26dad6256ae916128dd3"
+          "sha256": "c6f34c5785480b1f3365a057469514a9ac475a029800c5a4ed811187b491804f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-20.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-24.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-28.svg",
-          "sha256": "ba43e17abc6c4c25166689ff1844c095ca86b13c4b5f147eb8f67216a728de7c"
+          "sha256": "1f66326499e39d1247ec1c8db858ad51be72a2a6d3c63966fa9ffb148d76fdcf"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-32.svg",
-          "sha256": "921cd179ca84ed11d9a7bf72f0a76c55b4d7d778f52c92fd250f3eb1ba6e8ece"
+          "sha256": "98e5387b4308c118b05be5ac3d5012842c8f4fefebd11b9b8c6f2442e9260f0a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-36.svg",
-          "sha256": "0a0ccec36e4f2ffd2d0ba81f2d4753677be5b5f883a51dd477c0c8fd440db086"
+          "sha256": "9958ed3ffbae81fd82a661167a9401df98333112fd8bc1eba4d2d96b0644ab4e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-4.svg",
-          "sha256": "457f32f18ed682131523755e98bc851aa09966bc794718f446f3018f1c9bceb7"
+          "sha256": "9c77067db08470fafc00e59a9f7e7c74ada5e1f835e0740ad636d93599b5ac30"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-40.svg",
-          "sha256": "fb0ffe371be20cf84e2e245f8e5ecf82a2f38a245ba09557e7da871a95d50dff"
+          "sha256": "00a05a7e3fcc7a23a391071bb574003ef841a5bc5e24a299a348f373e506db56"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-44.svg",
-          "sha256": "b61c01d52015e59b46e153221b9fbff6949ac5dbfd107db715b00d9be92258b5"
+          "sha256": "957e06eb6117b8fa85cadf0aa5d7d74a28fa7c500da479a5ee4721a602254470"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-48.svg",
-          "sha256": "55cf4aa43843b4105ecd24c38b89ccf5bcdd7546ed5368f87eeda67f19b00e65"
+          "sha256": "3c241ccbd9fd759ae11f899c765f397832cd757c497e5c75bb5ffd376ac8c64f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-52.svg",
-          "sha256": "f4d441badb427c2d57ce03ec18fe8d0ddcc45460a8c7464b7911689537a4b392"
+          "sha256": "d199f6577a3c6a349940e5a441764f69c90fe9657a316b96eeee73bf05c9e740"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-56.svg",
-          "sha256": "f7ec5edca244d2800d593f54667c941604e488c0d9406e1780fb9375d7c41708"
+          "sha256": "02f24f51f3df81c7f45f1d19ca43824a01146494b60faa772d2918b46870bfd1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-60.svg",
-          "sha256": "62db275c4638be0d62b2dd7424c8527f78bdb3de56651275a88b3e6cb31a0339"
+          "sha256": "b96258d85f3bf6eb995a69d3536652d9999742a09ce1c7299962931c2eb8d6b5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-64.svg",
-          "sha256": "d63324df0fe492e6e5d23aa79d6dc6e5f346484a5ea0dae501653ed26a83d818"
+          "sha256": "781ec096271a06571dfc01a6617924f54eafb00757c1947ecd97dd929f0d3e82"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-68.svg",
-          "sha256": "be7222d1f2ffa6e9cdf946b32155a9b870a6bd21486fb2d8adbfdf14ed9f5f27"
+          "sha256": "63804ff42deef7d50b9fb993c9c0631fdef5d0615b9d69f2790d57f02707ae4a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-72.svg",
-          "sha256": "8df0744395656da8733195f31ca0f495d4aefa2f1d153121a84a7f3af7d407c9"
+          "sha256": "6af1fdfe2901ef2819b670250bbffbde2165c8f671f058f9b4c7a7eaafe44bd7"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-76.svg",
-          "sha256": "d60b96a8f96c34efbc24dc6710f361fa6906434660df1e2bcaa77d1d663f84c8"
+          "sha256": "21b2e27aeaa0fa9466d470caf20a43edab001b360899abb4701522f7aba7cb03"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-8.svg",
-          "sha256": "7f12dee512fff356b8e850842eee61f9cac5f6b69643e411a842dfa2a61a2bca"
+          "sha256": "97082036e23301c7232f69313386d2ebf1c186a1fe4ea32df3ff4200755dcc21"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-80.svg",
-          "sha256": "ee817924c3bd067b41ad9362ef0f26440f617b4b9da95fd25a9c8624b906d812"
+          "sha256": "f92469855f1091794aa404f59381ba5c4abf3d73e820143878d91722952d8f94"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-84.svg",
-          "sha256": "acb0a925073ee03d866c0b56b2ce1832ef3b7fb1007fc311dceed503e3e9817d"
+          "sha256": "63d4f35c39e6ba933ef39f1af6b87a0ef604324ef028e364f9e93bb00525539a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-88.svg",
-          "sha256": "dbf4ef6a343df06a32d43da8f24e811b1d6a78759543a05fcba5fe5d201669e3"
+          "sha256": "9e6faf542a177354bfc8a736dcf716e4b1f584ad2d14265528a41a26a0a27a0e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-8-trail-92.svg",
-          "sha256": "4c33d6d1634fcdd6bc8c7ad3518da5e07ce037a37e624318a5082161a6262f0c"
+          "sha256": "7376c7d44638930fb1d7af774b78a808d8e6d1746a622fe41f3cc176f4528458"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-0.svg",
-          "sha256": "5d1ff8916f7b3e4867c5ff2ea57a69e7475065be9d2c44cb13faeede5507f7fe"
+          "sha256": "c4daf519340cc4f0cb14268b6c4a3be5909dc58ddf16bcb0463168bbf981f4b2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-12.svg",
-          "sha256": "8168780ef172ad694281d77b4211842f957c19e754ff634837df3b80d85b8b43"
+          "sha256": "0cb072daf2714e108f6b8baa5c94a4f9942825217d6d3a435fb6798e650f8613"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-16.svg",
-          "sha256": "8168780ef172ad694281d77b4211842f957c19e754ff634837df3b80d85b8b43"
+          "sha256": "0cb072daf2714e108f6b8baa5c94a4f9942825217d6d3a435fb6798e650f8613"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-20.svg",
-          "sha256": "8168780ef172ad694281d77b4211842f957c19e754ff634837df3b80d85b8b43"
+          "sha256": "0cb072daf2714e108f6b8baa5c94a4f9942825217d6d3a435fb6798e650f8613"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-24.svg",
-          "sha256": "8168780ef172ad694281d77b4211842f957c19e754ff634837df3b80d85b8b43"
+          "sha256": "0cb072daf2714e108f6b8baa5c94a4f9942825217d6d3a435fb6798e650f8613"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-28.svg",
-          "sha256": "f0476b7d15d2d0287ad37aa97a99c2df9a656c6fb2368480ad3b350acfe23223"
+          "sha256": "52bd4481d81a467d9fda53eb0f2a0682741f0f5b1daa6c5116b023ddd3579d20"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-32.svg",
-          "sha256": "10c950a15c24ebe3370b89b6a12c74bfbcfa1f0290a1afb8c251ebd3a03a82a5"
+          "sha256": "ed4fa5ac5a7773213ce3f05ae1f30fef78634128b90ad814c9e4f796126b753c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-36.svg",
-          "sha256": "c03b04fbddf10483c13082aedbfb3d5633397eceacc451945a9932568e6457d1"
+          "sha256": "c7a3b19f3768966fb0da34673aeaa1839531ce5ef2f012248f100c8084365ee9"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-4.svg",
-          "sha256": "0cd7b4a261ed9f0da41f898563c34b7aafc35e56ca529da49e195f5cc141bb01"
+          "sha256": "f507b6db6e2fd81dca2619ea22d731e777c8a114b94a800de0af7b3a50d77e03"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-40.svg",
-          "sha256": "5cfa65702a8be496488d72425afa0c98ed694969ee9f41726a5fcf6043cec1f8"
+          "sha256": "c8d150a3a9f1d093f391f626dd40cadef0bc3e8a7a93b6efc9d4a40150210d9c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-44.svg",
-          "sha256": "66ebfa639944ccec3a4339524d557d1036ffc8b904c667f5bd67089b3317226c"
+          "sha256": "ae510c77e17088c33b729516d181af64615713126ca7b270f96883e142c00ddb"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-48.svg",
-          "sha256": "27d7cf31fc39c43a74728a4a87d7eef25198a885493079df2d8df50e8bfecc96"
+          "sha256": "21dde8abfc0d053d9f90d97f16c9f5ce121d08f80f63bc82e3e01c489102f040"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-52.svg",
-          "sha256": "7c9ddd6944db54dac398078e1b65ef5eea1a5975ee1fdd9ba35fcaa2bd6ea8fd"
+          "sha256": "8339e01c30fb8b554a96fcc9abd4613b306bb771c1212dc0ea5b3be2061b76a1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-56.svg",
-          "sha256": "4a2aab3a3bc67a18d6387de4c728a6edcc45a17c743d88db9871f088249c2e7e"
+          "sha256": "bfdaa951d69abbfcbe80c10c6b0e3e979d825988e5bcbfd27fcbc09839113c7c"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-60.svg",
-          "sha256": "992326013888b99e02dbb8692d6591a73c8e7d4a22b0067a56b47d7608fcb22e"
+          "sha256": "1140988f4c689806382ec9c848e1313402e9d230a56dc5ec34743a628612034f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-64.svg",
-          "sha256": "980c201b4898f2edbde3e94a47635e7ee578346f24d024b7441a27eeac5860e6"
+          "sha256": "2dfb4547640d4c0b1776c3324c0bb1426d4d9326b31bc0824bc608c5a7c5a39f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-68.svg",
-          "sha256": "38dee5e99b506e05a67cd836bd24432ab2bff3d45493d028dbaa6de862acced4"
+          "sha256": "ad030fc74f7bfa6a77f7cf89d768bb5e66a121f20523b9627a3295d745ed85b0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-72.svg",
-          "sha256": "8cc48ad2b36f08f075973b6c5590523e9374271741dd4f04f52b6b966ff33b86"
+          "sha256": "291d5ba46d5668c8fa23e7b463c838a5e58ef14dc090d93caf990df9d1956ba0"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-76.svg",
-          "sha256": "886dc9b1841be442bd4e8a776b2a51a36cdfc08e10fe881d882ab854caf454a7"
+          "sha256": "6e920ddb5d5d621b281abd32eacfa56159f96d7e4409172739d380c27c4bad22"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-8.svg",
-          "sha256": "8168780ef172ad694281d77b4211842f957c19e754ff634837df3b80d85b8b43"
+          "sha256": "0cb072daf2714e108f6b8baa5c94a4f9942825217d6d3a435fb6798e650f8613"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/camp-9-trail-80.svg",
-          "sha256": "81bff2d17cfe74ddedbf71d20a870e40ace30369b7c5643cbc2af42a98f67ef8"
+          "sha256": "5c406f9903ab0c038054e30e9c33dc26d46ed2d6fe0cd1c3db7d1f7029ac12f5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-0.svg",
-          "sha256": "e7029e0aa1316490e5dbe44a3a0207eff5c31eb8f8d1ea072869c8e79ce5ab6d"
+          "sha256": "4a1f5d6bab87e7fe2638f78095730dd0a0e0ce6d08576e06e8b99587adb2830f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-12.svg",
-          "sha256": "e1516e3cd44ca089ae727f91dcbde3da54657268ddf33f8b7917e449712473fc"
+          "sha256": "e5c1f7e709fd30232667d39bfacc5f5948ac8a8c07095ef09151382f88648d61"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-16.svg",
-          "sha256": "65e43118c314c50a8046ba926fb0ac665b7eab33a185aaa5d00f9892bbb62867"
+          "sha256": "ff8cba6470ce47d6d531590eb1fc68193ce002493a4d667ef2fbab6c03d0bd53"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-20.svg",
-          "sha256": "b6fd8e175554606926a05682e710ed8244fe2520460ba31d6592c8e197a5ca82"
+          "sha256": "909afd3cdea040e91397aacf433e4cee14a0cdce815840fd946ed3de07049c73"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-24.svg",
-          "sha256": "863e46fe9c898d24fef6ab5db94ed1680b546637f53d50806eb10e9dc2dd2d49"
+          "sha256": "00c9226be0234648ae933909e4691eea1b3e33648d4730e5f3810cce12195f5e"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-28.svg",
-          "sha256": "5986cc2ebae2696d6da7d097f3c2213aa82096f64366bcd2d418673d8571601c"
+          "sha256": "af35d917b391dd4d68cd294998cdeb1d29624d4d767a279899dda3d755b6d87b"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-32.svg",
-          "sha256": "bc93ebc66b3f47f6963fdd47fd597b7c4c095c81cfd53eddf8097555c1c0241b"
+          "sha256": "f6662914816b9a7bf5c67f1eb9704b8b8c59caff13672af825324edcb8b872c2"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-36.svg",
-          "sha256": "f21790b94977cc1c0ebf4231b6e129e7e6f31113c1f839f784c46b47cae5facf"
+          "sha256": "18ae2b0dcc16c5277a5ad93f17147f77a53d1351d051a0005d4f65e48f1539fd"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-4.svg",
-          "sha256": "09916dfc2027cac98ca743030e852205e04c6c54938d15494ac02ee2babf09df"
+          "sha256": "61ad7a271dbcabd0c48d25ea906d8152cd6ddd128adf4cba400f99733fc722c3"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-40.svg",
-          "sha256": "94917a8b292f73e6736592c4114d38848a6ba4e6fbf9f9062e24beac3477fd18"
+          "sha256": "a0a7b2ddc57b50f8c8ad74c93197577845b52710f258b6cf6beff745869c74e1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-44.svg",
-          "sha256": "94917a8b292f73e6736592c4114d38848a6ba4e6fbf9f9062e24beac3477fd18"
+          "sha256": "a0a7b2ddc57b50f8c8ad74c93197577845b52710f258b6cf6beff745869c74e1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-48.svg",
-          "sha256": "94917a8b292f73e6736592c4114d38848a6ba4e6fbf9f9062e24beac3477fd18"
+          "sha256": "a0a7b2ddc57b50f8c8ad74c93197577845b52710f258b6cf6beff745869c74e1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-52.svg",
-          "sha256": "d993038f8075627eac6020ded334dd445861cdaf4ffd614ffd865651eebb2526"
+          "sha256": "ca98984f2a948a4f2b95f39c53aed7cacc39db196e57a5991c480eb8f3c8ac30"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-56.svg",
-          "sha256": "6731c34727524f82228920817943ee2fb4645047cf857ef76e3b8acd1dee2f02"
+          "sha256": "ad1faea4a108735507763e756f4be1c890837eda8e4c10b2c38179ee80fa2e83"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-60.svg",
-          "sha256": "29e6cf4dd5a49a39446e2bbd512451347d0ab64b4d5d98e786ea3d246a5bccf3"
+          "sha256": "750875b9658430f92a8e8b6847d060c14aae20474c190c77fab28ba53fc01fe1"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-64.svg",
-          "sha256": "87180879673a2f73229084b80d8d5b373ebbcfc9ff2572cd1b8f91ec8f9ed3aa"
+          "sha256": "6df88a93db0996ddb579205a11f9ef1cc090eaf5d48862648df2ea77cfca3d18"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-68.svg",
-          "sha256": "550d88e0cfd8f79090e63c610704d9256541594e7cb57e344631dd89ab16c2c9"
+          "sha256": "9abe47174672e86281a9b54c478350fce0bfd8143aa56a7c5eebcd9eb1677f0f"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-72.svg",
-          "sha256": "bd3e71a417203be85858857dff2a19c753c2f9e7b758dadd9641648620ae96c7"
+          "sha256": "057e857956cf7e7ab653160cf9541e1c5a87137851c7f103818235ca5f557203"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-76.svg",
-          "sha256": "201494c2edfc4beb8c5a4b300dbf27a6c3a7990c00f369b287e3c6e7a4146799"
+          "sha256": "63b574fbb38fd85ba0e12f0b7b326f7f3d63b099b0d2a13e21c27e6661fb352a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-8.svg",
-          "sha256": "c845e4a99c2af9fcafaaedb040dca591313514ebbc199bd30fdab42fb05edf73"
+          "sha256": "989a21c6aa647686ba280225e44bd67d425afdb52174ce98e2b3304d8dc4f924"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-80.svg",
-          "sha256": "30bbfd2fb7e432b9f0fbbd3a6eacee4ec7a2fe418884c467ea0c9d10ba146190"
+          "sha256": "d737727b8c2a0aca12702906a5ea77295c6a061fe391b81bd63d439285cf5224"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-84.svg",
-          "sha256": "371153a95b7e4f6dd40b4d913d444361030d09d046dce1fb29e4989cef454814"
+          "sha256": "7fc9a52085a5edaa54cd7a4085f2f11431635eed80b4d143c6d6257b86d3aa1a"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-88.svg",
-          "sha256": "12f721b1a9092820db1ecf15881785aad91f811413da4116961a7e1a3c709318"
+          "sha256": "f4376700839d286b86c6b8e63f84084b416a0b9bfc443c84b537bcb4abcf0dda"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/trails/snowman-scene-trail-92.svg",
-          "sha256": "75a55ff997fa32fd6edc1d1a8bf531606e859d75de0cdd3700afc3cec4b12e0d"
+          "sha256": "51d8e3da57591f542fca8c46c9f30521aa37345ad0614828063495810455a6b5"
         },
         {
           "path": "public/pixi-art/themes/snow/final/props/woodpile.svg",
@@ -10455,7 +10263,7 @@
         },
         {
           "path": "public/pixi-art/themes/snow/final/rink/lake.svg",
-          "sha256": "a062d9ab53198595f8c1def636f77e745ff4f9a1ef8dc0f009ab330faf35cb55"
+          "sha256": "709d27001469b03a629a04f13df66edb128666856b70923fe11646a67de0ea4d"
         },
         {
           "path": "public/pixi-art/themes/snow/final/rink/lantern-post.svg",
@@ -10498,8 +10306,48 @@
           "sha256": "c0e7ef450eafd64203206a66dbed42c13997a1105e656d46e12cd4a3d24864e8"
         },
         {
+          "path": "public/pixi-art/themes/snow/final/snowfield/berry-bush.svg",
+          "sha256": "89cc9d12bcbe6bfcb4ef5c55bc8cee3a620c50f8eef68f6a1c19cc591049e29f"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/frost-grass-1.svg",
+          "sha256": "d947222771d842e1980e401dd84e4d0fb211091c2c22d0b4e116ffcfd986a079"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/frost-grass-2.svg",
+          "sha256": "53333f8a479e3f687b9dde51fda38ab0163ecafa5f823362ee3db9ba40814b59"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/ice-crystals.svg",
+          "sha256": "b09bab9ef78796e0703380a9de9c4e89c925613cea49ae5be8d4880de5e7feff"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-fort-wall.svg",
+          "sha256": "684dcfbbe9f67aa002edaea50d14bd5c34df7b8f47a1b56c2f94160779ebcadc"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-lantern.svg",
+          "sha256": "ed633cb3e63101da716975ef80190ecc4afc6f455b585d36ce55bd33eb1d68b5"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-mound-block-1.svg",
+          "sha256": "cf77099d0392425b10526678f1518403872395014c70e938839d45e1a88de1df"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-mound-block-2.svg",
+          "sha256": "5f66c52c830576258ef49c5719cc8bd6031d705196b608f163f8bb4f2f90b8e7"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-mound-block-3.svg",
+          "sha256": "6512df44845ce423c72a93f59e105e873d453b1883849aa11b7e278a64d329f3"
+        },
+        {
+          "path": "public/pixi-art/themes/snow/final/snowfield/snow-mound-block-4.svg",
+          "sha256": "c91f5deeb67d810d84eb5e8a15efee496fd1dfb1dc234b05f3e65b9253caf1ab"
+        },
+        {
           "path": "public/pixi-art/themes/snow/v2/terrain.svg",
-          "sha256": "81bb16f9ba942ec90760eaad6a78315555d992bcbfc835cff9cb7c3c541c6660"
+          "sha256": "5ad39b035c7d13e7f1dd4fe30d068419f2e172c85c14aeae256db39605f724b5"
         },
         {
           "path": "scripts/globe-perf/snapshot.mjs",
@@ -10530,24 +10378,24 @@
           "sha256": "399d9d530d1cae303c1236d72e0be337596e51b8dcbd4483c25859f86a7be5ab"
         }
       ],
-      "sha256": "344d366efb59a71eb066bcf54eb8751fd7cf43788bb3e20651d99e45cdfeefc3"
+      "sha256": "5eec69858cf6f894aa3925e2e27f0489d7e337eb2dddc217a521ca0865785140"
     },
-    "groundSha256": "2fdaf51c505df0bc6703d582052b7ebf887085beafe964d8bbdf50495e6a2790",
+    "groundSha256": "7365c6475a814398e1ef635e61f8774fa4e4038433ae5034efda6c3ebe5a40cc",
     "src": "/pixi-art/globe/snow.svg",
-    "sha256": "b4bb2b379739592718fbf1e61c3f947698e8f18cf960acbd3d706484027b370d",
+    "sha256": "f113d24cc48404c263b98aa4be1aba6994cc879b1386da5bde92412333ef90f4",
     "width": 1024,
     "height": 794,
-    "bytes": 328216,
-    "groundBytes": 205378,
+    "bytes": 450314,
+    "groundBytes": 296122,
     "quality": {
       "tolerance": 0.2,
       "minArea": 0.12,
       "paletteDistance": 0,
       "quantum": 0.25
     },
-    "worldPaths": 25,
+    "worldPaths": 26,
     "walkways": 0,
-    "flats": 644,
+    "flats": 636,
     "decks": 0,
     "bridgeDetails": 1
   }

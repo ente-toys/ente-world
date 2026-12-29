@@ -18,9 +18,9 @@ export default function BogTutorial({identity,self,engine}){
   },[self]);
   const skip=()=>{controller.current?.skip();engine?.canvas?.focus({preventScroll:true});};
   if(step<0||step>=BOG_TIPS.length)return null;
-  return <section className="bog-tutorial" aria-label="Bog tips">
+  return <section className="bog-tutorial ui-toast" aria-label="Bog tips">
     <svg aria-hidden="true" viewBox="0 0 48 48" width="40" height="40"><path d="M9 32C3 26 7 15 18 15C16 7 26 3 33 9C38 13 38 19 35 23C45 26 42 38 29 40C19 42 12 39 9 32Z" fill="#ffd525" stroke="#232323" strokeWidth="2.5" strokeLinejoin="round"/><path d="M32 19L43 22L33 26Z" fill="#ffab42" stroke="#232323" strokeWidth="2.5" strokeLinejoin="round"/><circle cx="29" cy="16" r="2" fill="#232323"/></svg>
     <div><span className="bog-tutorial-count">A little Bog know-how · {step+1} of 3</span><p role="status" aria-live="polite" aria-atomic="true">{BOG_TIPS[step]}</p></div>
-    <button type="button" onClick={skip} aria-label="Skip Bog tips">Skip tips</button>
+    <button type="button" className="ui-btn ui-btn--small" onClick={skip} aria-label="Skip Bog tips">Skip tips</button>
   </section>;
 }

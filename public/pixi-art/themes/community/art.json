@@ -1830,14 +1830,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/grass-tuft-1.svg",
-      "x": 2877,
-      "y": 1951,
-      "width": 70,
-      "height": 42,
-      "flip": true
-    },
-    {
       "src": "/pixi-art/decals/sand-speck-2.svg",
       "x": 6277,
       "y": 3551,
@@ -2790,14 +2782,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/flower-dot-2.svg",
-      "x": 2817,
-      "y": 1898,
-      "width": 42,
-      "height": 29,
-      "flip": false
-    },
-    {
       "src": "/pixi-art/decals/sand-speck-1.svg",
       "x": 6217,
       "y": 3498,
@@ -3107,14 +3091,6 @@
       "y": 1286,
       "width": 35,
       "height": 16,
-      "flip": true
-    },
-    {
-      "src": "/pixi-art/decals/flower-dot-1.svg",
-      "x": 3495,
-      "y": 1819,
-      "width": 32,
-      "height": 29,
       "flip": true
     },
     {
@@ -4942,14 +4918,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/flower-dot-3.svg",
-      "x": 2579,
-      "y": 1934,
-      "width": 35,
-      "height": 26,
-      "flip": false
-    },
-    {
       "src": "/pixi-art/decals/sand-speck-2.svg",
       "x": 5979,
       "y": 3534,
@@ -5059,14 +5027,6 @@
       "y": 1427,
       "width": 26,
       "height": 13,
-      "flip": false
-    },
-    {
-      "src": "/pixi-art/decals/pebble-1.svg",
-      "x": 3536,
-      "y": 1960,
-      "width": 35,
-      "height": 22,
       "flip": false
     },
     {
@@ -5638,14 +5598,6 @@
       "flip": false
     },
     {
-      "src": "/pixi-art/decals/flower-dot-2.svg",
-      "x": 2838,
-      "y": 1881,
-      "width": 42,
-      "height": 29,
-      "flip": true
-    },
-    {
       "src": "/pixi-art/decals/sand-speck-2.svg",
       "x": 6238,
       "y": 3481,
@@ -5995,14 +5947,6 @@
       "y": 1351,
       "width": 26,
       "height": 13,
-      "flip": false
-    },
-    {
-      "src": "/pixi-art/decals/grass-tuft-1.svg",
-      "x": 3396,
-      "y": 1884,
-      "width": 70,
-      "height": 42,
       "flip": false
     },
     {
@@ -6578,14 +6522,6 @@
       "x": 1789,
       "y": 4057,
       "width": 32,
-      "height": 29,
-      "flip": true
-    },
-    {
-      "src": "/pixi-art/decals/flower-dot-2.svg",
-      "x": 5189,
-      "y": 1390,
-      "width": 42,
       "height": 29,
       "flip": true
     },
@@ -7838,14 +7774,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/pebble-1.svg",
-      "x": 4562,
-      "y": 1680,
-      "width": 35,
-      "height": 22,
-      "flip": true
-    },
-    {
       "src": "/pixi-art/decals/flower-dot-2.svg",
       "x": 2862,
       "y": 3280,
@@ -7883,14 +7811,6 @@
       "y": 4524,
       "width": 70,
       "height": 42,
-      "flip": true
-    },
-    {
-      "src": "/pixi-art/decals/flower-dot-2.svg",
-      "x": 2649,
-      "y": 1858,
-      "width": 42,
-      "height": 29,
       "flip": true
     },
     {
@@ -7971,14 +7891,6 @@
       "y": 4050,
       "width": 90,
       "height": 38,
-      "flip": true
-    },
-    {
-      "src": "/pixi-art/decals/flower-dot-1.svg",
-      "x": 2809,
-      "y": 1383,
-      "width": 32,
-      "height": 29,
       "flip": true
     },
     {
@@ -9206,14 +9118,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/grass-tuft-3.svg",
-      "x": 2847,
-      "y": 1281,
-      "width": 59,
-      "height": 35,
-      "flip": true
-    },
-    {
       "src": "/pixi-art/decals/grass-tuft-2.svg",
       "x": 5442,
       "y": 3302,
@@ -9427,14 +9331,6 @@
       "y": 3348,
       "width": 55,
       "height": 31,
-      "flip": true
-    },
-    {
-      "src": "/pixi-art/decals/grass-tuft-1.svg",
-      "x": 5182,
-      "y": 1378,
-      "width": 57,
-      "height": 33,
       "flip": true
     },
     {
@@ -11334,14 +11230,6 @@
       "flip": true
     },
     {
-      "src": "/pixi-art/decals/grass-tuft-1.svg",
-      "x": 2816,
-      "y": 1379,
-      "width": 56,
-      "height": 32,
-      "flip": false
-    },
-    {
       "src": "/pixi-art/decals/grass-tuft-2.svg",
       "x": 1450,
       "y": 2101,
@@ -12981,7 +12869,7 @@
       "name": "String lights",
       "src": "centre/lights-back.svg",
       "x": 3688,
-      "y": 2426,
+      "y": 2300,
       "width": 704,
       "height": 245,
       "anchor": {
@@ -12991,7 +12879,7 @@
       "scale": 1,
       "flip": false,
       "zone": "plaza",
-      "sortY": 2426,
+      "sortY": 2300,
       "shadow": false
     },
     {
@@ -12999,7 +12887,7 @@
       "name": "String lights",
       "src": "centre/lights-west.svg",
       "x": 3549,
-      "y": 2778,
+      "y": 2652,
       "width": 220,
       "height": 597,
       "anchor": {
@@ -13009,7 +12897,7 @@
       "scale": 1,
       "flip": false,
       "zone": "plaza",
-      "sortY": 2778,
+      "sortY": 2652,
       "shadow": false
     },
     {
@@ -13017,7 +12905,7 @@
       "name": "String lights",
       "src": "centre/lights-east.svg",
       "x": 4451,
-      "y": 2778,
+      "y": 2652,
       "width": 220,
       "height": 597,
       "anchor": {
@@ -13027,7 +12915,7 @@
       "scale": 1,
       "flip": false,
       "zone": "plaza",
-      "sortY": 2778,
+      "sortY": 2652,
       "shadow": false
     },
     {
@@ -15103,8 +14991,8 @@
       "id": "bush-2-152",
       "name": "Green bush",
       "src": "/pixi-art/plants/bush-2.svg",
-      "x": 4460,
-      "y": 2334,
+      "x": 4745,
+      "y": 2455,
       "width": 168,
       "height": 110,
       "anchor": {
@@ -15407,8 +15295,8 @@
       "id": "bush-2-171",
       "name": "Green bush",
       "src": "/pixi-art/plants/bush-2.svg",
-      "x": 4670,
-      "y": 1717,
+      "x": 4790,
+      "y": 1812,
       "width": 168,
       "height": 110,
       "anchor": {
@@ -16735,8 +16623,8 @@
       "id": "flower-3-254",
       "name": "Flower",
       "src": "/pixi-art/plants/flower-3.svg",
-      "x": 4542,
-      "y": 1587,
+      "x": 4478,
+      "y": 1536,
       "width": 44,
       "height": 36,
       "anchor": {
@@ -19103,8 +18991,8 @@
       "id": "polish-border-plaza-20",
       "name": "Flower border",
       "src": "/pixi-art/plants/flower-2.svg",
-      "x": 3567,
-      "y": 2064,
+      "x": 3455,
+      "y": 2010,
       "width": 65,
       "height": 49,
       "scale": 1,
@@ -19183,8 +19071,8 @@
       "id": "polish-border-activity-1-11",
       "name": "Flower border",
       "src": "/pixi-art/plants/flower-2.svg",
-      "x": 3532,
-      "y": 2004,
+      "x": 3258,
+      "y": 2502,
       "width": 65,
       "height": 49,
       "scale": 1,
@@ -20541,183 +20429,111 @@
     },
     {
       "id": "ten-arc-campfire-1",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-campfire-1.svg",
-      "x": 3296.534179754108,
-      "y": 2454.492853727651,
-      "width": 123,
-      "height": 214,
+      "name": "Bench",
+      "src": "detail/bench-lavender.svg",
+      "width": 614,
+      "height": 448,
       "anchor": {
-        "x": 0.4758876402773025,
-        "y": 0.6191254847086495
+        "x": 0.5,
+        "y": 0.99
       },
-      "scale": 1,
+      "scale": 0.3013,
+      "x": 3394,
+      "y": 2494,
       "flip": false,
       "zone": "campfire-rim",
       "wind": false,
-      "sortY": 2454.492853727651
+      "sortY": 2494
     },
     {
       "id": "ten-arc-campfire-2",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-campfire-2.svg",
-      "x": 4586,
-      "y": 2427,
-      "width": 132,
-      "height": 213,
+      "name": "Bench",
+      "src": "detail/bench-lavender.svg",
+      "width": 614,
+      "height": 448,
       "anchor": {
-        "x": 0.5213999075582582,
-        "y": 0.6223051193467103
+        "x": 0.5,
+        "y": 0.99
       },
-      "scale": 1,
-      "flip": false,
+      "scale": 0.3013,
+      "x": 4606,
+      "y": 2494,
+      "flip": true,
       "zone": "campfire-rim",
       "wind": false,
-      "sortY": 2426.5509904208493
-    },
-    {
-      "id": "ten-arc-campfire-3",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-campfire-3.svg",
-      "x": 4552.899750155181,
-      "y": 3021.267355451539,
-      "width": 189,
-      "height": 204,
-      "anchor": {
-        "x": 0.5074060854771493,
-        "y": 0.6238595855467601
-      },
-      "scale": 1,
-      "flip": false,
-      "zone": "campfire-rim",
-      "wind": false,
-      "sortY": 3021.267355451539
-    },
-    {
-      "id": "ten-arc-campfire-4",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-campfire-4.svg",
-      "x": 3447.100249844819,
-      "y": 3021.267355451539,
-      "width": 189,
-      "height": 204,
-      "anchor": {
-        "x": 0.49259391452285073,
-        "y": 0.6238595855467601
-      },
-      "scale": 1,
-      "flip": false,
-      "zone": "campfire-rim",
-      "wind": false,
-      "sortY": 3021.267355451539
+      "sortY": 2494
     },
     {
       "id": "bench-lavender-28",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-member-1.svg",
-      "x": 1470.7219320256247,
-      "y": 2984.636703563331,
-      "width": 180,
-      "height": 188,
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "width": 520,
+      "height": 300,
       "anchor": {
-        "x": 0.48734406680902614,
-        "y": 0.6363654444858039
+        "x": 0.5,
+        "y": 1
       },
-      "scale": 1,
+      "scale": 0.4,
+      "x": 1535,
+      "y": 2996,
       "flip": false,
       "zone": "member-rim",
       "wind": false,
-      "sortY": 2984.636703563331
+      "sortY": 2996
     },
     {
       "id": "bench-lavender-29",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-member-2.svg",
-      "x": 2169.2780679743755,
-      "y": 2984.636703563331,
-      "width": 180,
-      "height": 188,
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "width": 520,
+      "height": 300,
       "anchor": {
-        "x": 0.5126559331909751,
-        "y": 0.6363654444858039
+        "x": 0.5,
+        "y": 1
       },
-      "scale": 1,
-      "flip": false,
+      "scale": 0.4,
+      "x": 2100,
+      "y": 2996,
+      "flip": true,
       "zone": "member-rim",
       "wind": false,
-      "sortY": 2984.636703563331
+      "sortY": 2996
     },
     {
       "id": "ten-arc-game-1",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-game-1.svg",
-      "x": 5994.795428576274,
-      "y": 2392.2538695480453,
-      "width": 215,
-      "height": 138,
+      "name": "Bench",
+      "src": "detail/bench-lavender.svg",
+      "width": 614,
+      "height": 448,
       "anchor": {
-        "x": 0.49207176081988085,
-        "y": 0.6540135474496033
+        "x": 0.5,
+        "y": 0.99
       },
-      "scale": 1,
+      "scale": 0.3013,
+      "x": 5795,
+      "y": 2380,
       "flip": false,
       "zone": "game-rim",
       "wind": false,
-      "sortY": 2392.2538695480453
-    },
-    {
-      "id": "polish-bench-1",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-game-2.svg",
-      "x": 6147.947915306606,
-      "y": 2946.660835690369,
-      "width": 193,
-      "height": 169,
-      "anchor": {
-        "x": 0.5075021518476988,
-        "y": 0.6547978443217095
-      },
-      "scale": 1,
-      "flip": false,
-      "zone": "game-rim",
-      "wind": false,
-      "sortY": 2946.660835690369
-    },
-    {
-      "id": "ten-arc-voice-1",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-voice-1.svg",
-      "x": 3792.110606331155,
-      "y": 3622.50803509936,
-      "width": 134,
-      "height": 153,
-      "anchor": {
-        "x": 0.5082881069489175,
-        "y": 0.6634512097997376
-      },
-      "scale": 1,
-      "flip": false,
-      "zone": "voice-rim",
-      "wind": false,
-      "sortY": 3622.50803509936
+      "sortY": 2380
     },
     {
       "id": "ten-arc-voice-2",
-      "name": "Curved wooden bench",
-      "src": "detail/ten-arc-voice-2.svg",
-      "x": 4207.889393668845,
-      "y": 3622.50803509936,
-      "width": 134,
-      "height": 153,
+      "name": "Bench",
+      "src": "detail/bench-lavender.svg",
+      "width": 614,
+      "height": 448,
       "anchor": {
-        "x": 0.49171189305107915,
-        "y": 0.6634512097997376
+        "x": 0.5,
+        "y": 0.99
       },
-      "scale": 1,
-      "flip": false,
+      "scale": 0.3013,
+      "x": 4176,
+      "y": 3498,
+      "flip": true,
       "zone": "voice-rim",
       "wind": false,
-      "sortY": 3622.50803509936
+      "sortY": 3498
     },
     {
       "id": "ten-root-bush-0",
@@ -177845,6 +177661,202 @@
       "shadow": false,
       "x": 4140,
       "y": 3170
+    },
+    {
+      "id": "campfire-pit",
+      "name": "Campfire stone pit",
+      "src": "firepit/campfire-pit.svg",
+      "x": 4000,
+      "y": 2803,
+      "width": 760,
+      "height": 650,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.75,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2803,
+      "wind": false,
+      "shadow": false
+    },
+    {
+      "id": "fire-flame",
+      "name": "Campfire flame",
+      "src": "firepit/campfire-flame.svg",
+      "x": 4000,
+      "y": 2803.1,
+      "width": 420,
+      "height": 560,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.388333
+      },
+      "scale": 0.75,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2803.1,
+      "wind": false,
+      "shadow": false,
+      "centrePiece": {
+        "id": "fire-flame",
+        "animate": {
+          "kind": "fire"
+        }
+      }
+    },
+    {
+      "id": "campfire-logs",
+      "name": "Campfire logs",
+      "src": "firepit/campfire-logs.svg",
+      "x": 4000,
+      "y": 2803.2,
+      "width": 760,
+      "height": 650,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.00041
+      },
+      "scale": 0.75,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2803.2,
+      "wind": false,
+      "shadow": false
+    },
+    {
+      "id": "fire-flame-front",
+      "name": "Campfire front flame",
+      "src": "firepit/campfire-flame.svg",
+      "x": 4004,
+      "y": 2803.3,
+      "width": 420,
+      "height": 560,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.675446
+      },
+      "scale": 0.4,
+      "flip": true,
+      "zone": "plaza",
+      "sortY": 2803.3,
+      "wind": false,
+      "shadow": false,
+      "centrePiece": {
+        "id": "fire-flame-front",
+        "animate": {
+          "kind": "fire"
+        }
+      }
+    },
+    {
+      "id": "campfire-log-northwest",
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "x": 3722,
+      "y": 2474,
+      "width": 520,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.4,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2474,
+      "wind": false
+    },
+    {
+      "id": "campfire-log-northeast",
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "x": 4278,
+      "y": 2474,
+      "width": 520,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.4,
+      "flip": true,
+      "zone": "plaza",
+      "sortY": 2474,
+      "wind": false
+    },
+    {
+      "id": "campfire-log-west",
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "x": 3556,
+      "y": 2794,
+      "width": 520,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.4,
+      "flip": true,
+      "zone": "plaza",
+      "sortY": 2794,
+      "wind": false
+    },
+    {
+      "id": "campfire-log-east",
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "x": 4444,
+      "y": 2794,
+      "width": 520,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.4,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2794,
+      "wind": false
+    },
+    {
+      "id": "campfire-log-south",
+      "name": "Log seat",
+      "src": "firepit/log-seat-front.svg",
+      "x": 3800,
+      "y": 2950,
+      "width": 520,
+      "height": 300,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.4,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2950,
+      "wind": false
+    },
+    {
+      "id": "marshmallow-rack",
+      "name": "Marshmallow stand",
+      "src": "firepit/marshmallow-rack.svg",
+      "x": 4278,
+      "y": 2928,
+      "width": 220,
+      "height": 340,
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      },
+      "scale": 0.42,
+      "flip": false,
+      "zone": "plaza",
+      "sortY": 2928,
+      "wind": false
     }
   ],
   "paletteVersion": 3,

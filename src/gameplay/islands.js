@@ -260,10 +260,30 @@ export function retireBoat(boats,boat,landing=null,islandId=null) {
   fillMoorings(boats,islandId);
 }
 
+// Some walkable scraps of shore are walled in: a Ducky set down there could only sail off again. Real ground is at least
+// 64 squares of 16 px, more than any of them, and is found within that many looks.
+const grounds=new WeakMap();
+export function openGround(nav,x,y) {
+  if (!grounds.has(nav)) grounds.set(nav,new Map());
+  const known=grounds.get(nav),key=`${Math.round(x)},${Math.round(y)}`;
+  if (known.has(key)) return known.get(key);
+  const seen=new Set(['0,0']),queue=[[0,0]];
+  for (let i=0;i<queue.length && queue.length<64;i++) {
+    const [a,b]=queue[i];
+    for (const [c,d] of [[a+1,b],[a-1,b],[a,b+1],[a,b-1]]) {
+      if (seen.has(`${c},${d}`)) continue;
+      seen.add(`${c},${d}`);
+      if (nav.clearLine([x+a*16,y+b*16],[x+c*16,y+d*16])) queue.push([c,d]);
+    }
+  }
+  if (known.size>4096) known.clear();
+  known.set(key,queue.length>=64);
+  return queue.length>=64;
+}
 const shoreFor=(x,y,nav,reach=280,map=null) => {
   const approach=map?.id==='library'&&map.world.boardingApproaches?.find(a=>Math.hypot(x-a.boat[0],y-a.boat[1])<8&&Math.hypot(x-a.point[0],y-a.point[1])<=reach&&nav.walkable(...a.point));
   if(approach)return {x:approach.point[0],y:approach.point[1]};
-  const p=nav.nearest(x,y,reach);
+  const p=nav.nearest(x,y,reach,map ? (px,py) => openGround(nav,px,py) : undefined);
   if (!p) return null;
   const [rx,ry]=p.map(Math.round);
   return nav.walkable(rx,ry) ? {x:rx,y:ry} : {x:p[0],y:p[1]};
@@ -276,7 +296,7 @@ export function landingSpot(actor,nav=null,reach=420,target=null) {
       best={islandId,offset:{x:at.x-shore.x,y:at.y-shore.y},...shore,d,...extra};
     }
   };
-  const findShore=(p,walk,map)=>target ? (walk.walkable(p.x,p.y) ? p : null) : shoreFor(p.x,p.y,walk,reach,map);
+  const findShore=(p,walk,map)=>target ? (walk.walkable(p.x,p.y) && (!map || openGround(walk,p.x,p.y)) ? p : null) : shoreFor(p.x,p.y,walk,reach,map);
   for (const island of WORLD_ISLANDS) {
     if(!islandMapReady(island.id))continue;
     const map=mapOf(island.id),p=unplaceRigid(actor.islandId,island.id,target ?? actor),lx=p.x,ly=p.y;

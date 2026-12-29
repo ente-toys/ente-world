@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {prepareLakeJunctions} from './lake-junctions.mjs';
+import {ICE,LIP,SNOW,doorSnowMarkup,edgeMarkup,iceMarkup,lakeMarkup,snowMarkup} from './snowfield.mjs';
 const stripGroup=(text,id)=>{
  const start=text.indexOf(`<g id="${id}"`);if(start<0)return text;
  const tags=/<\/?g\b[^>]*>/g;tags.lastIndex=start;let depth=0,m;
@@ -9,26 +10,34 @@ const stripGroup=(text,id)=>{
 };
 const round=n=>Math.round(n*100)/100;
 const body=text=>text.slice(text.indexOf('>')+1,text.lastIndexOf('</svg>'));
-export function groundArtwork(root,art,world,clusters,lakeFiles){
+export function groundArtwork(root,art,world,clusters,lakeFiles,feet=[]){
  let terrain=readFileSync(path.join(root,'public/pixi-art/themes/snow',art.ground.vector),'utf8');
- terrain=stripGroup(stripGroup(stripGroup(terrain,'snow-lip'),'snow-grain'),'lake-landings');
+ for(const id of ['snow-edge','snow-lip','snow-grain','door-snow','lake-landings','ice-marks'])terrain=stripGroup(terrain,id);
+ terrain=terrain.replace(/(<polygon points="[^"]+" fill=")#[0-9a-f]{6}(" stroke="#d5c9f2")/,`$1${SNOW.base}$2`);
  const prepared=prepareLakeJunctions(terrain,world);terrain=prepared.terrain;
  const rink=art.flats.find(p=>p.id==='rink'),file=path.join('public/pixi-art/themes/snow',rink.src);
  const source=lakeFiles.get(file);
  const originalX=rink.x+30,originalY=rink.y+30,ice=world.iceland2.rink,pad=30;
- const decoration=source.slice(source.indexOf('<path id="light-ice-swirls"'),source.lastIndexOf('</svg>'));
+ const decoration=source.slice(source.indexOf('<g id="lake-carving"'),source.lastIndexOf('</svg>'));
  const x=round(ice.x-pad),y=round(ice.y-pad),width=round(ice.width+pad*2),height=round(ice.height+pad*2);
- const lakeShell=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}"><title>Frozen lake with open flared path mouths</title><path id="shore-snow" d="${prepared.unionD}" fill="#a6deec" stroke="#eef3f9" stroke-width="24" stroke-linejoin="round"/><path id="shore-shadow" d="${prepared.unionD}" fill="#a6deec" stroke="#d4dfec" stroke-width="4" stroke-linejoin="round"/><path id="lake-ice" d="${prepared.unionD}" fill="#a6deec"/><g transform="translate(${originalX} ${originalY})">${decoration}</g></svg>\n`;
+ const bank=(color,out,id='')=>`<path${id} d="${prepared.unionD}" fill="${ICE.body}" stroke="${color}" stroke-width="${out*2}" stroke-linejoin="round"/>`;
+ const lakeShell=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} ${y} ${width} ${height}"><title>Frozen lake with open flared path mouths</title>${LIP.map(([color,out],i)=>bank(color,out,` id="${['shore-edge','shore-snow','shore-shadow'][i]}"`)).join('')}<path id="lake-ice" d="${prepared.unionD}" fill="${ICE.body}"/><g transform="translate(${world.iceland2.rink.heart[0]-550} ${world.iceland2.rink.heart[1]-355})">${lakeMarkup()}</g><g transform="translate(${originalX} ${originalY})">${decoration}</g></svg>\n`;
  lakeFiles.set(file,lakeShell);Object.assign(rink,{x,y,width,height});
  const paths=[...terrain.matchAll(/<path\b[^>]*stroke="#a6deec"[^>]*\/>/g)].map(m=>m[0]);
  if(paths.length!==world.iceland2.routes.length)throw Error('Expected every route without retired gate stubs');
  const widen=(p,color,extra)=>p.replace('#a6deec',color).replace(/stroke-width="([\d.]+)"/,(_,w)=>`stroke-width="${+w+extra}"`);
- const junction=(color,extra=0)=>`<path data-junction-union="true" d="${prepared.unionD}" fill="${color}"${extra?` stroke="${color}" stroke-width="${extra*2}" stroke-linejoin="round"`:''}/>`;
- const lip=`<g id="snow-lip" data-routes="${world.iceland2.routes.map(r=>r.id).join(' ')}">`+
-  paths.map(p=>widen(p,'#eef3f9',24)).join('')+junction('#eef3f9',12)+paths.map(p=>widen(p,'#d4dfec',4)).join('')+junction('#d4dfec',2)+'</g>';
+ const junction=(color,out=0)=>`<use data-junction-union="true" href="#lake-union" fill="${color}"${out?` stroke="${color}" stroke-width="${out*2}" stroke-linejoin="round"`:''}/>`;
+ const lip=`<g id="snow-lip" data-routes="${world.iceland2.routes.map(r=>r.id).join(' ')}"><defs><path id="lake-union" d="${prepared.unionD}"/></defs>`+
+  LIP.map(([color,out])=>paths.map(p=>widen(p,color,out*2)).join('')+junction(color,out)).join('')+'</g>';
  terrain=terrain.replace(paths[0],lip+paths[0]);
- terrain=terrain.replace(paths.at(-1),paths.at(-1)+`<g id="lake-landings">${junction('#a6deec')}</g>`);
- const marks=()=>'<g id="snow-grain"></g>';
+ terrain=terrain.replace(paths.at(-1),paths.at(-1)+`<g id="lake-landings">${junction(ICE.body)}</g>`+iceMarkup(world));
+ // qa/iceland2-fix4 pins the courts' own mauve, which only looked like snow while the ground was white. Lay clean snow over it.
+ const courts=[...terrain.matchAll(/<path d="M(\S+) (\S+?)Q[^"]+" data-door-court="[^"]+"[^>]*\/>/g)],last=courts.at(-1)[0];
+ terrain=terrain.replace(last,last+doorSnowMarkup(courts.map(([,x,y])=>[+x,+y])));
+ const coast=terrain.match(/<polygon points="([^"]+)" fill="[^"]+" stroke="#d5c9f2"/)[1];
+ // qa/iceland2-fix1 pins the coast's lilac line too: the white rim goes over it.
+ terrain=terrain.replace(/(<polygon points="[^"]+" fill="[^"]+" stroke="#d5c9f2"[^>]*\/>)/,(m)=>m+edgeMarkup(coast));
+ const marks=()=>`<g id="snow-grain">${snowMarkup(feet)}</g>`;
  const insertion=terrain.indexOf('<g clip-path="url(#snow-coast)">')+'<g clip-path="url(#snow-coast)">'.length;
  const shell=terrain.slice(0,insertion)+'GROUND_CLUSTERS'+terrain.slice(insertion);
  const full=shell.replace('GROUND_CLUSTERS',marks([]));
@@ -38,7 +47,7 @@ export function groundArtwork(root,art,world,clusters,lakeFiles){
   files.set(path.join('public/pixi-art/themes/snow',t.src),svg);
  }
  files.set('public/pixi-art/globe/snow-ground.svg',full.replace(/width="[^"]+" height="[^"]+"/,`width="1024" height="${1024*world.height/world.width}"`));
- return {files,landings:prepared.landings,paths:paths.slice(0,world.iceland2.routes.length).map((p,i)=>({route:world.iceland2.routes[i].id,d:p.match(/\bd="([^"]+)"/)[1],width:world.iceland2.routes[i].width,sides:[-1,1],band:12,shadow:2}))};
+ return {files,landings:prepared.landings,paths:paths.slice(0,world.iceland2.routes.length).map((p,i)=>({route:world.iceland2.routes[i].id,d:p.match(/\bd="([^"]+)"/)[1],width:world.iceland2.routes[i].width,sides:[-1,1],band:LIP[1][1]-LIP[2][1],shadow:LIP[2][1]}))};
 }
 export function streamArtwork(root,art,files){
  const cache=new Map();

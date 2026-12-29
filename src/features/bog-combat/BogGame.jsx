@@ -62,7 +62,7 @@ export default function BogGame({engine,team,name='Ducky',profile,accountId,navi
       <small>You · Team {mine==='karma'?'Karma':'Evil'}</small>
       <b>{self?.stats.tags??0} splats · {self?.stats.score??0} pts</b>
     </div>
-    <button className="bog-hud-leave" onClick={()=>{if(layer.current)layer.current.leave();else leave.current(null);}}>{returnLabel}</button>
+    <button className="bog-hud-leave ui-btn" onClick={()=>{if(layer.current)layer.current.leave();else leave.current(null);}}>{returnLabel}</button>
     <div className="bog-hud-bottom">
       {self&&<BogTutorial identity={accountId??profile??'local'} self={self} engine={engine}/>}
       <div className="bog-hud-card bog-hud-bar">
@@ -83,7 +83,7 @@ export default function BogGame({engine,team,name='Ducky',profile,accountId,navi
     {(waiting||status==='disconnected')&&<div className={`bog-connection${waiting?' bog-connection--wait':''}`} key={status}>
       <div className="bog-connection-content" role={waiting?'status':'alertdialog'} aria-live="polite" aria-label={waiting?connectionText:'Disconnected from the bog'}>
         <div className="arrival-loader" aria-hidden="true" dangerouslySetInnerHTML={{__html:loader||''}}/>
-        {waiting?!loader&&<p>{connectionText}</p>:<><p>{error||'Disconnected from the bog. Try reconnecting.'}</p><button onClick={()=>setAttempt(n=>n+1)}>Reconnect</button></>}
+        {waiting?!loader&&<p>{connectionText}</p>:<><p>{error||'Disconnected from the bog. Try reconnecting.'}</p><button className="ui-btn ui-btn--main" onClick={()=>setAttempt(n=>n+1)}>Reconnect</button></>}
       </div>
     </div>}
   </aside>;

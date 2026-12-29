@@ -17,7 +17,7 @@ test('Pagepond approved hamlets use vector pieces, centre-sized houses and bound
   const buildings=art.props.filter(p=>p.hamlet===h&&p.kind==='building'),houses=buildings.filter(p=>/cottage/.test(p.blueprintId)),house=Math.max(...houses.map(p=>p.width));
   assert(houses.length>=3,h+' houses');assert(house>=320&&house<=400,h+' centre scale');
   for(const p of buildings){assert(p.width<=house*1.15+.01,p.id+' workplace size');assert(p.shadow,p.id+' contact shadow');assert(p.footprint?.poly?.length>=3,p.id+' footprint');assert(world.obstacles.some(o=>o.name===p.id),p.id+' walk blocker');}
-  for(const p of art.props.filter(p=>p.hamlet===h&&/tree|bush/.test(p.kind)))assert(originals.has(p.src),p.id+' original tree art');
+  for(const p of art.props.filter(p=>p.hamlet===h&&/tree|bush/.test(p.kind)))assert(originals.has(p.src)||p.kind==='tree'&&p.src==='own/pagepond-tree.svg',p.id+' original tree art, or the island own tree');
  }
  for(const h of Object.keys(plan.sites))for(const f of fs.readdirSync('public/pixi-art/themes/library/hamlets/'+h)){assert(f.endsWith('.svg'),f+' vectors only');const svg=fs.readFileSync('public/pixi-art/themes/library/hamlets/'+h+'/'+f,'utf8');assert(!/<image\b|data:|<(?:linear|radial)Gradient\b/.test(svg),f+' no raster or gradients');}
  assert.deepEqual(world.obstacles,walk.obstacles);assert.deepEqual(world.water,walk.water);assert.deepEqual(world.coast,walk.coast);

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="340" viewBox="-2 -8 114 340">
+<g stroke="#39472d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="flower">
+<g fill="#f4bf3e">
+<path d="M-12-17C-25-39-18-48-8-45Q2-48 9-31L10-17Z"/>
+<path d="M8-20C11-44 23-48 29-38Q39-33 29-13L19-5Z"/>
+<path d="M20-10C42-25 49-15 44-6Q49 6 25 12L15 9Z"/>
+<path d="M21 7C45 15 43 28 32 28Q26 40 9 23L7 13Z"/>
+<path d="M9 19C20 40 10 46 2 40Q-10 44-14 22L-8 13Z"/>
+<path d="M-9 19C-25 37-36 32-33 21Q-42 13-21 2L-12 3Z"/>
+<path d="M-20 7C-43 8-49-4-39-10Q-38-23-17-17L-11-7Z"/>
+<path d="M-20-12C-35-30-30-40-19-35Q-8-42 0-19L-6-10Z"/>
+</g>
+<path d="M-11-27Q-20-42-10-40L-3-27M17-26Q22-39 26-34L23-24M-30-9Q-39-9-35-13L-26-13" fill="none" stroke="#ffe794" stroke-width="5"/>
+<ellipse rx="23" ry="22" fill="#b47b37"/>
+<path d="M-20 5Q-4 21 21 2C18 27-15 32-20 5Z" fill="#8e5e30" stroke="none"/>
+<path d="M-14-9Q-9-17 3-15" fill="none" stroke="#e0ae61" stroke-width="5"/>
+<g fill="#39472d" stroke="none"><ellipse cx="-8" cy="1" rx="2" ry="2.6"/><ellipse cx="2" cy="5" rx="2" ry="2.6"/><ellipse cx="10" cy="-3" rx="2" ry="2.6"/><ellipse cx="-2" cy="-6" rx="2" ry="2.6"/></g>
+</g></defs>
+<!-- Living stem, flared planted foot -->
+<path d="M50 113C43 160 49 204 47 247L43 303L31 322Q51 336 80 325L68 303C60 245 72 197 63 152L65 110Z" fill="#79a447"/>
+<path d="M60 122C59 177 64 211 58 254Q55 299 67 323L78 325L68 303C60 245 72 197 63 152Z" fill="#547f3d" stroke="none"/>
+<path d="M52 137Q48 172 54 198M51 259L49 296" fill="none" stroke="#b4ce6c" stroke-width="5"/>
+<path d="M53 226C20 233 5 209 4 190C28 188 51 195 53 226Z" fill="#79a447"/>
+<path d="M12 198Q28 219 52 226Q25 231 12 198Z" fill="#547f3d" stroke="none"/>
+<path d="M53 226L21 204" fill="none" stroke-width="2.5"/>
+<path d="M64 187C57 159 79 139 104 137C107 165 92 184 64 187Z" fill="#79a447"/>
+<path d="M64 187Q83 174 98 147C101 171 83 186 64 187Z" fill="#547f3d" stroke="none"/>
+<path d="M65 185L89 156" fill="none" stroke-width="2.5"/>
+<path d="M53 284C31 285 18 270 18 253C39 252 53 264 53 284Z" fill="#79a447"/>
+<path d="M27 262L50 282" fill="none" stroke-width="2.5"/>
+<use href="#flower" transform="translate(54 50) scale(1.08)"/>
+<path d="M31 209L28 201M78 162L86 154M31 267L28 259" fill="none" stroke="#b4ce6c" stroke-width="4"/>
+<!-- Flower cradles a warm glass lantern -->
+<path d="M39 53Q38 34 54 34Q69 34 70 53" fill="none" stroke-width="5"/>
+<path d="M32 67Q54 77 77 67L74 110Q54 122 34 110Z" fill="#f5d489"/>
+<path d="M62 74L75 70L73 109L62 114Z" fill="#d8a14d" stroke="none"/>
+<path d="M40 77L40 102Q45 105 48 104L48 79Z" fill="#fff0bc" stroke="none"/>
+<path d="M45 107L45 100L49 95L52 100L52 109Z" fill="#fff0bc" stroke="none"/>
+<path d="M68 78L68 102" stroke="#f5d489" fill="none" stroke-width="3"/>
+<path d="M54 77L54 114" fill="none" stroke-width="3"/>
+<path d="M28 65Q33 57 38 53Q54 45 71 53L81 66Q55 80 28 65Z" fill="#d8a14d"/>
+<path d="M33 62Q53 69 75 62" stroke="#ffe29a" fill="none" stroke-width="4"/>
+<path d="M31 108Q52 118 76 108L76 118Q54 131 31 118Z" fill="#d8a14d"/>
+<path d="M44 246Q52 251 60 246M49 133Q55 136 62 132" fill="none" stroke="#547f3d" stroke-width="3"/>
+<path d="M35 113Q52 121 72 114" fill="none" stroke="#ffe29a" stroke-width="3"/>
+<path d="M30 321Q51 330 78 322" fill="none" stroke="#b4ce6c" stroke-width="4"/>
+
+</g>
+</svg>

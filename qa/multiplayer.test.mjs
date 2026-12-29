@@ -635,7 +635,8 @@ test('two GitHub sessions and a guest share server-owned movement, emotes and pr
     await eventually(() => progress(guest.duck(id)) > 25);
     await eventually(() => a.duck()?.action === 0);
     const stopped = guest.duck(id);
-    assert.ok(progress(stopped) <= 100,'stale input must stop at the allowed speed');
+    // 245 px a second for the 800 ms a key counts as held after it was last sent, and a tick or two
+    assert.ok(progress(stopped) <= 220,'stale input must stop at the allowed speed');
     assert.ok(nav.walkable(stopped.x,stopped.y));
 
     const [tx,ty] = nav.nearest(spawn.x,spawn.y+150);
@@ -799,8 +800,7 @@ test('boats board once, cross authoritatively, isolate islands and survive recon
     await eventually(() => captain.duck()?.mode==='sailing');
     captain.close();
     await eventually(() => !watch.duck(id));
-    const held=watch.snapshot.boats.find(boat => boat.id===localBoat);
-    assert.equal(held.occupant,id);
+    await eventually(() => !watch.snapshot.boats.some(boat => boat.id===localBoat));   // kept for the rider, drawn for nobody
     const resumed=await socket(captainCookie,true,{resume:id});
     clients.push(resumed);
     await eventually(() => resumed.duck()?.mode==='sailing');

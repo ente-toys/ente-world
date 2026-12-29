@@ -15847,8 +15847,8 @@
    "id": "ice-duck-gallery-yard-woodpile-3",
    "name": "ice-duck-gallery-yard-woodpile-3",
    "src": "final/props/woodpile.svg",
-   "x": 8126.33,
-   "y": 4967.27,
+   "x": 8182,
+   "y": 4990,
    "width": 150,
    "height": 130.48,
    "resolution": 4,
@@ -15907,8 +15907,8 @@
    "id": "ice-duck-gallery-yard-bench-5",
    "name": "ice-duck-gallery-yard-bench-5",
    "src": "final/props/bench.svg",
-   "x": 8266.54,
-   "y": 5273.13,
+   "x": 8260,
+   "y": 5175,
    "width": 210,
    "height": 157.27,
    "resolution": 4,
@@ -23390,8 +23390,8 @@
    "id": "final-grove-13-tree-0",
    "name": "final-grove-13-tree-0",
    "src": "final/props/pine-medium.svg",
-   "x": 8993.05,
-   "y": 5254.93,
+   "x": 9440,
+   "y": 5205,
    "width": 230,
    "height": 316.49,
    "resolution": 4,
@@ -23609,8 +23609,8 @@
    "id": "final-grove-13-tree-3",
    "name": "final-grove-13-tree-3",
    "src": "final/props/pine-medium.svg",
-   "x": 8998.05,
-   "y": 5384.93,
+   "x": 9262,
+   "y": 5530,
    "width": 230,
    "height": 316.49,
    "resolution": 4,
@@ -23828,8 +23828,8 @@
    "id": "final-grove-14-tree-0",
    "name": "final-grove-14-tree-0",
    "src": "final/props/pine-small.svg",
-   "x": 8714.14,
-   "y": 5820.42,
+   "x": 9345,
+   "y": 5965,
    "width": 185,
    "height": 237.49,
    "resolution": 4,
@@ -24063,8 +24063,8 @@
    "id": "final-grove-14-tree-3",
    "name": "final-grove-14-tree-3",
    "src": "final/props/pine-small.svg",
-   "x": 8719.14,
-   "y": 5950.42,
+   "x": 9285,
+   "y": 6085,
    "width": 185,
    "height": 237.49,
    "resolution": 4,
@@ -24124,8 +24124,8 @@
    "id": "final-grove-14-tree-4",
    "name": "final-grove-14-tree-4",
    "src": "final/props/pine-large.svg",
-   "x": 8839.14,
-   "y": 5940.42,
+   "x": 9425,
+   "y": 6105,
    "width": 255,
    "height": 356.57,
    "resolution": 4,
@@ -31705,8 +31705,8 @@
    "id": "final-grove-extra-13-tree-1",
    "name": "final-grove-extra-13-tree-1",
    "src": "final/props/pine-large.svg",
-   "x": 8669.04,
-   "y": 5975.56,
+   "x": 9505,
+   "y": 5990,
    "width": 255,
    "height": 356.57,
    "resolution": 4,
@@ -40636,8 +40636,8 @@
    "id": "feedback-grove-13-tree-1-0",
    "name": "feedback-grove-13-tree-1-0",
    "src": "final/props/pine-medium.svg",
-   "x": 8723.05,
-   "y": 5214.93,
+   "x": 9455,
+   "y": 5370,
    "width": 230,
    "height": 316.49,
    "resolution": 4,
@@ -42554,8 +42554,8 @@
    "id": "feedback-grove-extra-13-tree-13-0",
    "name": "feedback-grove-extra-13-tree-13-0",
    "src": "final/props/pine-large.svg",
-   "x": 8474.68,
-   "y": 6004.2,
+   "x": 9120,
+   "y": 6060,
    "width": 255,
    "height": 356.57,
    "resolution": 4,
@@ -45102,8 +45102,8 @@
    "id": "feedback-grove-13-tree-1-1",
    "name": "feedback-grove-13-tree-1-1",
    "src": "final/props/pine-large.svg",
-   "x": 8632.2,
-   "y": 5199.98,
+   "x": 9330,
+   "y": 5255,
    "width": 255,
    "height": 356.57,
    "resolution": 4,
@@ -49400,8 +49400,8 @@
    "id": "feedback-grove-13-tree-1-2",
    "name": "feedback-grove-13-tree-1-2",
    "src": "final/props/pine-small.svg",
-   "x": 8541.35,
-   "y": 5185.03,
+   "x": 9345,
+   "y": 5410,
    "width": 185,
    "height": 237.49,
    "resolution": 4,
@@ -53680,8 +53680,8 @@
    "id": "feedback-grove-13-tree-9-3",
    "name": "feedback-grove-13-tree-9-3",
    "src": "final/props/pine-medium.svg",
-   "x": 8661.75,
-   "y": 5085.58,
+   "x": 9345,
+   "y": 5120,
    "width": 230,
    "height": 316.49,
    "resolution": 4,
@@ -55518,8 +55518,8 @@
    "id": "feedback-grove-extra-13-tree-13-3",
    "name": "feedback-grove-extra-13-tree-13-3",
    "src": "final/props/pine-medium.svg",
-   "x": 8288.38,
-   "y": 5924.85,
+   "x": 8175,
+   "y": 6432,
    "width": 230,
    "height": 316.49,
    "resolution": 4,
@@ -59241,8 +59241,8 @@
    "id": "lake-rock-6640",
    "name": "rock-2",
    "src": "final/rink/rock-2.svg",
-   "x": 6640,
-   "y": 5445,
+   "x": 6516,
+   "y": 5448,
    "width": 105,
    "height": 67.5,
    "finalKind": "lake",
@@ -59353,8 +59353,8 @@
    "id": "lake-rock-7420",
    "name": "rock-3",
    "src": "final/rink/rock-3.svg",
-   "x": 7422.35,
-   "y": 5507.85,
+   "x": 6478,
+   "y": 5492,
    "width": 85,
    "height": 54.64,
    "finalKind": "lake",
@@ -59465,8 +59465,8 @@
    "id": "lake-bench-skates",
    "name": "bench-skates",
    "src": "final/rink/bench-skates.svg",
-   "x": 7360,
-   "y": 5535,
+   "x": 7664,
+   "y": 5252,
    "width": 265,
    "height": 194.9,
    "finalKind": "lake",
@@ -59538,8 +59538,8 @@
    "id": "lake-lantern-post",
    "name": "lantern-post",
    "src": "final/rink/lantern-post.svg",
-   "x": 7550,
-   "y": 5440,
+   "x": 6130,
+   "y": 5366,
    "width": 120,
    "height": 195,
    "finalKind": "lake",
@@ -64554,6 +64554,2209 @@
    "shadow": false,
    "x": 7510,
    "y": 5920
+  },
+  {
+   "id": "ice-palace",
+   "name": "ice-palace",
+   "src": "final/palace/ice-palace-towers.svg",
+   "x": 7677,
+   "y": 5752,
+   "width": 530,
+   "height": 439.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 256,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 256,
+     "height": 256,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-512-0.svg",
+     "x": 512,
+     "y": 0,
+     "width": 18,
+     "height": 256,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-0-256.svg",
+     "x": 0,
+     "y": 256,
+     "width": 256,
+     "height": 183.9,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-256-256.svg",
+     "x": 256,
+     "y": 256,
+     "width": 256,
+     "height": 183.9,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/ice-palace-towers-530-439.9-512-256.svg",
+     "x": 512,
+     "y": 256,
+     "width": 18,
+     "height": 183.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-rink-lantern-east",
+   "name": "snowscape-rink-lantern-east",
+   "src": "final/snowfield/snow-lantern.svg",
+   "x": 7122,
+   "y": 5478,
+   "width": 104,
+   "height": 132.23,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-lantern-104-132.23-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 104,
+     "height": 132.23,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-rink-lantern-west",
+   "name": "snowscape-rink-lantern-west",
+   "src": "final/snowfield/snow-lantern.svg",
+   "x": 6838,
+   "y": 5462,
+   "width": 104,
+   "height": 132.23,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-lantern-104-132.23-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 104,
+     "height": 132.23,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-rink-crystals",
+   "name": "snowscape-rink-crystals",
+   "src": "final/snowfield/ice-crystals.svg",
+   "x": 7280,
+   "y": 5440,
+   "width": 176,
+   "height": 164.27,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-crystals-176-164.27-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 176,
+     "height": 164.27,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-rink-rack",
+   "name": "snowscape-rink-rack",
+   "src": "final/props/skate-rack.svg",
+   "x": 6672,
+   "y": 5476,
+   "width": 190,
+   "height": 177.57,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/skate-rack-190-177.57-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 190,
+     "height": 177.57,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-gate-lantern",
+   "name": "snowscape-gate-lantern",
+   "src": "final/snowfield/snow-lantern.svg",
+   "x": 7816,
+   "y": 5906,
+   "width": 104,
+   "height": 132.23,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-lantern-104-132.23-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 104,
+     "height": 132.23,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-palace-grass",
+   "name": "snowscape-palace-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 7922,
+   "y": 5806,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-plaza-sign",
+   "name": "snowscape-plaza-sign",
+   "src": "final/props/signpost.svg",
+   "x": 7138,
+   "y": 6028,
+   "width": 130,
+   "height": 149.01,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/signpost-130-149.01-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 149.01,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-plaza-snowman",
+   "name": "snowscape-plaza-snowman",
+   "src": "final/props/mini-snowman.svg",
+   "x": 7248,
+   "y": 6050,
+   "width": 118,
+   "height": 142,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/mini-snowman-118-142-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 118,
+     "height": 142,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-plaza-mound",
+   "name": "snowscape-plaza-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 7382,
+   "y": 6028,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-field-mound",
+   "name": "snowscape-fork-field-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 6640,
+   "y": 5990,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-field-bush",
+   "name": "snowscape-fork-field-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 6772,
+   "y": 6008,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-field-sled",
+   "name": "snowscape-fork-field-sled",
+   "src": "final/props/sled-1.svg",
+   "x": 6744,
+   "y": 5812,
+   "width": 130,
+   "height": 93.54,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/sled-1-130-93.54-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 93.54,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-pine-north-mound",
+   "name": "snowscape-pine-north-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 7178,
+   "y": 4656,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-pine-north-grass",
+   "name": "snowscape-pine-north-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 7330,
+   "y": 4654,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-pine-mid-mound",
+   "name": "snowscape-pine-mid-mound",
+   "src": "final/snowfield/snow-mound-block-3.svg",
+   "x": 7440,
+   "y": 4842,
+   "width": 140,
+   "height": 70,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-3-140-70-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 140,
+     "height": 70,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-pine-east-mound",
+   "name": "snowscape-pine-east-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 7628,
+   "y": 4952,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-pine-east-grass",
+   "name": "snowscape-pine-east-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 7462,
+   "y": 4950,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-pine-mound",
+   "name": "snowscape-west-pine-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 5822,
+   "y": 5470,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-pine-bush",
+   "name": "snowscape-west-pine-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 5960,
+   "y": 5482,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort",
+   "name": "snowscape-fort",
+   "src": "final/snowfield/snow-fort-wall.svg",
+   "x": 8640,
+   "y": 5610,
+   "width": 440,
+   "height": 234.92,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-fort-wall-440-234.92-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 234.92,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-fort-wall-440-234.92-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 184,
+     "height": 234.92,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-ammo",
+   "name": "snowscape-fort-ammo",
+   "src": "final/snowfield/snow-mound-block-3.svg",
+   "x": 8890,
+   "y": 5650,
+   "width": 140,
+   "height": 70,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-3-140-70-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 140,
+     "height": 70,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-mound-west",
+   "name": "snowscape-fort-mound-west",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 8310,
+   "y": 5400,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-bush-west",
+   "name": "snowscape-fort-bush-west",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 8170,
+   "y": 5418,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-crystals",
+   "name": "snowscape-fort-crystals",
+   "src": "final/snowfield/ice-crystals.svg",
+   "x": 9010,
+   "y": 5330,
+   "width": 176,
+   "height": 164.27,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-crystals-176-164.27-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 176,
+     "height": 164.27,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-crystals-front",
+   "name": "snowscape-fort-crystals-front",
+   "src": "final/snowfield/ice-crystals.svg",
+   "x": 9108,
+   "y": 5430,
+   "width": 176,
+   "height": 164.27,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-crystals-176-164.27-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 176,
+     "height": 164.27,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fort-crystals-grass",
+   "name": "snowscape-fort-crystals-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 8900,
+   "y": 5352,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-forecourt-stone-east",
+   "name": "snowscape-forecourt-stone-east",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 9165,
+   "y": 5668,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-forecourt-mound-east",
+   "name": "snowscape-forecourt-mound-east",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 9050,
+   "y": 5700,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-approach-stone",
+   "name": "snowscape-approach-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 8205,
+   "y": 5982,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-approach-stone-small",
+   "name": "snowscape-approach-stone-small",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 8112,
+   "y": 6004,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-approach-grass",
+   "name": "snowscape-approach-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 8310,
+   "y": 5996,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-stone",
+   "name": "snowscape-fork-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 7300,
+   "y": 6322,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-mound",
+   "name": "snowscape-fork-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 7190,
+   "y": 6332,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-fork-grass",
+   "name": "snowscape-fork-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 7396,
+   "y": 6330,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-road-mound",
+   "name": "snowscape-west-road-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 5480,
+   "y": 5648,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-road-bush",
+   "name": "snowscape-west-road-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 5318,
+   "y": 5652,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-road-far-mound",
+   "name": "snowscape-west-road-far-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 5070,
+   "y": 5636,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-road-far-grass",
+   "name": "snowscape-west-road-far-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 5226,
+   "y": 5664,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-stone",
+   "name": "snowscape-cocoa-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 5640,
+   "y": 4650,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-mound",
+   "name": "snowscape-cocoa-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 5768,
+   "y": 4630,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-grass",
+   "name": "snowscape-cocoa-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 5530,
+   "y": 4662,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-pine-mound",
+   "name": "snowscape-cocoa-pine-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 5440,
+   "y": 4446,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-pine-bush",
+   "name": "snowscape-cocoa-pine-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 5290,
+   "y": 4458,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-field-mound",
+   "name": "snowscape-cocoa-field-mound",
+   "src": "final/snowfield/snow-mound-block-3.svg",
+   "x": 5846,
+   "y": 4896,
+   "width": 140,
+   "height": 70,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-3-140-70-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 140,
+     "height": 70,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-cocoa-field-grass",
+   "name": "snowscape-cocoa-field-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 5742,
+   "y": 4910,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-road-stone",
+   "name": "snowscape-north-road-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 6620,
+   "y": 3560,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-road-stone-small",
+   "name": "snowscape-north-road-stone-small",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 6526,
+   "y": 3594,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-road-grass",
+   "name": "snowscape-north-road-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 6740,
+   "y": 3574,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-pine-mound",
+   "name": "snowscape-north-pine-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 6590,
+   "y": 4370,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-pine-grass",
+   "name": "snowscape-north-pine-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 6440,
+   "y": 4372,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-row-mound",
+   "name": "snowscape-west-row-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 4150,
+   "y": 3100,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-row-stone",
+   "name": "snowscape-west-row-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 4320,
+   "y": 3062,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-row-stone-small",
+   "name": "snowscape-west-row-stone-small",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 4300,
+   "y": 3146,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-row-bush",
+   "name": "snowscape-west-row-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 4452,
+   "y": 3100,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-end-mound",
+   "name": "snowscape-west-end-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 1845,
+   "y": 3076,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-end-bush",
+   "name": "snowscape-west-end-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 1690,
+   "y": 3092,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-road-pine-mound",
+   "name": "snowscape-road-pine-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 5030,
+   "y": 3912,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-road-pine-grass",
+   "name": "snowscape-road-pine-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 5230,
+   "y": 3918,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-road-pine-low",
+   "name": "snowscape-road-pine-low",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 4730,
+   "y": 3680,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-road-pine-low-bush",
+   "name": "snowscape-road-pine-low-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 4860,
+   "y": 3696,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-bend-pine-mound",
+   "name": "snowscape-bend-pine-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 3790,
+   "y": 4276,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-bend-pine-grass",
+   "name": "snowscape-bend-pine-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 3950,
+   "y": 4280,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-crystals",
+   "name": "snowscape-north-row-crystals",
+   "src": "final/snowfield/ice-crystals.svg",
+   "x": 8196,
+   "y": 3250,
+   "width": 176,
+   "height": 164.27,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-crystals-176-164.27-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 176,
+     "height": 164.27,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-mound",
+   "name": "snowscape-north-row-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 8360,
+   "y": 3282,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-stone",
+   "name": "snowscape-north-row-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 8530,
+   "y": 3320,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-grass",
+   "name": "snowscape-north-row-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 8076,
+   "y": 3262,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-wood-mound",
+   "name": "snowscape-north-wood-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 7985,
+   "y": 3745,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-wood-bush",
+   "name": "snowscape-north-wood-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 8130,
+   "y": 3756,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-east-mound",
+   "name": "snowscape-north-row-east-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 10255,
+   "y": 2796,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-north-row-east-grass",
+   "name": "snowscape-north-row-east-grass",
+   "src": "final/snowfield/frost-grass-2.svg",
+   "x": 10412,
+   "y": 2800,
+   "width": 88,
+   "height": 68.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-2-88-68.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 68.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-sled-row-stone",
+   "name": "snowscape-sled-row-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 3410,
+   "y": 6366,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-sled-row-mound",
+   "name": "snowscape-sled-row-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 3552,
+   "y": 6396,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-sled-row-grass",
+   "name": "snowscape-sled-row-grass",
+   "src": "final/snowfield/frost-grass-1.svg",
+   "x": 3330,
+   "y": 6410,
+   "width": 88,
+   "height": 79.93,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/frost-grass-1-88-79.93-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 88,
+     "height": 79.93,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-bend-pine-mound",
+   "name": "snowscape-west-bend-pine-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 4850,
+   "y": 5668,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-bend-pine-bush",
+   "name": "snowscape-west-bend-pine-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 4560,
+   "y": 5690,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-bend-stone",
+   "name": "snowscape-west-bend-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 5050,
+   "y": 6078,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-west-bend-mound",
+   "name": "snowscape-west-bend-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 5170,
+   "y": 6096,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-south-sign",
+   "name": "snowscape-south-sign",
+   "src": "final/props/signpost.svg",
+   "x": 6640,
+   "y": 7076,
+   "width": 130,
+   "height": 149.01,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/signpost-130-149.01-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 149.01,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-stall-pine-mound",
+   "name": "snowscape-stall-pine-mound",
+   "src": "final/snowfield/snow-mound-block-1.svg",
+   "x": 5800,
+   "y": 7712,
+   "width": 300,
+   "height": 135.71,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "flip": true,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-1-300-135.71-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 44,
+     "height": 135.71,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-stall-pine-bush",
+   "name": "snowscape-stall-pine-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 5650,
+   "y": 7724,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-stall-stone",
+   "name": "snowscape-stall-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 6190,
+   "y": 7760,
+   "width": 96,
+   "height": 79.2,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-96-79.2-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 96,
+     "height": 79.2,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-stall-mound",
+   "name": "snowscape-stall-mound",
+   "src": "final/snowfield/snow-mound-block-3.svg",
+   "x": 6090,
+   "y": 7786,
+   "width": 140,
+   "height": 70,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-3-140-70-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 140,
+     "height": 70,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-harbour-pine-mound",
+   "name": "snowscape-harbour-pine-mound",
+   "src": "final/snowfield/snow-mound-block-4.svg",
+   "x": 6900,
+   "y": 6870,
+   "width": 280,
+   "height": 103.16,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 256,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    },
+    {
+     "src": "final/palace/crops/snow-mound-block-4-280-103.16-256-0.svg",
+     "x": 256,
+     "y": 0,
+     "width": 24,
+     "height": 103.16,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-harbour-pine-bush",
+   "name": "snowscape-harbour-pine-bush",
+   "src": "final/snowfield/berry-bush.svg",
+   "x": 7060,
+   "y": 6880,
+   "width": 150,
+   "height": 118.22,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/berry-bush-150-118.22-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 150,
+     "height": 118.22,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-harbour-stone",
+   "name": "snowscape-harbour-stone",
+   "src": "final/palace/ice-boulder-rock.svg",
+   "x": 7640,
+   "y": 6845,
+   "width": 130,
+   "height": 107.25,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/ice-boulder-rock-130-107.25-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 130,
+     "height": 107.25,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
+  },
+  {
+   "id": "snowscape-harbour-mound",
+   "name": "snowscape-harbour-mound",
+   "src": "final/snowfield/snow-mound-block-2.svg",
+   "x": 7515,
+   "y": 6876,
+   "width": 210,
+   "height": 102.9,
+   "resolution": 4,
+   "shadow": false,
+   "wind": false,
+   "tiles": [
+    {
+     "src": "final/palace/crops/snow-mound-block-2-210-102.9-0-0.svg",
+     "x": 0,
+     "y": 0,
+     "width": 210,
+     "height": 102.9,
+     "resolution": 4,
+     "margin": 16
+    }
+   ]
   }
  ],
  "flats": [
@@ -69380,8 +71583,8 @@
   {
    "id": "grove-13-composition-0-frost-cluster",
    "src": "final/props/frost-cluster.svg",
-   "x": 8958.05,
-   "y": 5279.93,
+   "x": 9405,
+   "y": 5230,
    "width": 260,
    "height": 103,
    "finalKind": "ground-detail",
@@ -69424,8 +71627,8 @@
   {
    "id": "grove-13-composition-0-drift-cluster",
    "src": "final/props/drift-cluster.svg",
-   "x": 9088.05,
-   "y": 5274.93,
+   "x": 9535,
+   "y": 5225,
    "width": 200,
    "height": 59.61,
    "finalKind": "ground-detail",
@@ -69459,8 +71662,8 @@
   {
    "id": "grove-13-composition-0-pebbles-cluster",
    "src": "final/props/pebbles-cluster.svg",
-   "x": 8873.05,
-   "y": 5270.93,
+   "x": 9320,
+   "y": 5221,
    "width": 120,
    "height": 44.9,
    "finalKind": "ground-detail",
@@ -69485,8 +71688,8 @@
   {
    "id": "grove-13-composition-1-frost-cluster",
    "src": "final/props/frost-cluster.svg",
-   "x": 8963.05,
-   "y": 5409.93,
+   "x": 9227,
+   "y": 5555,
    "width": 260,
    "height": 103,
    "finalKind": "ground-detail",
@@ -69529,8 +71732,8 @@
   {
    "id": "grove-13-composition-1-drift-cluster",
    "src": "final/props/drift-cluster.svg",
-   "x": 9093.05,
-   "y": 5404.93,
+   "x": 9357,
+   "y": 5550,
    "width": 200,
    "height": 59.61,
    "finalKind": "ground-detail",
@@ -69564,8 +71767,8 @@
   {
    "id": "grove-13-composition-1-pebbles-cluster",
    "src": "final/props/pebbles-cluster.svg",
-   "x": 8878.05,
-   "y": 5400.93,
+   "x": 9142,
+   "y": 5546,
    "width": 120,
    "height": 44.9,
    "finalKind": "ground-detail",
@@ -88736,10 +90939,10 @@
   {
    "id": "camp-12-trail-0",
    "src": "final/props/trails/camp-12-trail-0.svg",
-   "x": 7903,
-   "y": 4936,
-   "width": 48,
-   "height": 91,
+   "x": 7970.5,
+   "y": 5087,
+   "width": 79,
+   "height": 67,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88750,11 +90953,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-0-48-91-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-0-79-67-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 48,
-     "height": 91,
+     "width": 79,
+     "height": 67,
      "resolution": 4,
      "margin": 16
     }
@@ -88763,10 +90966,10 @@
   {
    "id": "camp-12-trail-4",
    "src": "final/props/trails/camp-12-trail-4.svg",
-   "x": 7931,
-   "y": 5010,
-   "width": 48,
-   "height": 90,
+   "x": 8016,
+   "y": 5029,
+   "width": 60,
+   "height": 82,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88777,11 +90980,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-4-48-90-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-4-60-82-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 48,
-     "height": 90,
+     "width": 60,
+     "height": 82,
      "resolution": 4,
      "margin": 16
     }
@@ -88790,10 +90993,10 @@
   {
    "id": "camp-12-trail-8",
    "src": "final/props/trails/camp-12-trail-8.svg",
-   "x": 7959.5,
-   "y": 5085,
-   "width": 47,
-   "height": 90,
+   "x": 8038,
+   "y": 4956,
+   "width": 52,
+   "height": 87,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88804,11 +91007,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-8-47-90-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-8-52-87-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 47,
-     "height": 90,
+     "width": 52,
+     "height": 87,
      "resolution": 4,
      "margin": 16
     }
@@ -88817,10 +91020,10 @@
   {
    "id": "camp-12-trail-12",
    "src": "final/props/trails/camp-12-trail-12.svg",
-   "x": 7987.5,
-   "y": 5160,
-   "width": 47,
-   "height": 90,
+   "x": 8063.5,
+   "y": 4879,
+   "width": 73,
+   "height": 73,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88831,11 +91034,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-12-47-90-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-12-73-73-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 47,
-     "height": 90,
+     "width": 73,
+     "height": 73,
      "resolution": 4,
      "margin": 16
     }
@@ -88844,10 +91047,10 @@
   {
    "id": "camp-12-trail-16",
    "src": "final/props/trails/camp-12-trail-16.svg",
-   "x": 8016,
-   "y": 5235,
-   "width": 48,
-   "height": 91,
+   "x": 8124,
+   "y": 4822,
+   "width": 94,
+   "height": 44,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88858,11 +91061,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-16-48-91-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-16-94-44-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 48,
-     "height": 91,
+     "width": 94,
+     "height": 44,
      "resolution": 4,
      "margin": 16
     }
@@ -88871,10 +91074,10 @@
   {
    "id": "camp-12-trail-20",
    "src": "final/props/trails/camp-12-trail-20.svg",
-   "x": 8044,
-   "y": 5310,
-   "width": 48,
-   "height": 91,
+   "x": 8204.5,
+   "y": 4811,
+   "width": 91,
+   "height": 44,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88885,11 +91088,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-20-48-91-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-20-91-44-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 48,
-     "height": 91,
+     "width": 91,
+     "height": 44,
      "resolution": 4,
      "margin": 16
     }
@@ -88898,10 +91101,10 @@
   {
    "id": "camp-12-trail-24",
    "src": "final/props/trails/camp-12-trail-24.svg",
-   "x": 8078.5,
-   "y": 5378,
-   "width": 59,
-   "height": 84,
+   "x": 8284,
+   "y": 4804,
+   "width": 92,
+   "height": 42,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88912,11 +91115,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-24-59-84-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-24-92-42-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 59,
-     "height": 84,
+     "width": 92,
+     "height": 42,
      "resolution": 4,
      "margin": 16
     }
@@ -88925,10 +91128,10 @@
   {
    "id": "camp-12-trail-28",
    "src": "final/props/trails/camp-12-trail-28.svg",
-   "x": 8144.5,
-   "y": 5380,
-   "width": 91,
-   "height": 40,
+   "x": 8364,
+   "y": 4804,
+   "width": 90,
+   "height": 44,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88939,11 +91142,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-28-91-40-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-28-90-44-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 91,
-     "height": 40,
+     "width": 90,
+     "height": 44,
      "resolution": 4,
      "margin": 16
     }
@@ -88952,10 +91155,10 @@
   {
    "id": "camp-12-trail-32",
    "src": "final/props/trails/camp-12-trail-32.svg",
-   "x": 8224.5,
-   "y": 5380,
-   "width": 91,
-   "height": 40,
+   "x": 8444,
+   "y": 4809,
+   "width": 90,
+   "height": 45,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88966,11 +91169,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-32-91-40-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-32-90-45-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 91,
-     "height": 40,
+     "width": 90,
+     "height": 45,
      "resolution": 4,
      "margin": 16
     }
@@ -88979,10 +91182,10 @@
   {
    "id": "camp-12-trail-36",
    "src": "final/props/trails/camp-12-trail-36.svg",
-   "x": 8304.5,
-   "y": 5380,
-   "width": 91,
-   "height": 40,
+   "x": 8524,
+   "y": 4813,
+   "width": 90,
+   "height": 44,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -88993,11 +91196,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-36-91-40-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-36-90-44-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 91,
-     "height": 40,
+     "width": 90,
+     "height": 44,
      "resolution": 4,
      "margin": 16
     }
@@ -89006,10 +91209,10 @@
   {
    "id": "camp-12-trail-40",
    "src": "final/props/trails/camp-12-trail-40.svg",
-   "x": 8384.5,
-   "y": 5380,
-   "width": 91,
-   "height": 40,
+   "x": 8584,
+   "y": 4816,
+   "width": 50,
+   "height": 43,
    "finalKind": "ground-detail",
    "finalRole": "trail",
    "group": "camp-12-trail",
@@ -89020,227 +91223,11 @@
    "continuousTrail": true,
    "tiles": [
     {
-     "src": "final/props/crops/camp-12-trail-40-91-40-0-0.svg",
+     "src": "final/props/crops/camp-12-trail-40-50-43-0-0.svg",
      "x": 0,
      "y": 0,
-     "width": 91,
-     "height": 40,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-44",
-   "src": "final/props/trails/camp-12-trail-44.svg",
-   "x": 8453.5,
-   "y": 5375,
-   "width": 69,
-   "height": 71,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-44-69-71-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 69,
-     "height": 71,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-48",
-   "src": "final/props/trails/camp-12-trail-48.svg",
-   "x": 8471.5,
-   "y": 5315,
-   "width": 45,
-   "height": 90,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-48-45-90-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 45,
-     "height": 90,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-52",
-   "src": "final/props/trails/camp-12-trail-52.svg",
-   "x": 8478,
-   "y": 5235,
-   "width": 46,
-   "height": 90,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-52-46-90-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 46,
-     "height": 90,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-56",
-   "src": "final/props/trails/camp-12-trail-56.svg",
-   "x": 8485,
-   "y": 5155,
-   "width": 46,
-   "height": 90,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-56-46-90-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 46,
-     "height": 90,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-60",
-   "src": "final/props/trails/camp-12-trail-60.svg",
-   "x": 8491.5,
-   "y": 5076,
-   "width": 47,
-   "height": 90,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-60-47-90-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 47,
-     "height": 90,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-64",
-   "src": "final/props/trails/camp-12-trail-64.svg",
-   "x": 8517.5,
-   "y": 4995,
-   "width": 77,
-   "height": 71,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-64-77-71-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 77,
-     "height": 71,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-68",
-   "src": "final/props/trails/camp-12-trail-68.svg",
-   "x": 8572.5,
-   "y": 4934,
-   "width": 81,
-   "height": 66,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-68-81-66-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 81,
-     "height": 66,
-     "resolution": 4,
-     "margin": 16
-    }
-   ]
-  },
-  {
-   "id": "camp-12-trail-72",
-   "src": "final/props/trails/camp-12-trail-72.svg",
-   "x": 8619.5,
-   "y": 4878,
-   "width": 59,
-   "height": 59,
-   "finalKind": "ground-detail",
-   "finalRole": "trail",
-   "group": "camp-12-trail",
-   "q3Added": true,
-   "qualityAdded": true,
-   "resolution": 4,
-   "shadow": false,
-   "continuousTrail": true,
-   "tiles": [
-    {
-     "src": "final/props/crops/camp-12-trail-72-59-59-0-0.svg",
-     "x": 0,
-     "y": 0,
-     "width": 59,
-     "height": 59,
+     "width": 50,
+     "height": 43,
      "resolution": 4,
      "margin": 16
     }
@@ -96042,7 +98029,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "square",
@@ -96053,7 +98040,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "rink-approach",
@@ -96064,7 +98051,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "west",
@@ -96075,7 +98062,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "bakery",
@@ -96086,7 +98073,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "lodge",
@@ -96097,7 +98084,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "yard",
@@ -96108,7 +98095,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "sled",
@@ -96119,7 +98106,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "stall",
@@ -96130,7 +98117,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "fishing",
@@ -96141,7 +98128,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "gallery-lane",
@@ -96152,7 +98139,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-bakery",
@@ -96163,7 +98150,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-lodge",
@@ -96174,7 +98161,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-sled-workshop",
@@ -96185,7 +98172,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-fishing-hall",
@@ -96196,7 +98183,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-cocoa-hut",
@@ -96207,7 +98194,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-ice-duck-gallery",
@@ -96218,7 +98205,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-bakery-oven",
@@ -96229,7 +98216,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-bakery-store",
@@ -96240,7 +98227,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-lodge-west",
@@ -96251,7 +98238,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-lodge-east",
@@ -96262,7 +98249,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-workshop-store",
@@ -96273,7 +98260,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-tool-shed",
@@ -96284,7 +98271,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-fishing-west",
@@ -96295,7 +98282,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    },
    {
     "route": "door-fishing-east",
@@ -96306,7 +98293,7 @@
      1
     ],
     "band": 12,
-    "shadow": 2
+    "shadow": 5
    }
   ],
   "sleepers": [
@@ -97964,8 +99951,8 @@
     {
      "id": "grove-13-composition-0-frost-cluster",
      "src": "final/props/frost-cluster.svg",
-     "x": 8958.05,
-     "y": 5279.93,
+     "x": 9405,
+     "y": 5230,
      "width": 260,
      "height": 103,
      "finalKind": "ground-detail",
@@ -97981,8 +99968,8 @@
     {
      "id": "grove-13-composition-0-drift-cluster",
      "src": "final/props/drift-cluster.svg",
-     "x": 9088.05,
-     "y": 5274.93,
+     "x": 9535,
+     "y": 5225,
      "width": 200,
      "height": 59.61,
      "finalKind": "ground-detail",
@@ -97998,8 +99985,8 @@
     {
      "id": "grove-13-composition-0-pebbles-cluster",
      "src": "final/props/pebbles-cluster.svg",
-     "x": 8873.05,
-     "y": 5270.93,
+     "x": 9320,
+     "y": 5221,
      "width": 120,
      "height": 44.9,
      "finalKind": "ground-detail",
@@ -98015,8 +100002,8 @@
     {
      "id": "grove-13-composition-1-frost-cluster",
      "src": "final/props/frost-cluster.svg",
-     "x": 8963.05,
-     "y": 5409.93,
+     "x": 9227,
+     "y": 5555,
      "width": 260,
      "height": 103,
      "finalKind": "ground-detail",
@@ -98032,8 +100019,8 @@
     {
      "id": "grove-13-composition-1-drift-cluster",
      "src": "final/props/drift-cluster.svg",
-     "x": 9093.05,
-     "y": 5404.93,
+     "x": 9357,
+     "y": 5550,
      "width": 200,
      "height": 59.61,
      "finalKind": "ground-detail",
@@ -98049,8 +100036,8 @@
     {
      "id": "grove-13-composition-1-pebbles-cluster",
      "src": "final/props/pebbles-cluster.svg",
-     "x": 8878.05,
-     "y": 5400.93,
+     "x": 9142,
+     "y": 5546,
      "width": 120,
      "height": 44.9,
      "finalKind": "ground-detail",
@@ -104668,10 +106655,10 @@
     {
      "id": "camp-12-trail-0",
      "src": "final/props/trails/camp-12-trail-0.svg",
-     "x": 7903,
-     "y": 4936,
-     "width": 48,
-     "height": 91,
+     "x": 7970.5,
+     "y": 5087,
+     "width": 79,
+     "height": 67,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104686,10 +106673,10 @@
     {
      "id": "camp-12-trail-4",
      "src": "final/props/trails/camp-12-trail-4.svg",
-     "x": 7931,
-     "y": 5010,
-     "width": 48,
-     "height": 90,
+     "x": 8016,
+     "y": 5029,
+     "width": 60,
+     "height": 82,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104704,10 +106691,10 @@
     {
      "id": "camp-12-trail-8",
      "src": "final/props/trails/camp-12-trail-8.svg",
-     "x": 7959.5,
-     "y": 5085,
-     "width": 47,
-     "height": 90,
+     "x": 8038,
+     "y": 4956,
+     "width": 52,
+     "height": 87,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104722,10 +106709,10 @@
     {
      "id": "camp-12-trail-12",
      "src": "final/props/trails/camp-12-trail-12.svg",
-     "x": 7987.5,
-     "y": 5160,
-     "width": 47,
-     "height": 90,
+     "x": 8063.5,
+     "y": 4879,
+     "width": 73,
+     "height": 73,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104740,10 +106727,10 @@
     {
      "id": "camp-12-trail-16",
      "src": "final/props/trails/camp-12-trail-16.svg",
-     "x": 8016,
-     "y": 5235,
-     "width": 48,
-     "height": 91,
+     "x": 8124,
+     "y": 4822,
+     "width": 94,
+     "height": 44,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104758,10 +106745,10 @@
     {
      "id": "camp-12-trail-20",
      "src": "final/props/trails/camp-12-trail-20.svg",
-     "x": 8044,
-     "y": 5310,
-     "width": 48,
-     "height": 91,
+     "x": 8204.5,
+     "y": 4811,
+     "width": 91,
+     "height": 44,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104776,10 +106763,10 @@
     {
      "id": "camp-12-trail-24",
      "src": "final/props/trails/camp-12-trail-24.svg",
-     "x": 8078.5,
-     "y": 5378,
-     "width": 59,
-     "height": 84,
+     "x": 8284,
+     "y": 4804,
+     "width": 92,
+     "height": 42,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104794,10 +106781,10 @@
     {
      "id": "camp-12-trail-28",
      "src": "final/props/trails/camp-12-trail-28.svg",
-     "x": 8144.5,
-     "y": 5380,
-     "width": 91,
-     "height": 40,
+     "x": 8364,
+     "y": 4804,
+     "width": 90,
+     "height": 44,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104812,10 +106799,10 @@
     {
      "id": "camp-12-trail-32",
      "src": "final/props/trails/camp-12-trail-32.svg",
-     "x": 8224.5,
-     "y": 5380,
-     "width": 91,
-     "height": 40,
+     "x": 8444,
+     "y": 4809,
+     "width": 90,
+     "height": 45,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104830,10 +106817,10 @@
     {
      "id": "camp-12-trail-36",
      "src": "final/props/trails/camp-12-trail-36.svg",
-     "x": 8304.5,
-     "y": 5380,
-     "width": 91,
-     "height": 40,
+     "x": 8524,
+     "y": 4813,
+     "width": 90,
+     "height": 44,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -104848,154 +106835,10 @@
     {
      "id": "camp-12-trail-40",
      "src": "final/props/trails/camp-12-trail-40.svg",
-     "x": 8384.5,
-     "y": 5380,
-     "width": 91,
-     "height": 40,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-44",
-     "src": "final/props/trails/camp-12-trail-44.svg",
-     "x": 8453.5,
-     "y": 5375,
-     "width": 69,
-     "height": 71,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-48",
-     "src": "final/props/trails/camp-12-trail-48.svg",
-     "x": 8471.5,
-     "y": 5315,
-     "width": 45,
-     "height": 90,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-52",
-     "src": "final/props/trails/camp-12-trail-52.svg",
-     "x": 8478,
-     "y": 5235,
-     "width": 46,
-     "height": 90,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-56",
-     "src": "final/props/trails/camp-12-trail-56.svg",
-     "x": 8485,
-     "y": 5155,
-     "width": 46,
-     "height": 90,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-60",
-     "src": "final/props/trails/camp-12-trail-60.svg",
-     "x": 8491.5,
-     "y": 5076,
-     "width": 47,
-     "height": 90,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-64",
-     "src": "final/props/trails/camp-12-trail-64.svg",
-     "x": 8517.5,
-     "y": 4995,
-     "width": 77,
-     "height": 71,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-68",
-     "src": "final/props/trails/camp-12-trail-68.svg",
-     "x": 8572.5,
-     "y": 4934,
-     "width": 81,
-     "height": 66,
-     "finalKind": "ground-detail",
-     "finalRole": "trail",
-     "group": "camp-12-trail",
-     "q3Added": true,
-     "qualityAdded": true,
-     "resolution": 4,
-     "shadow": false,
-     "continuousTrail": true,
-     "role": "trail",
-     "motifCount": 8
-    },
-    {
-     "id": "camp-12-trail-72",
-     "src": "final/props/trails/camp-12-trail-72.svg",
-     "x": 8619.5,
-     "y": 4878,
-     "width": 59,
-     "height": 59,
+     "x": 8584,
+     "y": 4816,
+     "width": 50,
+     "height": 43,
      "finalKind": "ground-detail",
      "finalRole": "trail",
      "group": "camp-12-trail",
@@ -107150,7 +108993,7 @@
      "motifCount": 8
     }
    ],
-   "count": 593,
+   "count": 585,
    "area": 75787610.24000011,
    "baked": false,
    "rendering": "shared-svg-crops"
@@ -112438,149 +114281,80 @@
     "to": "camp-12",
     "points": [
      [
-      7892.41,
-      4862.222361111111
+      7950,
+      5075
      ],
      [
-      8070.125945204439,
-      5333.7987969380365
+      8010,
+      5012
      ],
      [
-      8076.195844177497,
-      5345.261823277646
+      8036,
+      4930
      ],
      [
-      8084.53148630111,
-      5353.449699234509
+      8050,
+      4846
      ],
      [
-      8095.132871575277,
-      5358.362424808627
+      8096,
+      4804
      ],
      [
-      8108,
-      5360
+      8210,
+      4788
      ],
      [
-      8436,
-      5360
+      8330,
+      4780
      ],
      [
-      8448.395329589745,
-      5358.256044923071
-     ],
-     [
-      8457.581318358976,
-      5353.0241796922855
-     ],
-     [
-      8463.557966307697,
-      5344.3044043076425
-     ],
-     [
-      8466.325273435905,
-      5332.096718769143
-     ],
-     [
-      8493.674726564095,
-      5003.903281230857
-     ],
-     [
-      8495.941581625262,
-      4990.470389602249
-     ],
-     [
-      8500.416873372858,
-      4978.07499594728
-     ],
-     [
-      8507.100601806882,
-      4966.717100265951
-     ],
-     [
-      8515.992766927335,
-      4956.396702558262
-     ],
-     [
-      8650,
-      4825
+      8610,
+      4796
      ]
     ],
     "gaps": [
-     22.360679774998463,
-     22.36067977499761,
-     22.360679774998463,
-     22.360679774998278,
-     22.360679774999465,
-     22.360679774998278,
-     22.360679774998463,
-     22.36067977499761,
-     22.360679774998463,
-     22.360679774998278,
-     22.360679774998562,
-     22.360679774998278,
-     22.360679774998562,
-     22.360679774998896,
-     22.360679774998463,
-     22.36067977499761,
-     22.360679774998463,
-     22.360679774998278,
-     22.360679774998562,
-     22.360679774998278,
-     22.360679774998463,
-     22.36067977499761,
-     22.360679774998463,
-     22.360679774998896,
-     22.360679774998562,
-     21.494358445682536,
-     21.825371067793387,
-     23.307081369010135,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.360679774997898,
-     22.00690988096715,
-     21.56588152381134,
-     22.148498032947977,
-     22.36067977499828,
-     22.360679774999358,
-     22.36067977499828,
-     22.360679774998413,
-     22.36067977499828,
-     22.360679774998584,
-     22.36067977499828,
-     22.360679774998413,
-     22.36067977499828,
-     22.360679774999358,
-     22.36067977499828,
-     22.360679774998413,
-     22.36067977499828,
-     22.360679774999358,
-     22.36067977499828,
-     22.092407630506184,
-     22.302498781963575,
-     22.177411761566,
-     22.354998353880717,
-     22.360679774997493,
-     22.360679774998072,
-     22.360679774997493,
-     22.360679774998072,
-     22.36067977499576,
-     22.360679774998072,
-     22.360679774997493,
-     22.360679774998072
+     22.36067977499766,
+     22.360679774998232,
+     22.36067977499766,
+     22.360679774998232,
+     21.217674545108608,
+     22.360679774996733,
+     22.360679774998797,
+     22.360679774996875,
+     22.49938105080045,
+     22.36067977499791,
+     22.36067977499831,
+     22.360679774996775,
+     19.342930443520174,
+     22.360679774997294,
+     22.36067977499872,
+     22.360679774996445,
+     24.407299950161203,
+     22.360679774998378,
+     22.36067977499671,
+     22.360679774998378,
+     22.360679774999298,
+     22.530880558380986,
+     22.360679774998086,
+     22.360679774997216,
+     22.360679774998086,
+     22.360679774997216,
+     22.360679774998086,
+     22.650781751055046,
+     22.360679774998633,
+     22.360679774997365,
+     22.360679774998633,
+     22.360679774997365,
+     22.360679774998633,
+     22.360679774997006,
+     22.360679774998175,
+     22.360679774997006,
+     22.360679774998175,
+     22.360679774997006,
+     22.360679774998633,
+     22.360679774997365,
+     22.360679774998633
     ],
     "members": [
      "camp-12-trail-0",
@@ -112593,15 +114367,7 @@
      "camp-12-trail-28",
      "camp-12-trail-32",
      "camp-12-trail-36",
-     "camp-12-trail-40",
-     "camp-12-trail-44",
-     "camp-12-trail-48",
-     "camp-12-trail-52",
-     "camp-12-trail-56",
-     "camp-12-trail-60",
-     "camp-12-trail-64",
-     "camp-12-trail-68",
-     "camp-12-trail-72"
+     "camp-12-trail-40"
     ]
    },
    {

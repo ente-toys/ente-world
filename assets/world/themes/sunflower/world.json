@@ -10118,10 +10118,33 @@
    "ry": 46
   },
   {
-   "x": 2010,
-   "y": 2165.6,
-   "rx": 70,
-   "ry": 24
+   "name": "bench-38",
+   "poly": [
+    [
+     2099,
+     2218
+    ],
+    [
+     2111,
+     2254
+    ],
+    [
+     2259,
+     2256
+    ],
+    [
+     2275,
+     2214
+    ],
+    [
+     2259,
+     2166
+    ],
+    [
+     2113,
+     2162
+    ]
+   ]
   },
   {
    "x": 1190,
@@ -10196,10 +10219,33 @@
    "ry": 18
   },
   {
-   "x": 1196.08,
-   "y": 1137.8,
-   "rx": 70,
-   "ry": 24
+   "name": "bench-55",
+   "poly": [
+    [
+     744,
+     1222
+    ],
+    [
+     756,
+     1258
+    ],
+    [
+     904,
+     1260
+    ],
+    [
+     920,
+     1218
+    ],
+    [
+     904,
+     1170
+    ],
+    [
+     758,
+     1166
+    ]
+   ]
   },
   {
    "x": 1600.62,
@@ -11037,10 +11083,32 @@
   },
   {
    "name": "bigger-seed-meadow-bench",
-   "x": 7480,
-   "y": 5062,
-   "rx": 70,
-   "ry": 16
+   "poly": [
+    [
+     7449,
+     5125
+    ],
+    [
+     7461,
+     5161
+    ],
+    [
+     7609,
+     5163
+    ],
+    [
+     7625,
+     5121
+    ],
+    [
+     7609,
+     5073
+    ],
+    [
+     7463,
+     5069
+    ]
+   ]
   },
   {
    "name": "bigger-west-grove-1",
@@ -11058,17 +11126,61 @@
   },
   {
    "name": "bigger-west-grove-bench",
-   "x": -250,
-   "y": 4692,
-   "rx": 70,
-   "ry": 16
+   "poly": [
+    [
+     -321,
+     4725
+    ],
+    [
+     -309,
+     4761
+    ],
+    [
+     -161,
+     4763
+    ],
+    [
+     -145,
+     4721
+    ],
+    [
+     -161,
+     4673
+    ],
+    [
+     -307,
+     4669
+    ]
+   ]
   },
   {
    "name": "bigger-pond-bench",
-   "x": 350,
-   "y": 1762,
-   "rx": 70,
-   "ry": 16
+   "poly": [
+    [
+     154,
+     1970
+    ],
+    [
+     166,
+     2006
+    ],
+    [
+     314,
+     2008
+    ],
+    [
+     330,
+     1966
+    ],
+    [
+     314,
+     1918
+    ],
+    [
+     168,
+     1914
+    ]
+   ]
   },
   {
    "name": "bigger-clover-bed-0",
@@ -12038,17 +12150,61 @@
   },
   {
    "name": "hamlet-petalpost-bench-west",
-   "x": 4109.8,
-   "y": 5209.4,
-   "rx": 47.7,
-   "ry": 19.1
+   "poly": [
+    [
+     3928,
+     5224
+    ],
+    [
+     3940,
+     5260
+    ],
+    [
+     4088,
+     5262
+    ],
+    [
+     4104,
+     5220
+    ],
+    [
+     4088,
+     5172
+    ],
+    [
+     3942,
+     5168
+    ]
+   ]
   },
   {
    "name": "hamlet-petalpost-bench-east",
-   "x": 4779.9,
-   "y": 5220.8,
-   "rx": 47.5,
-   "ry": 19
+   "poly": [
+    [
+     4596,
+     5224
+    ],
+    [
+     4608,
+     5260
+    ],
+    [
+     4756,
+     5262
+    ],
+    [
+     4772,
+     5220
+    ],
+    [
+     4756,
+     5172
+    ],
+    [
+     4610,
+     5168
+    ]
+   ]
   },
   {
    "name": "hamlet-petalpost-shrub-5",
@@ -12059,10 +12215,10 @@
   },
   {
    "name": "hamlet-petalpost-lamp-3",
-   "x": 3770.92,
-   "y": 5231.830000000001,
-   "rx": 16.9,
-   "ry": 8
+   "x": 3862,
+   "y": 5286,
+   "rx": 18,
+   "ry": 13
   },
   {
    "name": "hamlet-petalpost-lamp-4",
@@ -12360,8 +12516,8 @@
   },
   {
    "name": "bloom-lamp-0",
-   "x": 3398.85,
-   "y": 2019.81,
+   "x": 3494,
+   "y": 2126,
    "rx": 18,
    "ry": 13
   },
@@ -12423,8 +12579,8 @@
   },
   {
    "name": "bloom-lamp-3",
-   "x": 4980.139999999999,
-   "y": 2479.26,
+   "x": 5420,
+   "y": 2408,
    "rx": 18,
    "ry": 13
   },
@@ -12507,10 +12663,32 @@
   },
   {
    "name": "bloom-bench-0",
-   "x": 4232.28,
-   "y": 1971.1,
-   "rx": 69,
-   "ry": 22
+   "poly": [
+    [
+     4259,
+     1945
+    ],
+    [
+     4271,
+     1981
+    ],
+    [
+     4419,
+     1983
+    ],
+    [
+     4435,
+     1941
+    ],
+    [
+     4419,
+     1893
+    ],
+    [
+     4273,
+     1889
+    ]
+   ]
   },
   {
    "name": "bloom-planter-10",
@@ -12518,13 +12696,6 @@
    "y": 1986.1,
    "rx": 65,
    "ry": 25
-  },
-  {
-   "name": "bloom-bench-1",
-   "x": 2957.72,
-   "y": 2995.96,
-   "rx": 69,
-   "ry": 22
   },
   {
    "name": "bloom-planter-11",
@@ -12535,10 +12706,32 @@
   },
   {
    "name": "bloom-bench-2",
-   "x": 2957.72,
-   "y": 2213.04,
-   "rx": 69,
-   "ry": 22
+   "poly": [
+    [
+     3260,
+     2016
+    ],
+    [
+     3272,
+     2052
+    ],
+    [
+     3420,
+     2054
+    ],
+    [
+     3436,
+     2012
+    ],
+    [
+     3420,
+     1964
+    ],
+    [
+     3274,
+     1960
+    ]
+   ]
   },
   {
    "name": "bloom-planter-12",
@@ -13796,10 +13989,32 @@
   },
   {
    "name": "sunbob-outer-194",
-   "x": 7645,
-   "y": 2325,
-   "rx": 56.00000000000001,
-   "ry": 22
+   "poly": [
+    [
+     7559,
+     2290
+    ],
+    [
+     7571,
+     2326
+    ],
+    [
+     7719,
+     2328
+    ],
+    [
+     7735,
+     2286
+    ],
+    [
+     7719,
+     2238
+    ],
+    [
+     7573,
+     2234
+    ]
+   ]
   },
   {
    "name": "sunbob-outer-195",
@@ -29768,8 +29983,8 @@
   "blocked": [
    {
     "name": "bloom-lamp-0",
-    "x": 3398.85,
-    "y": 2019.81,
+    "x": 3494,
+    "y": 2126,
     "rx": 18,
     "ry": 13
    },
@@ -29831,8 +30046,8 @@
    },
    {
     "name": "bloom-lamp-3",
-    "x": 4980.139999999999,
-    "y": 2479.26,
+    "x": 5420,
+    "y": 2408,
     "rx": 18,
     "ry": 13
    },
@@ -29915,10 +30130,32 @@
    },
    {
     "name": "bloom-bench-0",
-    "x": 4232.28,
-    "y": 1971.1,
-    "rx": 69,
-    "ry": 22
+    "poly": [
+     [
+      4259,
+      1945
+     ],
+     [
+      4271,
+      1981
+     ],
+     [
+      4419,
+      1983
+     ],
+     [
+      4435,
+      1941
+     ],
+     [
+      4419,
+      1893
+     ],
+     [
+      4273,
+      1889
+     ]
+    ]
    },
    {
     "name": "bloom-planter-10",
@@ -29926,13 +30163,6 @@
     "y": 1986.1,
     "rx": 65,
     "ry": 25
-   },
-   {
-    "name": "bloom-bench-1",
-    "x": 2957.72,
-    "y": 2995.96,
-    "rx": 69,
-    "ry": 22
    },
    {
     "name": "bloom-planter-11",
@@ -29943,10 +30173,32 @@
    },
    {
     "name": "bloom-bench-2",
-    "x": 2957.72,
-    "y": 2213.04,
-    "rx": 69,
-    "ry": 22
+    "poly": [
+     [
+      3260,
+      2016
+     ],
+     [
+      3272,
+      2052
+     ],
+     [
+      3420,
+      2054
+     ],
+     [
+      3436,
+      2012
+     ],
+     [
+      3420,
+      1964
+     ],
+     [
+      3274,
+      1960
+     ]
+    ]
    },
    {
     "name": "bloom-planter-12",
@@ -30146,18 +30398,19 @@
   },
   {
    "id": "bench-38",
-   "name": "Bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 2010,
-   "y": 2175.6,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 2185,
+   "y": 2258,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
-   "flip": false
+   "scale": 0.6,
+   "flip": false,
+   "wind": false
   },
   {
    "id": "pond-reeds-39",
@@ -30296,18 +30549,19 @@
   },
   {
    "id": "bench-55",
-   "name": "Bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 1196.08,
-   "y": 1147.8,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 830,
+   "y": 1262,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
-   "flip": false
+   "scale": 0.6,
+   "flip": false,
+   "wind": false
   },
   {
    "id": "sunflowers-56",
@@ -30432,46 +30686,46 @@
   {
    "id": "tree-64",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6080,
    "y": 4495.5,
-   "width": 260,
-   "height": 360,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.8614,
    "flip": false
   },
   {
    "id": "tree-66",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-4.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6820,
    "y": 1665,
-   "width": 200,
-   "height": 280,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.6747,
    "flip": false
   },
   {
    "id": "tree-77",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-4.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6336.79,
    "y": 932.3,
-   "width": 200,
-   "height": 280,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.6747,
    "flip": false
   },
   {
@@ -30507,31 +30761,31 @@
   {
    "id": "tree-90",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1083.95,
    "y": 681.93,
-   "width": 260,
-   "height": 360,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.8614,
    "flip": true
   },
   {
    "id": "tree-91",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6357.36,
    "y": 4692.48,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.9307,
    "flip": false
   },
   {
@@ -30717,61 +30971,61 @@
   {
    "id": "tree-111",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 3104.75,
    "y": 4603.1,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.9307,
    "flip": false
   },
   {
    "id": "tree-nod-4",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 3391.84,
    "y": 4501.73,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.9307,
    "flip": false
   },
   {
    "id": "tree-116",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1342.59,
    "y": 4184.55,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.9307,
    "flip": false
   },
   {
    "id": "tree-121",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1409.5800000000002,
    "y": 4219.33,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.265,
+   "scale": 0.9307,
    "flip": false
   },
   {
@@ -31454,16 +31708,16 @@
   {
    "id": "bigger-seed-meadow-tree",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6800,
    "y": 4820,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.1,
+   "scale": 0.8093,
    "flip": false,
    "wind": true
   },
@@ -31485,17 +31739,17 @@
   },
   {
    "id": "bigger-seed-meadow-bench",
-   "name": "bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 7480,
-   "y": 5070,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 7535,
+   "y": 5165,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
+   "scale": 0.6,
    "flip": false,
    "wind": false
   },
@@ -31533,33 +31787,33 @@
   },
   {
    "id": "bigger-west-grove-bench",
-   "name": "bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": -250,
-   "y": 4700,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": -235,
+   "y": 4765,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
+   "scale": 0.6,
    "flip": false,
    "wind": false
   },
   {
    "id": "bigger-pond-bench",
-   "name": "bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 350,
-   "y": 1770,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 240,
+   "y": 2010,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
+   "scale": 0.6,
    "flip": false,
    "wind": false
   },
@@ -32024,16 +32278,16 @@
   {
    "id": "bigger-shelter-4",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 400,
    "y": 1770,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.15,
+   "scale": 0.8461,
    "flip": false,
    "wind": true
   },
@@ -32152,16 +32406,16 @@
   {
    "id": "bigger-shelter-16",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6390,
    "y": 5830,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.15,
+   "scale": 0.8461,
    "flip": false,
    "wind": true
   },
@@ -32216,16 +32470,16 @@
   {
    "id": "bigger-shelter-20",
    "name": "Tree",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 370,
    "y": 4830,
-   "width": 300,
-   "height": 380,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
-   "scale": 1.15,
+   "scale": 0.8461,
    "flip": false,
    "wind": true
   },
@@ -33151,12 +33405,12 @@
   {
    "id": "hamlet-pollenpatch-lantern-northeast",
    "name": "path-lantern",
-   "src": "hamlets/pollenpatch/path-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 2175.1,
    "y": 248.9,
-   "width": 57,
-   "height": 218.5,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -33170,17 +33424,18 @@
     "rx": 17.1,
     "ry": 8
    },
-   "z": 248.9
+   "z": 248.9,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-lantern-northwest",
    "name": "path-lantern",
-   "src": "hamlets/pollenpatch/path-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 1683,
    "y": 254.6,
-   "width": 57,
-   "height": 218.5,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -33194,20 +33449,21 @@
     "rx": 17.1,
     "ry": 8
    },
-   "z": 254.6
+   "z": 254.6,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-tree-west-back",
    "name": "tree-broad-round",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1120.5,
    "y": 335.9,
-   "width": 376.4,
-   "height": 437.1,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 0.9231,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "pollenpatch",
@@ -33219,7 +33475,8 @@
     "rx": 33.9,
     "ry": 16
    },
-   "z": 335.9
+   "z": 335.9,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-grass-71-579",
@@ -33244,15 +33501,15 @@
   {
    "id": "hamlet-pollenpatch-tree-west-front",
    "name": "tree-broad-round",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 976.2,
    "y": 391.3,
-   "width": 358.7,
-   "height": 416.6,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 0.8797,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "pollenpatch",
@@ -33264,7 +33521,8 @@
     "rx": 32.3,
     "ry": 16
    },
-   "z": 391.3
+   "z": 391.3,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-grass-84-625",
@@ -33574,12 +33832,12 @@
   {
    "id": "hamlet-pollenpatch-lantern-southeast",
    "name": "path-lantern",
-   "src": "hamlets/pollenpatch/path-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 2170.9700000000003,
    "y": 583.5900000000001,
-   "width": 57,
-   "height": 218.5,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -33593,17 +33851,18 @@
     "rx": 17.1,
     "ry": 8
    },
-   "z": 642.2
+   "z": 642.2,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-lantern-southwest",
    "name": "path-lantern",
-   "src": "hamlets/pollenpatch/path-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 1594.3999999999999,
    "y": 584.43,
-   "width": 57,
-   "height": 218.5,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -33617,7 +33876,8 @@
     "rx": 17.1,
     "ry": 8
    },
-   "z": 647.9
+   "z": 647.9,
+   "flip": false
   },
   {
    "id": "hamlet-pollenpatch-grass-988-725",
@@ -33838,15 +34098,15 @@
   {
    "id": "hamlet-pollenpatch-tree-southwest-front",
    "name": "tree-wide-crown",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1161.1,
    "y": 1224.5,
-   "width": 491.7,
-   "height": 620.5,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 1.2058,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "pollenpatch",
@@ -33858,20 +34118,21 @@
     "rx": 44.3,
     "ry": 16
    },
-   "z": 1224.5
+   "z": 1224.5,
+   "flip": false
   },
   {
    "id": "hamlet-hayhello-tree-round-2",
    "name": "tree-round",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 4868,
    "y": -507.4,
-   "width": 315.4,
-   "height": 372.7,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 0.7735,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "hayhello",
@@ -33883,20 +34144,21 @@
     "rx": 28.4,
     "ry": 16
    },
-   "z": -507.4
+   "z": -507.4,
+   "flip": false
   },
   {
    "id": "hamlet-hayhello-tree-small-2",
    "name": "tree-small",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 5052.3,
    "y": -499.8,
-   "width": 252.7,
-   "height": 283.5,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 0.6197,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "hayhello",
@@ -33908,7 +34170,8 @@
     "rx": 22.7,
     "ry": 16
    },
-   "z": -499.8
+   "z": -499.8,
+   "flip": false
   },
   {
    "id": "hamlet-hayhello-bush-1",
@@ -34380,12 +34643,12 @@
   {
    "id": "hamlet-hayhello-acorn-lamp-2",
    "name": "acorn-lamp",
-   "src": "hamlets/hayhello/acorn-lamp.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 5723,
    "y": 438.8,
-   "width": 72.2,
-   "height": 248.9,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -34399,7 +34662,8 @@
     "rx": 21.7,
     "ry": 8.7
    },
-   "z": 438.8
+   "z": 438.8,
+   "flip": false
   },
   {
    "id": "hamlet-hayhello-sunflower-planter-2",
@@ -35347,15 +35611,15 @@
   {
    "id": "hamlet-whirlyseed-southwest-large-oak",
    "name": "tree-round-oak",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6762.8,
    "y": 3994.4,
-   "width": 475,
-   "height": 562.8,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 1.1649,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "whirlyseed",
@@ -35367,7 +35631,8 @@
     "rx": 42.8,
     "ry": 16
    },
-   "z": 3994.4
+   "z": 3994.4,
+   "flip": false
   },
   {
    "id": "hamlet-whirlyseed-southwest-cottage-bush",
@@ -35737,15 +36002,15 @@
   {
    "id": "hamlet-whirlyseed-south-border-oak-left",
    "name": "tree-round-oak",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6895.8,
    "y": 4684.1,
-   "width": 533.9,
-   "height": 632.6,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 1.3093,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "whirlyseed",
@@ -35757,7 +36022,8 @@
     "rx": 48.1,
     "ry": 16
    },
-   "z": 4684.1
+   "z": 4684.1,
+   "flip": false
   },
   {
    "id": "hamlet-whirlyseed-south-border-oak-right",
@@ -35829,15 +36095,15 @@
   {
    "id": "hamlet-petalpost-round-tree-3",
    "name": "tree-round",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 5006.1,
    "y": 4700.8,
-   "width": 284.1,
-   "height": 321.4,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 0.6967,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "petalpost",
@@ -35849,7 +36115,8 @@
     "rx": 25.6,
     "ry": 16
    },
-   "z": 4700.8
+   "z": 4700.8,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-shrub-2",
@@ -35929,15 +36196,15 @@
   {
    "id": "hamlet-petalpost-spreading-tree-2",
    "name": "tree-spreading",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 3136,
    "y": 4972.2,
-   "width": 455.8,
-   "height": 516,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 1.1178,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "petalpost",
@@ -35949,7 +36216,8 @@
     "rx": 41,
     "ry": 16
    },
-   "z": 4972.2
+   "z": 4972.2,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-daisy-2",
@@ -36072,12 +36340,12 @@
   {
    "id": "hamlet-petalpost-lamp-1",
    "name": "lamp",
-   "src": "hamlets/petalpost/lamp.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 4246.400000000001,
    "y": 5167.070000000001,
-   "width": 56.4,
-   "height": 200.8,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -36091,17 +36359,18 @@
     "rx": 16.9,
     "ry": 8
    },
-   "z": 5103.6
+   "z": 5103.6,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-lamp-2",
    "name": "lamp",
-   "src": "hamlets/petalpost/lamp.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 4591.5,
    "y": 5103.6,
-   "width": 56.4,
-   "height": 200.8,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -36115,20 +36384,21 @@
     "rx": 16.9,
     "ry": 8
    },
-   "z": 5103.6
+   "z": 5103.6,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-spreading-tree-1",
    "name": "tree-spreading",
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 5589.8,
    "y": 5114.2,
-   "width": 544.7,
-   "height": 616.7,
-   "scale": 1,
+   "width": 420,
+   "height": 485,
+   "scale": 1.3358,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "resolution": 1.5,
    "zone": "petalpost",
@@ -36140,7 +36410,8 @@
     "rx": 49,
     "ry": 16
    },
-   "z": 5114.2
+   "z": 5114.2,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-round-tree-1",
@@ -36169,53 +36440,53 @@
   },
   {
    "id": "hamlet-petalpost-bench-west",
-   "name": "bench-west",
-   "src": "/pixi-art/detail/street--bench-wood.svg",
-   "x": 4109.8,
-   "y": 5221.4,
-   "width": 818,
-   "height": 463,
-   "scale": 0.24406047516198703,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 4014,
+   "y": 5264,
+   "width": 300,
+   "height": 243,
+   "scale": 0.6,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
    "resolution": 1.5,
    "zone": "petalpost",
    "order": 357,
    "footprint": {
-    "x": 4109.8,
-    "y": 5209.4,
-    "rx": 47.7,
-    "ry": 19.1
+    "x": 4014,
+    "y": 5208,
+    "rx": 88,
+    "ry": 54
    },
-   "z": 5221.4,
+   "z": 5264,
    "flip": false,
    "wind": false
   },
   {
    "id": "hamlet-petalpost-bench-east",
-   "name": "bench-east",
-   "src": "/pixi-art/detail/street--bench-wood.svg",
-   "x": 4779.9,
-   "y": 5232.8,
-   "width": 818,
-   "height": 463,
-   "scale": 0.24406047516198703,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 4682,
+   "y": 5264,
+   "width": 300,
+   "height": 243,
+   "scale": 0.6,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
    "resolution": 1.5,
    "zone": "petalpost",
    "order": 364,
    "footprint": {
-    "x": 4779.9,
-    "y": 5220.8,
-    "rx": 47.5,
-    "ry": 19
+    "x": 4682,
+    "y": 5208,
+    "rx": 88,
+    "ry": 54
    },
-   "z": 5232.8,
+   "z": 5264,
    "flip": false,
    "wind": false
   },
@@ -36247,12 +36518,12 @@
   {
    "id": "hamlet-petalpost-lamp-3",
    "name": "lamp",
-   "src": "hamlets/petalpost/lamp.svg",
-   "x": 3770.92,
-   "y": 5236.330000000001,
-   "width": 56.4,
-   "height": 200.8,
-   "scale": 1,
+   "src": "own/sunbob-lamp.svg",
+   "x": 3862,
+   "y": 5290,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -36266,17 +36537,18 @@
     "rx": 16.9,
     "ry": 8
    },
-   "z": 5299.3
+   "z": 5299.3,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-lamp-4",
    "name": "lamp",
-   "src": "hamlets/petalpost/lamp.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 5000,
    "y": 5303.1,
-   "width": 56.4,
-   "height": 200.8,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -36290,7 +36562,8 @@
     "rx": 16.9,
     "ry": 8
    },
-   "z": 5303.1
+   "z": 5303.1,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-stepping-stones-east",
@@ -36491,12 +36764,12 @@
   {
    "id": "hamlet-petalpost-lamp-5",
    "name": "lamp",
-   "src": "hamlets/petalpost/lamp.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 4143,
    "y": 5713.5,
-   "width": 61.9,
-   "height": 220.2,
-   "scale": 1,
+   "width": 114,
+   "height": 340,
+   "scale": 0.63,
    "anchor": {
     "x": 0.5,
     "y": 1
@@ -36510,7 +36783,8 @@
     "rx": 18.6,
     "ry": 8
    },
-   "z": 5713.5
+   "z": 5713.5,
+   "flip": false
   },
   {
    "id": "hamlet-petalpost-daisy-3",
@@ -37617,16 +37891,16 @@
   {
    "id": "bloom-lamp-0",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
-   "x": 3398.85,
-   "y": 2023.81,
-   "width": 432,
-   "height": 1837,
+   "src": "own/sunbob-lamp.svg",
+   "x": 3494,
+   "y": 2130,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37662,16 +37936,16 @@
   {
    "id": "bloom-lamp-1",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 5015.31,
    "y": 2453.6800000000003,
-   "width": 432,
-   "height": 1837,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37707,16 +37981,16 @@
   {
    "id": "bloom-lamp-2",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 4642.3,
    "y": 3037.54,
-   "width": 432,
-   "height": 1837,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37752,16 +38026,16 @@
   {
    "id": "bloom-lamp-3",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
-   "x": 4980.139999999999,
-   "y": 2483.26,
-   "width": 432,
-   "height": 1837,
+   "src": "own/sunbob-lamp.svg",
+   "x": 5420,
+   "y": 2412,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37797,16 +38071,16 @@
   {
    "id": "bloom-lamp-4",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 4265.08,
    "y": 4286.41,
-   "width": 432,
-   "height": 1837,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37842,16 +38116,16 @@
   {
    "id": "bloom-lamp-5",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 3111.05,
    "y": 2955.31,
-   "width": 432,
-   "height": 1837,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37887,16 +38161,16 @@
   {
    "id": "bloom-lamp-6",
    "name": "Bloom lamp",
-   "src": "reuse/lamp-lantern.svg",
+   "src": "own/sunbob-lamp.svg",
    "x": 1922.08,
    "y": 1468.1999999999998,
-   "width": 432,
-   "height": 1837,
+   "width": 114,
+   "height": 340,
    "anchor": {
     "x": 0.5,
-    "y": 0.993
+    "y": 1
    },
-   "scale": 0.113,
+   "scale": 0.63,
    "flip": false
   },
   {
@@ -37931,18 +38205,19 @@
   },
   {
    "id": "bloom-bench-0",
-   "name": "Bloom bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 4232.28,
-   "y": 1975.1,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 4345,
+   "y": 1985,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
-   "flip": false
+   "scale": 0.6,
+   "flip": false,
+   "wind": false
   },
   {
    "id": "bloom-planter-10",
@@ -37958,21 +38233,6 @@
    },
    "scale": 0.29,
    "flip": false
-  },
-  {
-   "id": "bloom-bench-1",
-   "name": "Bloom bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 2957.72,
-   "y": 2999.96,
-   "width": 818,
-   "height": 463,
-   "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
-   },
-   "scale": 0.18,
-   "flip": true
   },
   {
    "id": "bloom-planter-11",
@@ -37991,18 +38251,19 @@
   },
   {
    "id": "bloom-bench-2",
-   "name": "Bloom bench",
-   "src": "reuse/street--bench-wood.svg",
-   "x": 2957.72,
-   "y": 2217.04,
-   "width": 818,
-   "height": 463,
+   "name": "Sunflower bench",
+   "src": "own/sunbob-bench.svg",
+   "x": 3346,
+   "y": 2056,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
-   "scale": 0.18,
-   "flip": false
+   "scale": 0.6,
+   "flip": false,
+   "wind": false
   },
   {
    "id": "bloom-planter-12",
@@ -38353,30 +38614,34 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 8160,
    "y": 2010,
-   "width": 296.7,
-   "height": 375.8,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-22",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7276,
+   "flip": false
   },
   {
-   "src": "/pixi-art/plants/tree-4.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 8290,
    "y": 2260,
-   "width": 190.9,
-   "height": 267.3,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-23",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.5091,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-3.svg",
@@ -38444,30 +38709,34 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": -140,
    "y": 1810,
-   "width": 282.9,
-   "height": 391.6,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-29",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7409,
+   "flip": false
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 60,
    "y": 1860,
-   "width": 276,
-   "height": 349.6,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-30",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.6769,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-3.svg",
@@ -38509,17 +38778,19 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 550,
    "y": 4550,
-   "width": 286.3,
-   "height": 362.7,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-35",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7021,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-1.svg",
@@ -38535,17 +38806,19 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 900,
    "y": 4860,
-   "width": 276,
-   "height": 349.6,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-38",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.6769,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-3.svg",
@@ -38600,30 +38873,34 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1485.66,
    "y": 5838.97,
-   "width": 282.9,
-   "height": 391.6,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-43",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7409,
+   "flip": false
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 1680,
    "y": 5810,
-   "width": 272.6,
-   "height": 345.2,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-44",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.6685,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-4.svg",
@@ -38691,30 +38968,34 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-3.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6190,
    "y": 5770,
-   "width": 303.6,
-   "height": 384.6,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-50",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7445,
+   "flip": false
   },
   {
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 6420,
    "y": 5690,
-   "width": 279.6,
-   "height": 387.1,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-51",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.7323,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-4.svg",
@@ -38782,17 +39063,19 @@
    "name": "Outer tree"
   },
   {
-   "src": "/pixi-art/plants/tree-1.svg",
+   "src": "own/sunbob-tree.svg",
    "x": 8180,
    "y": 2130,
-   "width": 256.5,
-   "height": 355.2,
+   "width": 420,
+   "height": 485,
    "anchor": {
-    "x": 0.5,
-    "y": 1
+    "x": 0.49,
+    "y": 0.998
    },
    "id": "sunbob-outer-57",
-   "name": "Outer tree"
+   "name": "Outer tree",
+   "scale": 0.6718,
+   "flip": false
   },
   {
    "src": "/pixi-art/plants/tree-4.svg",
@@ -40502,18 +40785,18 @@
    "name": "Stargazing telescope.svg"
   },
   {
-   "src": "/pixi-art/detail/street--bench-wood.svg",
+   "src": "own/sunbob-bench.svg",
    "x": 7645,
    "y": 2330,
-   "width": 818,
-   "height": 463,
+   "width": 300,
+   "height": 243,
    "anchor": {
-    "x": 0.5,
-    "y": 0.9740820734341252
+    "x": 0.49,
+    "y": 1
    },
    "id": "sunbob-outer-194",
-   "name": "Stargazing bench.svg",
-   "scale": 0.24406047516198703,
+   "name": "Sunflower bench",
+   "scale": 0.6,
    "flip": false,
    "wind": false
   },

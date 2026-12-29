@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300">
+<g stroke="#39472d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M83 197 L153 197 L156 282 Q156 296 140 296 L91 296 Q77 296 78 283Z" fill="#885931"/>
+<path d="M365 197 L435 197 L442 281 Q443 296 426 296 L378 296 Q364 296 365 281Z" fill="#885931"/>
+<path d="M89 233 L102 233 L100 281 M379 233 L392 233 L392 280" fill="none" stroke="#c88941" stroke-width="9"/>
+<path d="M58 57 Q260 25 462 57 C491 57 513 93 513 141 C513 197 490 237 455 241 Q260 264 65 241 C28 239 7 202 7 146 C7 97 28 59 58 57Z" fill="#c88941"/>
+<path d="M12 173 Q75 209 221 210 Q405 214 508 172 C502 218 481 239 455 241 Q260 264 65 241 C40 241 20 219 12 173Z" fill="#885931" stroke="none"/>
+<path d="M62 64 Q255 34 462 64 L477 112 Q261 148 43 113Z" fill="#edbc78"/>
+<path d="M84 167 Q154 154 219 169 M286 183 Q350 168 411 179 M121 211 Q169 200 201 207 M337 225 Q390 214 436 218" fill="none" stroke="#885931" stroke-width="5"/>
+<path d="M258 151 Q242 173 259 187 Q277 198 290 184 Q303 168 285 159 Q270 151 262 165 Q255 176 271 178" fill="none" stroke="#885931" stroke-width="5"/>
+<path d="M35 112 Q16 142 25 183 M480 117 Q498 148 485 191" fill="none" stroke="#edbc78" stroke-width="6"/>
+<path d="M112 182 Q100 171 112 165 Q130 158 141 171 Q150 183 135 190 Q122 195 117 181 Q115 175 124 175" fill="none" stroke="#885931" stroke-width="4"/>
+<path d="M450 69 L442 89 L454 98 M64 222 L73 212 L85 217" fill="none" stroke="#885931" stroke-width="4"/>
+<!-- Thick stuffed cushion sits on the sawn flat -->
+<path d="M90 39 Q103 16 139 14 L380 14 Q415 14 429 39 L445 84 Q453 110 428 123 Q266 151 91 124 Q67 120 73 96Z" fill="#b7ace9"/>
+<path d="M77 99 Q253 131 440 94 Q454 113 428 123 Q266 151 91 124 Q74 121 77 99Z" fill="#9989d9" stroke="none"/>
+<path d="M102 52 Q113 32 144 32 L367 32 Q392 32 401 44 Q221 36 102 62Z" fill="#e2daee" stroke="none"/>
+<path d="M92 104 Q265 131 427 104" fill="none" stroke="#9989d9" stroke-width="4"/>
+<path d="M103 80 L113 89 M407 79 L397 89" fill="none" stroke-width="4"/>
+<!-- Shallow cushion tufts, with a light lip and a darker crease -->
+<path d="M181 68 Q190 64 199 68 M320 68 Q329 64 338 68" fill="none" stroke="#e2daee" stroke-width="5"/>
+<path d="M183 73 Q190 78 197 73 M322 73 Q329 78 336 73" fill="none" stroke="#9989d9" stroke-width="4"/>
+<path d="M164 144 Q178 140 189 144 M333 148 Q346 144 359 147" fill="none" stroke="#edbc78" stroke-width="5"/>
+</g></svg>

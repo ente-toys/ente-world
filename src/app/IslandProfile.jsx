@@ -7,12 +7,13 @@ import {sameOutfit} from '../rendering/pixi/duck-portrait.js';
 import IslandFeathers from './IslandFeathers.jsx';
 
 // One profile button in place of the old row (Change outfit, Friends, Sign out). It opens a panel with the
-// player's duck (the edit button opens the outfit editor), their GitHub name, their friends, and Sign out.
+// player's duck and GitHub name, Change outfit (the main button), their friends, and a quiet Sign out last.
 export default function IslandProfile({session, room, island, status, indoors, notificationHost, offline, onSignOut, signingOut}) {
   const [open, setOpen] = useState(false);
   const [outfit, setOutfit] = useState(null);
   const [editing, setEditing] = useState(null);
   const [requests, setRequests] = useState(0);
+  const [signOutError, setSignOutError] = useState('');
   const panel = useRef(null);
   const user = session?.user;
   const portrait = useDuckPortrait(outfit);
@@ -43,29 +44,37 @@ export default function IslandProfile({session, room, island, status, indoors, n
     setEditing({initial:{...current}, slot});
   }
 
+  async function signOut() {
+    setSignOutError('');
+    const failed = await onSignOut();
+    if (failed) {setSignOutError(failed); setOpen(true);}   // the panel may have been closed while it waited
+  }
+
   const playing = status === 'playing' || offline;
   return <div className="pixi-profile" ref={panel}>
     <button type="button" className="pixi-profile-button" aria-expanded={open} aria-controls="pixi-profile-panel"
-      aria-label={`Profile${requests ? `, ${requests} friend request${requests > 1 ? 's' : ''}` : ''}`} onClick={() => setOpen(value => !value)}>
+      aria-label={`Profile${requests ? `, ${requests} friend request${requests > 1 ? 's' : ''}` : ''}`} onClick={() => {setSignOutError(''); setOpen(value => !value);}}>
       {portrait ? <img src={portrait} alt="" draggable="false"/> : <span className="pixi-profile-blank" aria-hidden="true"/>}
       {requests > 0 && <span className="pixi-profile-badge" aria-hidden="true">{requests}</span>}
     </button>
-    <section id="pixi-profile-panel" className="pixi-profile-panel" hidden={!open} aria-label="Your profile">
+    <section id="pixi-profile-panel" className="pixi-profile-panel ui-card" hidden={!open} aria-label="Your profile">
       <div className="pixi-profile-head">
         <div className="pixi-profile-avatar">
           {portrait ? <img src={portrait} alt="Your duck" draggable="false"/> : <span className="pixi-profile-blank" aria-hidden="true"/>}
-          {playing && <button type="button" className="pixi-profile-edit" aria-label="Change outfit" onClick={() => edit()}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 4.8a2.2 2.2 0 0 1 3.1 0l.9.9a2.2 2.2 0 0 1 0 3.1L9 19l-4.5 1 1-4.5L15.2 4.8Z"/><path d="m13.5 6.5 4 4"/></svg>
-          </button>}
         </div>
-        <p className="pixi-profile-name">{user ? `@${user.login}` : 'Guest duck'}</p>
+        <p className="pixi-profile-name ui-heading">{user ? `@${user.login}` : 'Guest duck'}</p>
+        {playing && <button type="button" className="pixi-profile-edit ui-btn ui-btn--main ui-btn--wide" aria-label="Change outfit" onClick={() => edit()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 4.8a2.2 2.2 0 0 1 3.1 0l.9.9a2.2 2.2 0 0 1 0 3.1L9 19l-4.5 1 1-4.5L15.2 4.8Z"/><path d="m13.5 6.5 4 4"/></svg>
+          Change outfit
+        </button>}
       </div>
       {user && <div className="pixi-profile-friends">
-        <h3>Friends{requests ? <span className="pixi-profile-count">{requests}</span> : null}</h3>
+        <h3 className="ui-heading">Friends{requests ? <span className="pixi-profile-count">{requests}</span> : null}</h3>
         <IslandFriends key={`friends:${user.accountId}`} room={room} status={status} indoors={indoors}
           notificationHost={notificationHost} visible={open} onRequests={setRequests}/>
       </div>}
-      {user && <button type="button" className="pixi-profile-signout" onClick={onSignOut} disabled={signingOut}>
+      {user && signOutError && <p className="pixi-profile-error" role="alert">{signOutError}</p>}
+      {user && <button type="button" className="pixi-profile-signout ui-btn ui-btn--quiet" onClick={signOut} disabled={signingOut}>
         {signingOut ? 'Signing out…' : 'Sign out'}
       </button>}
     </section>

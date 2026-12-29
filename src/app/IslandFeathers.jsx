@@ -44,10 +44,10 @@ function FeatherCard({count, onClose}) {
     return () => element.close();
   }, []);
 
-  return <dialog ref={dialog} className="pixi-feather-dialog" aria-labelledby="feather-title"
+  return <dialog ref={dialog} className="pixi-feather-dialog ui-card" aria-labelledby="feather-title"
     onClose={onClose} onKeyDown={event => event.stopPropagation()}
     onClick={event => {if (event.target === event.currentTarget) onClose();}}>
-    <button className="pixi-feather-close" type="button" aria-label="Close" onClick={onClose}>
+    <button className="pixi-feather-close ui-close" type="button" aria-label="Close" onClick={onClose}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
     </button>
     <div className="pixi-feather-hero" aria-hidden="true">
@@ -59,7 +59,7 @@ function FeatherCard({count, onClose}) {
       <span className="pixi-feather-spark pixi-feather-spark-a"/>
       <span className="pixi-feather-spark pixi-feather-spark-b"/>
     </div>
-    <h2 id="feather-title">Golden feathers</h2>
+    <h2 id="feather-title" className="ui-title">Golden feathers</h2>
     <p className="pixi-feather-lead">Glowing feathers lie around the islands. Walk into one to pick it up.</p>
     {/* under 5 the slots count down to Booquack; from 5 up there is nothing left to fill, so show the total and the unlock */}
     {left ? <>
@@ -74,6 +74,6 @@ function FeatherCard({count, onClose}) {
       <li>{left ? <><b>{KARMA_REQUIRED} feathers</b> let you land on Booquack, the paint splat arena.</> : <><b>Booquack is open.</b> Sail there for a paint splat match.</>}</li>
       <li>Every feather you hold shows in the quiver on your Ducky's back.</li>
     </ul>
-    <button className="pixi-feather-done" type="button" onClick={onClose}>Got it</button>
+    <button className="pixi-feather-done ui-btn ui-btn--main ui-btn--wide" type="button" onClick={onClose}>Got it</button>
   </dialog>;
 }
