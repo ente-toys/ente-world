@@ -136,7 +136,6 @@ export default function IslandCamera({island, ready, player, capture}) {
     <button type="button" className="ui-chip" ref={button} aria-label="Camera: take photo" title="Take photo"
       aria-busy={busy} aria-haspopup="dialog" disabled={!ready} onClick={takePhoto}>
       <CameraIcon/>
-      <span className="pixi-camera-label">Camera</span>
     </button>
     <div className="pixi-camera-error ui-toast" role="status">{error}</div>
     {file && <Polaroid file={file} onClose={() => {setFile(null); button.current.focus();}}/>}
