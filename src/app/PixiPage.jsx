@@ -13,7 +13,6 @@ import IslandStargaze from './IslandStargaze.jsx';
 import IslandProfile from './IslandProfile.jsx';
 import IslandCamera from './IslandCamera.jsx';
 import IslandStick from './IslandStick.jsx';
-import IslandActions from './IslandActions.jsx';
 import IslandGuide from './IslandGuide.jsx';
 import IslandMusic from './IslandMusic.jsx';
 import WorldMap from './WorldMap.jsx';
@@ -191,7 +190,7 @@ export default function PixiPage({signedInEntry = false}) {
   // cover); passing information (watching, landed, star) stays small at the top right
   const waiting = status === 'connecting' || status === 'reconnecting';
   const connecting = signedInEntry && !error && !worldDrawn && (waiting || !CENTRE.has(status));
-  // the phone's thumb stick and its Jump and Emotes buttons come and go together
+  // when a phone shows the thumb stick
   const onFoot = (status === 'playing' || offline) && travel.mode !== 'sailing' && !globeOpen;
   const centre = !connecting && !error && !offline && arrived && CENTRE.has(status);
   return <>
@@ -246,7 +245,6 @@ export default function PixiPage({signedInEntry = false}) {
         </IslandPresence>
       </div>
     </div>}
-    {!error && <IslandActions island={island} show={onFoot}/>}
     {!error && <IslandStick island={island} show={onFoot}/>}
     {!error && <WorldMap island={island} globeOpen={globeOpen} indoors={indoors}/>}
     {!error && <BogEntry engine={island} travel={travel} status={status} {...BOG_COMBAT}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 import React, {act} from 'react';
@@ -171,4 +172,95 @@ test('music shares the logo row when space permits and avoids profile controls o
     dom.window.close();
     Object.assign(globalThis,previous);
   }
+});
+
+test('on phones the speaker says whether music is on and keeps to the top row',async () => {
+  const dom=new JSDOM('<div id="root"></div>');
+  const keys=['window','document','matchMedia','AudioContext','ResizeObserver','IS_REACT_ACT_ENVIRONMENT','requestAnimationFrame','cancelAnimationFrame'];
+  const previous=Object.fromEntries(keys.map(key=>[key,globalThis[key]]));
+  let place,coarse=true;
+  Object.assign(globalThis,{window:dom.window,document:dom.window.document,IS_REACT_ACT_ENVIRONMENT:true,
+    matchMedia:query=>({matches:coarse&&query==='(pointer: coarse)'}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},
+    ResizeObserver:class {constructor(callback){place=callback;}observe(){}disconnect(){}},
+    AudioContext:class {
+      constructor(){this.destination={};}
+      createAnalyser(){return {connect(){},frequencyBinCount:128};}
+      createMediaElementSource(){return {connect(){}};}
+      resume(){return Promise.resolve();}
+      close(){return Promise.resolve();}
+    },
+  });
+  window.matchMedia=matchMedia;
+  window.HTMLMediaElement.prototype.play=()=>Promise.resolve();
+  window.HTMLMediaElement.prototype.pause=function(){};
+  window.HTMLMediaElement.prototype.load=function(){};
+  const root=createRoot(document.getElementById('root'));
+  const draw=()=>act(async()=>root.render(React.createElement('main',null,
+    React.createElement('div',{className:'pixi-top-left'}),React.createElement('button',{className:'pixi-profile-button'}),
+    React.createElement('div',{className:'pixi-karma-counter'}),React.createElement('aside',{className:'pixi-live'}),
+    React.createElement(IslandMusic,{island:{current:null}}))));
+  try {
+    await draw();
+    const summary=document.querySelector('summary'),mark=()=>summary.querySelector('.pixi-music-speaker .pixi-music-wave').getAttribute('d');
+    const big=()=>act(async()=>document.querySelector('.pixi-music-big').click());
+    assert.equal(summary.getAttribute('aria-label'),'Music options, music on');
+    const waves=mark();
+    await big();
+    assert.equal(summary.getAttribute('aria-label'),'Music options, music off');
+    const crossed=mark();
+    assert.notEqual(crossed,waves);
+    await big();
+    assert.equal(mark(),waves);
+    await act(async()=>document.querySelector('audio').dispatchEvent(new window.Event('error')));
+    assert.equal(summary.getAttribute('aria-label'),'Music options, music off');
+    assert.equal(mark(),crossed);
+    assert.match(document.querySelector('[role="status"]').textContent,/Could not load/);
+
+    const player=document.querySelector('.pixi-music'),rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+    player.getBoundingClientRect=()=>rect(window.innerWidth-(parseFloat(player.style.right)||16)-44,22+(parseFloat(player.style.marginTop)||0),44,44);
+    document.querySelector('.pixi-top-left').getBoundingClientRect=()=>rect(16,22,60,44);
+    document.querySelector('.pixi-profile-button').getBoundingClientRect=()=>rect(window.innerWidth-72,16,56,56);
+    document.querySelector('.pixi-karma-counter').getBoundingClientRect=()=>rect(window.innerWidth-169,22,89,44);   // 12345 feathers
+    document.querySelector('.pixi-live').getBoundingClientRect=()=>rect(16,84,window.innerWidth-32,66);
+    for(const width of [390,360,320]){
+      window.innerWidth=width;
+      place();
+      const box=player.getBoundingClientRect();
+      assert.equal(box.top,22,`one row at ${width}`);
+      assert.equal(box.right,width-177);
+      assert.ok(box.left>=76+8,`clear of the logo at ${width}`);
+    }
+    // the phone turns with the card open: the upright shift must not stay and push it over the stick
+    const details=document.querySelector('details'),menu=document.querySelector('.pixi-music-menu'),stick=document.createElement('div');
+    stick.className='pixi-stick';player.parentElement.append(stick);
+    stick.getBoundingClientRect=()=>rect(window.innerWidth-144,window.innerWidth>600?246:700,128,128);
+    Object.defineProperty(menu,'offsetWidth',{get:()=>window.innerWidth>600?460:320});
+    Object.defineProperty(menu,'offsetHeight',{value:286});
+    details.open=true;
+    window.innerWidth=390;
+    place();
+    const edge=()=>player.getBoundingClientRect().right-(parseFloat(menu.style.right)||0);
+    assert.equal(edge(),336,'16px from the left edge upright');
+    window.innerWidth=844;
+    place();
+    assert.equal(edge(),667,'back under its own box, clear of the stick');
+    coarse=false;
+    await draw();
+    assert.equal(summary.getAttribute('aria-label'),'Music options');
+  } finally {
+    await act(async()=>root.unmount());
+    dom.window.close();
+    Object.assign(globalThis,previous);
+  }
+});
+
+test('on phones the music box holds one control and nothing beside it',() => {
+  const css=readFileSync('src/app/island-music.css','utf8');
+  const phone=css.split('@media (max-width: 600px), (pointer: coarse) {')[1].split('\n}')[0];
+  const hidden=phone.match(/([^{}]*)\{ display: none; \}/)[1];
+  for(const part of ['.pixi-music-play','.pixi-music-spectrum','.pixi-music-dots','.pixi-music-status > [aria-hidden]'])assert.ok(hidden.includes(part),part);
+  assert.match(phone,/summary \{ margin: -2px; \}/,'the button covers the outline on every side');
+  assert.match(phone,/\.pixi-music-status \{ margin: 0; \}/,'loading and errors must not widen the box');
+  assert.match(phone,/\.pixi-music-speaker \{ display: block;/);
+  assert.match(css,/\n\.pixi-music-speaker \{ display: none; \}/,'a mouse keeps the three dots');
 });

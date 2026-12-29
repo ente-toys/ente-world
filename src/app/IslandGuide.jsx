@@ -5,14 +5,14 @@ import {KARMA_REQUIRED} from '../features/bog-combat/entry.js';
 import {isTouch} from './IslandStick.jsx';
 
 const tabs=[['controls','Controls'],['world','World guide'],['bog','Bog']];
-// name, keys, engine action; the phone's Emotes button plays the same list
-export const EMOTES=[['Quack',['Q','1'],2],['Dance',['E'],3],['Heart',['2'],4],['Laugh',['3'],5],['Wave',['4'],6],['Sleep',['5'],7],['Grumpy',['6'],8],['Party',['7'],9]];
+// name, keys, engine action
+const EMOTES=[['Quack',['Q','1'],2],['Dance',['E'],3],['Heart',['2'],4],['Laugh',['3'],5],['Wave',['4'],6],['Sleep',['5'],7],['Grumpy',['6'],8],['Party',['7'],9]];
 const camera=[['Follow your Ducky',['F']],['Zoom in / out',['+','−']],['Fit the island',['0']],['Return to your Ducky',['Home']],['Toggle sound',['M']]];
 function Keys({keys,alternative=false}){return <span className="pixi-guide-keys">{keys.map((key,i)=><span key={key}>{i>0&&alternative&&<span className="pixi-guide-or">or</span>}<kbd className="ui-key">{key}</kbd></span>)}</span>;}
 function Row({label,keys,children}){return <div><dt>{label}</dt><dd>{keys?<Keys keys={keys}/>:children}</dd></div>;}
 
-// the eight Duckies, drawn the first time something that shows them opens
-export function useEmotePortraits(island,opened){
+// the eight Duckies, drawn the first time the guide opens
+function useEmotePortraits(island,opened){
  const [portraits,setPortraits]=useState({});
  useEffect(()=>{
   if(!opened)return;
@@ -31,7 +31,7 @@ export function useEmotePortraits(island,opened){
 export default function IslandGuide({island}){
  const trigger=useRef(null),dialog=useRef(null),content=useRef(null),tabRefs=useRef([]);
  const [tab,setTab]=useState('controls'),[opened,setOpened]=useState(false),[overflow,setOverflow]=useState(false);
- const portraits=useEmotePortraits(island,opened),touch=isTouch();
+ const portraits=useEmotePortraits(island,opened);
  function open(){island.current?.stopInput();setTab('controls');setOpened(true);dialog.current.showModal();content.current.scrollTop=0;}
  function select(value){setTab(value);content.current.scrollTop=0;}
  useEffect(()=>{
@@ -45,6 +45,7 @@ export default function IslandGuide({island}){
   const next=event.key==='ArrowRight'?(index+1)%tabs.length:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:null;
   if(next===null)return;event.preventDefault();select(tabs[next][0]);tabRefs.current[next]?.focus();
  }
+ if(isTouch())return null;   // the guide is all keys and mouse
  return <>
   <button ref={trigger} type="button" className="pixi-guide-button ui-chip" onClick={open} aria-label="How to play" aria-haspopup="dialog" title="How to play">
    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .75-1.5 1-1.5 2.5M12 17h.01"/></svg>
@@ -57,31 +58,16 @@ export default function IslandGuide({island}){
    <div className="pixi-guide-scroll-wrap">
     <div ref={content} className="pixi-guide-content" id="guide-panel" role="tabpanel" aria-labelledby={`guide-tab-${tab}`} tabIndex={0}>
      {tab==='controls'&&<div className="pixi-guide-controls">
-      <section><h3>Move & explore</h3>{touch?<dl>
-       <Row label="Walk">Push the stick, or tap the ground</Row>
-       <Row label="Run">Push the stick to the edge</Row>
-       <Row label="Jump">Tap Jump</Row>
-       <Row label="Emote">Tap Emotes, then pick one</Row>
-       <Row label="Take a boat">Tap one close by, or Take boat</Row>
-       <Row label="Steer a boat">Hold the arrows</Row>
-       <Row label="Leave a boat">Tap Dock near a shore</Row>
-       <Row label="Other prompts">Tap the button above your Ducky</Row>
-       <Row label="Chat nearby">Tap Chat</Row>
-      </dl>:<dl>
+      <section><h3>Move & explore</h3><dl>
        <Row label="Walk"><Keys keys={['W','A','S','D']}/><span className="pixi-guide-or">or arrow keys</span></Row>
        <Row label="Run"><span className="pixi-guide-or">Hold</span><Keys keys={['Shift']}/><span className="pixi-guide-or">while moving</span></Row>
        <Row label="Jump" keys={['Space']}/><Row label="Board / leave a boat" keys={['Enter']}/><Row label="Chat nearby" keys={['C']}/>
-      </dl>}</section>
+      </dl></section>
       <section><div className="pixi-guide-section-heading"><h3>A little personality</h3><span>Emotes</span></div>
-       <div className="pixi-guide-emotes">{EMOTES.map(([name,keys,action])=><div className="pixi-guide-emote" key={name}>{portraits[action]&&<img src={portraits[action]} alt="" width="72" height="72"/>}<strong>{name}</strong>{!touch&&<Keys keys={keys} alternative/>}</div>)}</div>
+       <div className="pixi-guide-emotes">{EMOTES.map(([name,keys,action])=><div className="pixi-guide-emote" key={name}>{portraits[action]&&<img src={portraits[action]} alt="" width="72" height="72"/>}<strong>{name}</strong><Keys keys={keys} alternative/></div>)}</div>
       </section>
-      {touch?<details className="pixi-guide-camera"><summary>Camera <span>4 tips</span></summary><dl>
-       <Row label="Look around">Drag with one finger</Row>
-       <Row label="Return to your Ducky">Move the stick</Row>
-       <Row label="Zoom in / out">Pinch</Row>
-       <Row label="Take a photo">Tap Camera</Row>
-      </dl></details>:<details className="pixi-guide-camera"><summary>Camera & sound <span>5 shortcuts</span></summary><dl>{camera.map(([label,keys])=><Row key={label} label={label} keys={keys}/>)}</dl></details>}
-      <p className="pixi-guide-note">{touch?'Bog paint fights need a keyboard and mouse.':'In a Bog paint fight, hold Space or click to spray instead of jumping.'}</p>
+      <details className="pixi-guide-camera"><summary>Camera & sound <span>5 shortcuts</span></summary><dl>{camera.map(([label,keys])=><Row key={label} label={label} keys={keys}/>)}</dl></details>
+      <p className="pixi-guide-note">In a Bog paint fight, hold Space or click to spray instead of jumping.</p>
      </div>}
      {tab==='world'&&<div className="pixi-guide-world">
       <section><h3>Make yourself at home</h3><p>Explore as a guest, or sign in with GitHub to play and save your Ducky’s spot. Dress up with caps, shades, accessories, and shoes.</p></section>
