@@ -28,10 +28,7 @@ export default function IslandPresence({online, latestJoin, children}) {
     <div className="pixi-presence-dock">
       <div className="pixi-online ui-chip" data-connecting={online === null ? '' : undefined}>
         <span className="pixi-online-dot" aria-hidden="true"/>
-        <span className="pixi-online-label">{status}</span>
-        <span className="pixi-online-count" aria-hidden="true">
-          {online ?? '…'}<span className="pixi-online-caption">Online</span>
-        </span>
+        <span>{status}</span>
       </div>
       {children}
     </div>

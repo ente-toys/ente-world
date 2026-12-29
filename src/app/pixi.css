@@ -8,7 +8,7 @@
   --world-map-width: 220px;
   --world-map-bottom: calc(var(--pixi-hud-bottom) + 8px);
   --world-map-height: calc(var(--world-map-width) + 8px);
-  /* the phone's Camera, Chat and Online squares: how big, and how far apart from edge to edge */
+  /* the phone's Camera and Chat squares: how big, and how far apart from edge to edge */
   --square: 56px;
   --square-step: calc(var(--square) + 8px);
 }
@@ -175,13 +175,11 @@
 @media (forced-colors: active) { .pixi-watch-island { appearance: auto; background-image: none; padding-right: 12px; } }
 .pixi-online-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--green-deep); }
 .pixi-online[data-connecting] .pixi-online-dot { background: var(--muted); }
-.pixi-online-count { display: none; }
 .pixi-camera { position: fixed; z-index: 6; left: max(16px, env(safe-area-inset-left)); bottom: calc(var(--pixi-hud-bottom) + 52px); pointer-events: auto; }
 .pixi-presence-dock > .pixi-camera { position: relative; inset: auto; }
 .pixi-page:has(.bog-combat-dock, .bog-combat-hud) .pixi-camera,
 .pixi-page:has(.pixi-stargaze[open]) .pixi-presence-dock > .pixi-camera { display: none; }
 .pixi-camera > button { width: 44px; padding: 0; }
-.pixi-camera-label { display: none; }
 .pixi-camera-error:not(:empty) { position: absolute; bottom: calc(100% + 12px); left: 0; width: max-content; max-width: calc(100vw - 32px); }
 .pixi-camera-error:empty { display: none; }
 .pixi-chat-dock { position: fixed; z-index: 4; left: 0; right: 0; bottom: var(--pixi-hud-bottom); display: flex; justify-content: center; pointer-events: none; }
@@ -189,7 +187,8 @@
 .pixi-chat-icon { display: none; }
 @media (max-width: 600px), (pointer: coarse) {
   .pixi-presence-dock { display: contents; }
-  .pixi-camera, .pixi-chat-dock, .pixi-online { bottom: var(--world-map-bottom); }
+  .pixi-online { display: none; }
+  .pixi-camera, .pixi-chat-dock { bottom: var(--world-map-bottom); }
   .pixi-watch-island {
     position: fixed;
     z-index: 6;
@@ -200,20 +199,14 @@
   }
   .pixi-presence-dock > .pixi-camera { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: var(--world-map-bottom); }
   .pixi-chat-dock { left: calc(max(16px, env(safe-area-inset-left)) + var(--square-step)); right: auto; }
-  .pixi-chat-dock > button, .pixi-camera > button, .pixi-online { flex-direction: column; gap: 4px; width: var(--square); height: var(--square); padding: 0; font-size: var(--text-12); font-weight: 500; line-height: 1; }
+  .pixi-chat-dock > button, .pixi-camera > button { flex-direction: column; gap: 4px; width: var(--square); height: var(--square); padding: 0; font-size: var(--text-12); font-weight: 500; line-height: 1; }
   .pixi-chat-dock .ui-key { display: none; }
-  .pixi-camera-label, .pixi-chat-icon { display: block; }
-  .pixi-online { position: fixed; left: calc(max(16px, env(safe-area-inset-left)) + var(--square-step)); }
-  .pixi-page:has(.pixi-chat-dock) .pixi-online { left: calc(max(16px, env(safe-area-inset-left)) + 2 * var(--square-step)); }
-  .pixi-online-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .pixi-online-count { display: grid; justify-items: center; gap: 4px; font-size: var(--text-16); }
-  .pixi-online-caption { font-size: var(--text-12); }
-  .pixi-online-dot { display: none; }
+  .pixi-chat-icon { display: block; }
 }
 @media (max-width: 345px) {
   /* the smallest phones: icons alone, so the small map keeps its room beside them */
   .pixi-page { --square: 44px; }
-  .pixi-camera-label, .pixi-chat-dock > button > span, .pixi-online-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pixi-chat-dock > button > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* ---- The photo camera ---- */
@@ -396,19 +389,19 @@
 .pixi-world-map:disabled { cursor: default; pointer-events: none; }
 .pixi-world-map--hidden { opacity: 0; pointer-events: none; }
 .pixi-world-back { position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); bottom: var(--pixi-hud-bottom); padding-inline: 16px; }
-@media (max-width: 600px), (pointer: coarse) { .pixi-world-back { bottom: var(--world-map-bottom); } }   /* the same line as Camera, Chat and Online */
+@media (max-width: 600px), (pointer: coarse) { .pixi-world-back { bottom: var(--world-map-bottom); } }   /* the same line as Camera and Chat */
 .pixi-world-back svg { width: 20px; height: 20px; }
 .pixi-nearby-island { transition: transform 80ms linear; }
 @media (prefers-reduced-motion: reduce) { .pixi-nearby-island, .pixi-world-map { transition: none; } }
 @media (max-width: 600px) {
   .pixi-page { --world-map-width: 148px; }
   .pixi-page:has(.pixi-chat-dock) {
-    /* leave room for the three squares, the 8px between them, and 8px before the map */
+    /* small enough to stay clear of Camera, Chat and the boat's wheel */
     --world-map-width: min(148px, calc(100vw - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)) - 3 * var(--square-step)));
   }
 }
 
-/* under 390px Back to island no longer fits beside three squares */
+/* under 390px Back to island no longer fits beside them */
 @media (max-width: 389px) {
   .pixi-world-back { bottom: calc(var(--world-map-bottom) + var(--square-step)); }
   .pixi-build-kit { top: calc(max(16px, env(safe-area-inset-top)) + 62px) !important; right: auto !important; left: max(16px, env(safe-area-inset-left)); }
@@ -630,8 +623,8 @@ button.pixi-stargaze-tag { min-height: 44px; overflow: hidden; text-overflow: el
 }
 
 /* ---- Walking on a phone: thumb stick bottom right, Camera and Chat bottom left ---- */
-/* phones keep the island clear: no minimap (its Bog water-gun button lives inside it) and no Online badge */
-.pixi-page:has(.pixi-stick) :is(.pixi-world-map, .pixi-online) { display: none; }
+/* phones keep the island clear: no minimap (its Bog water-gun button lives inside it) */
+.pixi-page:has(.pixi-stick) .pixi-world-map { display: none; }
 .pixi-page:has(.pixi-stick) :is(.pixi-presence-dock, .pixi-presence-dock > .pixi-camera, .pixi-stargaze > .pixi-camera, .pixi-chat-dock) { bottom: calc(var(--pixi-hud-bottom) + 4px); }
 .pixi-page:has(.pixi-stick) .pixi-watch-island { bottom: calc(var(--pixi-hud-bottom) + var(--square-step) + 4px); }
 .pixi-stick { position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); bottom: var(--pixi-hud-bottom); display: grid; place-items: center; box-sizing: border-box; width: 128px; height: 128px; border: 3px solid var(--ink); border-radius: 50%; background: #fff9dfcc; box-shadow: 0 4px 0 var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; pointer-events: auto; }

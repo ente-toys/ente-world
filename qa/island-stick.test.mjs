@@ -6,10 +6,10 @@ import {JSDOM} from 'jsdom';
 import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
 
-const {outputFiles:[bundle]}=await build({stdin:{contents:`export {default as IslandStick} from './src/app/IslandStick.jsx';export {default as IslandGuide} from './src/app/IslandGuide.jsx';`,resolveDir:process.cwd()},
+const {outputFiles:[bundle]}=await build({stdin:{contents:`export {default as IslandStick} from './src/app/IslandStick.jsx';export {default as IslandGuide} from './src/app/IslandGuide.jsx';export {default as IslandCamera} from './src/app/IslandCamera.jsx';`,resolveDir:process.cwd()},
  bundle:true,packages:'external',jsx:'automatic',format:'esm',write:false});
 const code=['react','react/jsx-runtime','pixi.js'].reduce((s,n)=>s.replaceAll(JSON.stringify(n),JSON.stringify(import.meta.resolve(n))),bundle.text);
-const {IslandStick,IslandGuide}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {IslandStick,IslandGuide,IslandCamera}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 async function page(run,{coarse=true}={}){
  const dom=new JSDOM('<div id="root"></div>');
@@ -48,6 +48,13 @@ test('a phone gets the stick alone: no help button, no Jump, no Emotes',()=>page
  await render(IslandGuide);assert.equal($('#root').innerHTML,'');
  for(const file of readdirSync(new URL('../src/app',import.meta.url)).filter(name=>name.endsWith('.jsx')))
   assert.doesNotMatch(read(file),/>Jump<|aria-label="Emotes"/,file);
+}));
+
+test('Camera is an icon with a spoken name, and phones hide who is online',()=>page(async({render})=>{
+ await render(IslandCamera,{ready:true});
+ const camera=$('.pixi-camera > button');
+ assert.equal(camera.textContent,'');assert.ok(camera.querySelector('svg'));assert.equal(camera.getAttribute('aria-label'),'Camera: take photo');
+ assert.match(read('pixi.css'),/@media \(max-width: 600px\), \(pointer: coarse\) \{\s*\.pixi-presence-dock \{ display: contents; \}\s*\.pixi-online \{ display: none; \}/);
 }));
 
 test('a mouse gets no stick, and the help button with its keys',()=>page(async({render})=>{
