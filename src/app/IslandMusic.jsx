@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {isTouch} from './IslandStick.jsx';
 import './island-music.css';
 
 const tracks = [
@@ -9,6 +10,7 @@ const tracks = [
 ];
 const defaultTrack = tracks.findIndex(([id]) => id === 'get-better');
 const trackUrl = index => `https://music.ente.com/tracks/${tracks[index][0]}.mp3`;
+const speaker = <path d="M4 9.5h3l4.3-3.6a.8.8 0 0 1 1.3.6v11a.8.8 0 0 1-1.3.6L7 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/>;
 
 export default function IslandMusic({island}) {
   const host = useRef(null), audio = useRef(null), spectrum = useRef(null);
@@ -48,6 +50,21 @@ export default function IslandMusic({island}) {
     return clear;
   }, []);
 
+  // the pill can sit left of the other buttons; keep the open panel on screen
+  function placeMenu() {
+    const details = host.current.querySelector('details'), menu = details.querySelector('.pixi-music-menu');
+    menu.style.right = '';
+    if (!details.open) return;
+    // measured from the pill, not the menu's own box: it is mid-animation
+    const pill = host.current.getBoundingClientRect(), width = menu.offsetWidth, bottom = pill.bottom+12+menu.offsetHeight;
+    let right = pill.right;
+    // slide left of the mini-map or the thumb stick when the panel would run over it (only if it still fits on screen)
+    const corner = [...host.current.parentElement.querySelectorAll('.pixi-world-map,.pixi-stick')].map(item => item.getBoundingClientRect()).find(item => item.width);
+    if (corner && bottom > corner.top && right > corner.left && corner.left-12-width >= 16) right = corner.left-12;
+    right = Math.max(right, 16+width);
+    if (right !== pill.right) menu.style.right = `${pill.right-right}px`;
+  }
+
   useEffect(() => {
     const page = host.current.parentElement;
     const controls = [...page.querySelectorAll('.pixi-top-left,.pixi-live,.pixi-profile-button,.pixi-karma-counter')];
@@ -69,6 +86,7 @@ export default function IslandMusic({island}) {
           element.style.marginTop = `${(parseFloat(element.style.marginTop)||0)+hud.bottom-player.top+12}px`;
         }
       }
+      placeMenu();   // an open card moves with the pill, and when the phone turns
     }
     const observer = new ResizeObserver(place);
     controls.forEach(control => observer.observe(control));
@@ -172,21 +190,11 @@ export default function IslandMusic({island}) {
       {state === 'error' ? <><span aria-hidden="true">No music</span><span className="pixi-sr">Could not load music. Press Play to retry.</span></>
         : state === 'loading' ? <><span aria-hidden="true">Loading…</span><span className="pixi-sr">Loading music</span></> : null}
     </span>
-    <details className="pixi-music-options" onToggle={event => {
-      // the pill can sit left of the other buttons; keep the open panel on screen
-      const menu = event.currentTarget.querySelector('.pixi-music-menu');
-      menu.style.right = '';
-      if (!event.currentTarget.open) return;
-      // measured from the pill, not the menu's own box: it is mid-animation
-      const pill = host.current.getBoundingClientRect(), width = menu.offsetWidth, bottom = pill.bottom+12+menu.offsetHeight;
-      let right = pill.right;
-      // slide left of the mini-map when the panel would run over it (only if it still fits on screen)
-      const map = host.current.parentElement.querySelector('.pixi-world-map')?.getBoundingClientRect();
-      if (map?.width && bottom > map.top && right > map.left && map.left-12-width >= 16) right = map.left-12;
-      right = Math.max(right, 16+width);
-      if (right !== pill.right) menu.style.right = `${pill.right-right}px`;
-    }}>
-      <summary aria-label="Music options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg></summary>
+    <details className="pixi-music-options" onToggle={placeMenu}>
+      <summary aria-label={isTouch() ? `Music options, music ${active ? 'on' : 'off'}` : 'Music options'}>
+        <svg className="pixi-music-dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/></svg>
+        <svg className="pixi-music-speaker" viewBox="0 0 24 24" aria-hidden="true">{speaker}<path className="pixi-music-wave" d={active ? 'M16 9.2a4 4 0 0 1 0 5.6m2.6-8a7.4 7.4 0 0 1 0 10.4' : 'm15.5 9 6 6m0-6-6 6'}/></svg>
+      </summary>
       <div className="pixi-music-menu">
         <div className="pixi-music-now">
           <div className="pixi-music-cover" data-on={state === 'playing' || undefined} aria-hidden="true"><i/><i/><i/></div>
@@ -198,7 +206,7 @@ export default function IslandMusic({island}) {
           <button className="pixi-music-skip" aria-label="Next song" onClick={() => choose(track+1)}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16.4" y="6" width="2.6" height="12" rx="1.2"/><path d="M5 7.1v9.8a1 1 0 0 0 1.6.8l7.3-4.9a1 1 0 0 0 0-1.6L6.6 6.3A1 1 0 0 0 5 7.1Z"/></svg></button>
         </div>
         <label className="pixi-music-volume">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.3-3.6a.8.8 0 0 1 1.3.6v11a.8.8 0 0 1-1.3.6L7 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/>{volume > 0 && <path className="pixi-music-wave" d="M16 9.2a4 4 0 0 1 0 5.6"/>}{volume > .5 && <path className="pixi-music-wave" d="M18.6 6.8a7.4 7.4 0 0 1 0 10.4"/>}</svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{speaker}{volume > 0 && <path className="pixi-music-wave" d="M16 9.2a4 4 0 0 1 0 5.6"/>}{volume > .5 && <path className="pixi-music-wave" d="M18.6 6.8a7.4 7.4 0 0 1 0 10.4"/>}</svg>
           <input type="range" aria-label="Music volume" min="0" max="1" step=".01" value={volume} style={{'--v':`${volume*100}%`}}
             onChange={event => {const v = Number(event.target.value); audio.current.volume = v; setVolume(v);}}/>
         </label>

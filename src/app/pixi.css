@@ -53,10 +53,7 @@
 @media (prefers-reduced-motion: reduce) { .pixi-karma-counter { transition: none; } }
 @media (max-width: 480px) {
   .pixi-ente-logo { width: 60px; padding: 8px; }
-  /* signed in, the feather counter shares the top row: drop the decorative music bars and tighten the counter so both fit */
-  .pixi-music-spectrum { display: none; }
-  .pixi-music-status > [aria-hidden] { display: none; }   /* screen readers still hear it; the play button turns red instead */
-  .pixi-music:has(.pixi-music-status[data-tone="error"]) .pixi-music-play { color: var(--error); }
+  /* signed in, the feather counter shares the top row: tighten it so the logo and the music box fit beside it */
   .pixi-karma-counter { padding: 0 8px !important; gap: 4px !important; }
 }
 
@@ -140,7 +137,7 @@
 @media (max-width: 389px) { .pixi-guide-tabs > button { flex: 1 1 auto; padding-inline: 4px; white-space: nowrap; } }   /* each tab as wide as its words, so all three stay on one line */
 
 @media (max-height: 520px) {
-  /* a phone held sideways: the title and tabs give their room to the page */
+  /* a short window: the title and tabs give their room to the page */
   .pixi-guide-header { padding: 12px 24px 8px; }
   .pixi-guide-header p { display: none; }
   .pixi-guide-tabs { padding-bottom: 8px; }
@@ -214,7 +211,7 @@
   .pixi-online-dot { display: none; }
 }
 @media (max-width: 345px) {
-  /* the smallest phones: icons alone, so Chat stays clear of Jump */
+  /* the smallest phones: icons alone, so the small map keeps its room beside them */
   .pixi-page { --square: 44px; }
   .pixi-camera-label, .pixi-chat-dock > button > span, .pixi-online-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -273,6 +270,10 @@
   .pixi-page:has(.pixi-steering) .pixi-notifications { position: fixed; top: calc(max(16px, env(safe-area-inset-top)) + var(--music-top) + 4px); bottom: auto; gap: 8px; width: min(340px, calc(100vw - 32px)); }
   .pixi-page:has(.pixi-steering):has(.pixi-live) .pixi-notifications { top: calc(max(16px, env(safe-area-inset-top)) + var(--music-top) + 80px); }
 }
+@media (max-width: 345px) {
+  /* the smallest phones have no room for them above Dock, so they fit between it and the wheel */
+  .pixi-page:has(.pixi-steering):has(.pixi-live) .pixi-notifications { top: calc(max(16px, env(safe-area-inset-top)) + 194px); gap: 4px; }
+}
 /* a phone held sideways: a friend request or the Add chip comes in under the profile button, above the stick */
 @media (max-height: 520px) and (min-width: 601px) {
   .pixi-page { --world-map-width: 148px; }
@@ -287,7 +288,7 @@
   .pixi-page:not(:has(.pixi-stick)):has(.pixi-live) .pixi-notifications { top: calc(max(16px, env(safe-area-inset-top)) + 132px); }
   .pixi-page:not(:has(.pixi-stick)) .pixi-join-toast:nth-last-child(n + 3), .pixi-page:has(.pixi-steering) .pixi-notifications:has(.pixi-friend-prompt) .pixi-join-toasts { display: none; }
   /* at sea "Landed in ..." takes the empty part of the top row, so it never pushes a friend request onto the small map */
-  .pixi-page:has(.pixi-steering) .pixi-live:not(:has(button, a)) { top: max(16px, env(safe-area-inset-top)); right: auto; left: calc(max(16px, env(safe-area-inset-left)) + 140px); }
+  .pixi-page:has(.pixi-steering) .pixi-live:not(:has(button, a)) { top: max(16px, env(safe-area-inset-top)); right: auto; left: calc(max(16px, env(safe-area-inset-left)) + 88px); }
   .pixi-page:has(.pixi-steering):not(:has(.pixi-live button, .pixi-live a)) .pixi-notifications { top: calc(max(16px, env(safe-area-inset-top)) + 64px); width: clamp(260px, calc(50vw - 86px), 340px); }
   .pixi-page:has(.pixi-steering) .pixi-join-toasts { gap: 4px; }
 }
@@ -300,9 +301,9 @@
 .pixi-travel-notice { position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(440px, calc(100vw - 32px)); margin: 0; font-size: var(--text-16); animation: pixi-travel-notice-in 320ms var(--ease-out) both; }
 .pixi-travel-notice[data-feather]::before { content: ''; flex: none; width: 32px; height: 32px; background: url(/pixi-art/karma/golden-feather.svg) center / contain no-repeat; }
 @keyframes pixi-travel-notice-in { from { opacity: 0; translate: 0 -8px; scale: .96; } }
-/* a phone held sideways: it sits along the bottom, between Chat and Jump, clear of your Ducky and the friend request */
+/* a phone held sideways: it sits along the bottom, between Chat and the stick, clear of your Ducky and the friend request */
 @media (max-height: 520px) and (min-width: 601px) {
-  .pixi-travel-notice { left: calc(max(16px, env(safe-area-inset-left)) + 136px); right: calc(max(16px, env(safe-area-inset-right)) + 216px); top: auto; bottom: calc(var(--pixi-hud-bottom) + 4px); transform: none; box-sizing: border-box; width: fit-content; max-width: min(440px, calc(100vw - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)) - 352px)); margin-inline: auto; }
+  .pixi-travel-notice { left: calc(max(16px, env(safe-area-inset-left)) + 136px); right: calc(max(16px, env(safe-area-inset-right)) + 156px); top: auto; bottom: calc(var(--pixi-hud-bottom) + 4px); transform: none; box-sizing: border-box; width: fit-content; max-width: min(440px, calc(100vw - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)) - 292px)); margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .pixi-travel-action, .pixi-travel-notice { animation: none; } }
 
@@ -407,7 +408,7 @@
   }
 }
 
-/* under 390px the music pill drops to a second row, and Back to island no longer fits beside three squares */
+/* under 390px Back to island no longer fits beside three squares */
 @media (max-width: 389px) {
   .pixi-world-back { bottom: calc(var(--world-map-bottom) + var(--square-step)); }
   .pixi-build-kit { top: calc(max(16px, env(safe-area-inset-top)) + 62px) !important; right: auto !important; left: max(16px, env(safe-area-inset-left)); }
@@ -638,4 +639,8 @@ button.pixi-stargaze-tag { min-height: 44px; overflow: hidden; text-overflow: el
 .pixi-stick-knob[data-moving] { transition: background-color 120ms ease; }
 .pixi-stick[data-run] .pixi-stick-knob { background: #ffb23f; }
 .pixi-page:has(.bog-combat-dock, .bog-combat-hud, .pixi-stargaze[open]) .pixi-stick { display: none; }
+/* a failed photo says so above Camera: wrap the words before they reach the stick */
+.pixi-page:has(.pixi-stick) .pixi-presence-dock > .pixi-camera .pixi-camera-error:not(:empty) { max-width: 120px; padding: 8px; font-size: var(--text-12); }
+/* on phones the teleporter sheet sits in a lower layer, so the stick would cover its buttons */
+.pixi-page:has(.pixi-teleporter) .pixi-stick { display: none; }
 @media (prefers-reduced-motion: reduce) { .pixi-stick-knob { transition: none; } }

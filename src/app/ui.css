@@ -61,7 +61,7 @@
 :where(.pixi-polaroid, .pixi-stargaze, .pixi-centre, .bog-connection) { --focus: var(--cream); }
 /* things that float straight on the island can have a tree, water or snow behind them, so their ring is two-tone: one
    of the two always shows. The feather counter's own shadow insists (pixi.css), so this has to as well */
-.pixi-page > :not(dialog, .pixi-profile, .pixi-bottom-hud) :is(.ui-chip, .pixi-music-play, .pixi-music-options > summary, .pixi-karma-counter, .pixi-action-jump, .pixi-action-emotes):focus-visible,
+.pixi-page > :not(dialog, .pixi-profile, .pixi-bottom-hud) :is(.ui-chip, .pixi-music-play, .pixi-music-options > summary, .pixi-karma-counter):focus-visible,
 .pixi-page > :is(.pixi-world-map, .pixi-world-back, .pixi-guest-signin):focus-visible,
 :is(.pixi-presence-dock .ui-chip, .pixi-profile-button, .pixi-travel-action, .bog-hud-leave, .bog-pick > .bog-entry-status .ui-btn):focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 3px var(--cream) !important; }
 

@@ -1,4 +1,4 @@
-/* The music pill in the top row, and the card it opens. Shared values and the song row come from ui.css. */
+/* The music pill in the top row (on phones one box with a speaker), and the card it opens. Shared values and the song row come from ui.css. */
 .pixi-music {
   box-sizing: border-box;
   position: fixed;
@@ -26,7 +26,7 @@
 .pixi-music-options[open] > summary { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--line); }
 .pixi-music-spectrum { display: flex; align-items: center; gap: 2px; width: 40px; height: 16px; margin: 0 4px; }
 .pixi-music-spectrum span { flex: 1; height: 100%; border-radius: var(--round-full); background: var(--muted); transform: scaleY(.04); }
-.pixi-music:has(.pixi-music-options[open]) { z-index: 7; }   /* the open card sits over the mini-map, the thumb stick and Jump */
+.pixi-music:has(.pixi-music-options[open]) { z-index: 7; }   /* the open card sits over the mini-map and the thumb stick */
 .pixi-music-options:not([open]) .pixi-music-menu { display: none; }
 
 .pixi-music-menu {
@@ -58,7 +58,7 @@
 
 .pixi-music-volume { display: flex; align-items: center; gap: 12px; color: var(--line); }
 .pixi-music-volume svg { flex: none; }
-.pixi-music-volume .pixi-music-wave { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pixi-music-wave { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .pixi-music-volume input { flex: 1; min-width: 0; height: 44px; margin: -12px 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .pixi-music-volume input::-webkit-slider-runnable-track { height: 8px; border-radius: var(--round-full); background: linear-gradient(90deg, var(--muted) var(--v), var(--rule) var(--v)); }
 .pixi-music-volume input::-moz-range-track { height: 8px; border-radius: var(--round-full); background: var(--rule); }
@@ -76,6 +76,19 @@
 .pixi-music-status:empty { display: none; }
 .pixi-music-status { margin: 0 4px; color: var(--muted); font: 600 var(--text-12)/1 var(--font-body); white-space: nowrap; pointer-events: none; }
 .pixi-music:has(.pixi-music-status:not(:empty)) .pixi-music-spectrum { display: none; }
+.pixi-music-speaker { display: none; }
+@media (max-width: 600px), (pointer: coarse) {
+  /* phones: one 44px box, all of it the button that opens the card. Play, volume and the songs are in there */
+  .pixi-music-play, .pixi-music-spectrum, .pixi-music-dots, .pixi-music-status > [aria-hidden] { display: none; }   /* screen readers still hear the status */
+  .pixi-music-status { margin: 0; }
+  .pixi-music-options > summary { margin: -2px; }
+  .pixi-music .pixi-music-speaker { display: block; width: 26px; height: 26px; }
+  .pixi-music:has(.pixi-music-status[data-tone="error"]) summary { color: var(--error); }
+  /* the box itself turns yellow: two rounded outlines on top of each other leave a hairline in the corners */
+  .pixi-music:has(.pixi-music-options[open]) { background: var(--yellow); }
+  .pixi-music-options[open] > summary { background: none; box-shadow: none; }
+  .pixi-music-menu { margin-right: -2px; }   /* lines up with the box's outline, not its inside */
+}
 @media (hover: hover) and (pointer: fine) {
   :is(.pixi-music-play, .pixi-music-options > summary, .pixi-music-skip):hover { background: var(--yellow); }
   .pixi-music-big:hover { background: var(--yellow-deep); }
@@ -87,17 +100,16 @@
   .pixi-page { --music-top: 60px; --thumbs: 156px; }
   .pixi-page:has(.pixi-stick) { --thumbs: 128px; }
   .pixi-page:has(.pixi-steering) { --thumbs: 250px; }
-  .pixi-music-menu { max-height: max(240px, calc(100svh - max(16px, env(safe-area-inset-top)) - var(--music-top) - var(--thumbs) - var(--pixi-hud-bottom) - 16px)); }
+  .pixi-music-menu { max-height: max(224px, calc(100svh - max(16px, env(safe-area-inset-top)) - var(--music-top) - var(--thumbs) - var(--pixi-hud-bottom) - 16px)); }
 }
-@media (max-width: 389px) { .pixi-page { --music-top: 116px; } }   /* the pill sits one row lower here */
 @media (max-height: 520px) and (min-width: 601px) {
   /* a phone held sideways: the player on the left, the songs scrolling on the right */
   .pixi-music-menu { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 16px; width: min(600px, calc(100vw - 32px)); height: calc(100svh - 96px); overflow: hidden; }
   .pixi-music-list { grid-area: 1 / 2 / -1 / 3; align-content: start; overflow-y: auto; padding: 0 0 0 16px; border-top: 0; border-left: 2px solid var(--rule); }
   .pixi-music-menu a { align-self: end; }
-  /* it opens between the thumbs, not over them: Camera and Chat on its left (or the boat's wheel), Jump on its right.
-     The page sets right itself when the pill moves, so this has to insist */
-  .pixi-page:has(.pixi-stick, .pixi-steering) .pixi-music-menu { right: 66px !important; width: calc(100vw - 384px); }
+  /* it opens between the thumbs, not over them: Camera and Chat on its left (or the boat's wheel), the stick or the
+     small map on its right (IslandMusic.jsx keeps it clear of those two) */
+  .pixi-page:has(.pixi-stick, .pixi-steering) .pixi-music-menu { width: calc(100vw - 384px); }
   .pixi-page:has(.pixi-steering) .pixi-music-menu { width: max(264px, calc(100vw - 428px)); }
 }
 @media (max-height: 520px) and (min-width: 601px) and (max-width: 799px) {

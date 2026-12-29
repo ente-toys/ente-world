@@ -56,7 +56,7 @@ export default function IslandStick({island, show}) {
   return <div className="pixi-stick" ref={base} role="group" aria-label="Walk: drag to move, drag to the edge to run" data-run={knob.run || undefined}
       onPointerDown={event => {
         event.preventDefault();
-        // a second thumb that misses Jump and lands here must not take the stick from the first
+        // a second thumb that lands here must not take the stick from the first
         if (active.current !== null && event.currentTarget.hasPointerCapture?.(active.current)) return;
         active.current = event.pointerId;
         try {event.currentTarget.setPointerCapture(event.pointerId);} catch { /* the finger is already gone */ }

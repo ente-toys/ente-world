@@ -51,7 +51,6 @@
   .bog-hud-leave { padding-inline:16px; }
   .pixi-page:has(.pixi-stick) .bog-hud-bottom { bottom:calc(var(--pixi-hud-bottom) + 144px); gap:12px; }
 }
-@media (max-width:389px) { .bog-hud-me,.bog-hud-leave { top:136px; } }   /* the music pill has its own row here */
 @media (max-width:640px),(max-height:520px) {
   /* five hearts and twelve paint bars have to fit a 360px phone; with the shield up, the paint popper steps aside */
   .bog-hud-bar { box-sizing:border-box; max-width:100%; gap:8px; padding:8px 12px 12px; } .bog-hud-ammo { gap:4px; }
